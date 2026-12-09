@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | VolunteerConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #F7F6ED;
+            color: #344B43;
+        }
+
+        .header {
+            background: #01332F;
+            color: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            font-size: 23px;
+        }
+
+        .header a {
+            color: #F5E5A3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #01332F;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718078;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(1, 51, 47, 0.08);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 30px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #E8EDE7;
+        }
+
+        .avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #F5E5A3;
+            color: #01332F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .profile-header h2 {
+            color: #01332F;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #344B43;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DCE4DD;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            color: #344B43;
+        }
+
+        .form-group input:focus {
+            border-color: #01332F;
+            box-shadow: 0 0 0 3px rgba(1, 51, 47, 0.08);
+        }
+
+        .form-group input[readonly] {
+            background: #F3F5F0;
+            cursor: not-allowed;
+        }
+
+        .status-box {
+            background: #F7F6ED;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .status-box h3 {
+            color: #01332F;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            font-size: 14px;
+        }
+
+        .status-value {
+            font-weight: 700;
+        }
+
+        .pending {
+            color: #936A00;
+        }
+
+        .approved {
+            color: #247343;
+        }
+
+        .rejected {
+            color: #B33D35;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 13px 23px;
+            border: none;
+            border-radius: 8px;
+            background: #01332F;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #075047;
+        }
+
+        .cancel-btn {
+            background: #E9EDE7;
+            color: #344B43;
+        }
+
+        .cancel-btn:hover {
+            background: #DCE4DD;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            background: #DDF3E4;
+            color: #247343;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 550px) {
+            .profile-card {
+                padding: 22px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+
+            .header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>VolunteerConnect</h2>
+        <a href="{% url 'volunteer_dashboard' %}">← Dashboard</a>
+    </div>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>My Profile</h1>
+            <p>View and manage your personal information.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+
+                <div class="avatar">
+                    {{ profile_user.first_name|default:profile_user.username|first|upper }}
+                </div>
+
+                <div>
+                    <h2>
+                        {{ profile_user.get_full_name|default:profile_user.username }}
+                    </h2>
+                    <p>Volunteer Account</p>
+                </div>
+
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input
+                        type="text"
+                        name="first_name"
+                        value="{{ profile_user.first_name }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input
+                        type="text"
+                        name="last_name"
+                        value="{{ profile_user.last_name }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        value="{{ profile_user.username }}"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ profile_user.email }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input
+                        type="tel"
+                        name="phone_number"
+                        value="{{ profile_user.phone_number|default:'' }}"
+                        maxlength="15"
+                    >
+                </div>
+
+                <div class="status-box">
+
+                    <h3>Volunteer Account Information</h3>
+
+                    <div class="status-row">
+                        <span>Volunteer Category</span>
+                        <span class="status-value">
+                            {{ profile_user.get_volunteer_category_display }}
+                        </span>
+                    </div>
+
+                    <div class="status-row">
+                        <span>Approval Status</span>
+
+                        <span class="status-value
+                            {% if profile_user.volunteer_status == 'APPROVED' %}approved
+                            {% elif profile_user.volunteer_status == 'REJECTED' %}rejected
+                            {% else %}pending{% endif %}">
+
+                            {{ profile_user.get_volunteer_status_display }}
+
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button type="submit" class="btn">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'volunteer_dashboard' %}"
+                       class="btn cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

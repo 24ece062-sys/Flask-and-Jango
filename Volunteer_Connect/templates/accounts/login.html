@@ -1,0 +1,413 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F7F6ED;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            background: #FFFFFF;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 22px 65px rgba(1, 51, 47, 0.13);
+        }
+
+        /* Welcome Panel */
+
+        .login-welcome {
+            background: linear-gradient(145deg, #01332F, #164C43);
+            color: #FFFFFF;
+            padding: 60px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-welcome::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border: 1px solid rgba(245, 229, 163, 0.2);
+            border-radius: 50%;
+            right: -155px;
+            top: -125px;
+        }
+
+        .login-welcome::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(245, 229, 163, 0.18);
+            border-radius: 50%;
+            right: -90px;
+            bottom: -130px;
+        }
+
+        .brand {
+            color: #F5E5A3;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            margin-bottom: 55px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand span {
+            color: #FFFFFF;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 8px 14px;
+            margin-bottom: 22px;
+            background: rgba(245, 229, 163, 0.13);
+            border: 1px solid rgba(245, 229, 163, 0.3);
+            border-radius: 30px;
+            color: #F5E5A3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-heading {
+            max-width: 430px;
+            color: #FFFFFF;
+            font-size: 39px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin: 0 0 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-heading span {
+            color: #F5E5A3;
+        }
+
+        .welcome-text {
+            max-width: 400px;
+            color: #DCE7DE;
+            font-size: 14px;
+            line-height: 1.9;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-bottom {
+            margin-top: 55px;
+            color: #A8B9A5;
+            font-size: 12px;
+            letter-spacing: 0.4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Login Form */
+
+        .login-form-section {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #FFFFFF;
+        }
+
+        .form-top-label {
+            color: #A8B9A5;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            margin-bottom: 12px;
+        }
+
+        .login-title {
+            color: #01332F;
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 0 10px;
+        }
+
+        .login-subtitle {
+            color: #82736D;
+            margin: 0 0 32px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #344B43;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid #DCE4DA;
+            border-radius: 11px;
+            background: #FAFBF8;
+            color: #01332F;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s ease;
+        }
+
+        .form-control::placeholder {
+            color: #A3AAA1;
+        }
+
+        .form-control:focus {
+            background: #FFFFFF;
+            border-color: #01332F;
+            box-shadow: 0 0 0 4px rgba(1, 51, 47, 0.08);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            background: #01332F;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 11px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .login-button:hover {
+            background: #164C43;
+            color: #F5E5A3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(1, 51, 47, 0.18);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        /* Error Message */
+
+        .error-message {
+            background: #FFF0ED;
+            color: #A34437;
+            border: 1px solid #F5D5CF;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .login-footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #EDF0E9;
+            text-align: center;
+            color: #918B83;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 750px) {
+            body {
+                padding: 18px;
+            }
+
+            .login-container {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .login-welcome {
+                padding: 35px 30px;
+                min-height: 290px;
+            }
+
+            .brand {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+
+            .welcome-heading {
+                font-size: 29px;
+            }
+
+            .welcome-text {
+                font-size: 13px;
+            }
+
+            .welcome-bottom {
+                margin-top: 28px;
+            }
+
+            .login-form-section {
+                padding: 38px 30px;
+            }
+
+            .login-title {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .login-welcome,
+            .login-form-section {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- WELCOME PANEL -->
+
+    <section class="login-welcome">
+
+        <div class="brand">
+            VolunteerConnect<span>.</span>
+        </div>
+
+        <div class="welcome-tag">
+            COMMUNITY • CONNECTION • CHANGE
+        </div>
+
+        <h1 class="welcome-heading">
+            Together, We Make a <span>Difference.</span>
+        </h1>
+
+        <p class="welcome-text">
+            Connect with your community, discover meaningful
+            opportunities and make every volunteer shift count.
+            Every small contribution creates a positive change.
+        </p>
+
+        <div class="welcome-bottom">
+            Making communities stronger, one contribution at a time.
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN FORM -->
+
+    <section class="login-form-section">
+
+        <p class="form-top-label">VOLUNTEERCONNECT PORTAL</p>
+
+        <h2 class="login-title">Welcome Back!</h2>
+
+        <p class="login-subtitle">
+            Sign in to continue to your account.
+        </p>
+
+        {% if form.errors %}
+            <div class="error-message">
+                Invalid username or password. Please try again.
+            </div>
+        {% endif %}
+
+        {% if next %}
+            {% if user.is_authenticated %}
+                <div class="error-message">
+                    Your account does not have permission to access that page.
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign In &nbsp; →
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            © 2026 VolunteerConnect. Making communities stronger.
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

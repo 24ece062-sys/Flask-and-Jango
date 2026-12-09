@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assigned Volunteers | VolunteerConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #F7F6ED;
+            color: #344B43;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #01332F, #24594D);
+            padding: 35px;
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 28px rgba(1,51,47,.14);
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 29px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #D6E2D8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .back {
+            display: inline-block;
+            background: #F5E5A3;
+            color: #01332F;
+            padding: 13px 20px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .back:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 22px;
+        }
+
+        .heading-line {
+            width: 5px;
+            height: 28px;
+            background: #D9B94E;
+            border-radius: 10px;
+        }
+
+        .section-heading h2 {
+            color: #01332F;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 23px;
+        }
+
+        .volunteer-card {
+            background: #E8F0E7;
+            border: 1px solid #D4E2D3;
+            border-radius: 19px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(1,51,47,.07);
+            transition: .3s;
+        }
+
+        .volunteer-card:nth-child(even) {
+            background: #FFF3CE;
+            border-color: #F0E3B9;
+        }
+
+        .volunteer-card:nth-child(3n) {
+            background: #E1ECE7;
+            border-color: #CFDFD6;
+        }
+
+        .volunteer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(1,51,47,.13);
+        }
+
+        .card-header {
+            background: #01332F;
+            padding: 23px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 49px;
+            height: 49px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: #F5E5A3;
+            color: #01332F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .card-header h3 {
+            color: white;
+            font-size: 17px;
+            margin: 0 0 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .approved-label {
+            color: #BFE4C8;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: .5px;
+        }
+
+        .card-body {
+            padding: 23px;
+        }
+
+        .event-name {
+            color: #01332F;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 0 0 18px;
+            line-height: 1.5;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+
+        .detail-box {
+            background: rgba(255,255,255,.72);
+            border: 1px solid rgba(1,51,47,.07);
+            padding: 13px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .detail-box span {
+            display: block;
+            color: #7B897D;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 7px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #01332F;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            background: #E8F0E7;
+            border: 1px dashed #A8B9A5;
+            padding: 60px 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            background: #D4E5D5;
+            color: #01332F;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        .empty h2 {
+            color: #01332F;
+            margin: 0 0 10px;
+        }
+
+        .empty p {
+            color: #65776B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            color: #82736D;
+            font-size: 12px;
+            padding: 35px 0 10px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 25px 21px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .volunteer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="hero">
+        <div>
+            <h1>Assigned Volunteers</h1>
+            <p>
+                View and coordinate volunteers approved for your
+                assigned events, zones and shifts.
+            </p>
+        </div>
+
+        <a href="{% url 'zone_lead_dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <section>
+        <div class="section-heading">
+            <span class="heading-line"></span>
+            <h2>Your Approved Volunteers</h2>
+        </div>
+
+        <div class="volunteer-grid">
+
+            {% for item in approved_volunteers %}
+
+            <article class="volunteer-card">
+
+                <div class="card-header">
+                    <div class="avatar">
+                        {{ item.volunteer.get_full_name|default:item.volunteer.username|first|upper }}
+                    </div>
+
+                    <div>
+                        <h3>
+                            {{ item.volunteer.get_full_name|default:item.volunteer.username }}
+                        </h3>
+                        <div class="approved-label">
+                            ✓ APPROVED VOLUNTEER
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+
+                    <p class="event-name">
+                        {{ item.shift.event.title }}
+                    </p>
+
+                    <div class="detail-grid">
+
+                        <div class="detail-box">
+                            <span>Assigned Zone</span>
+                            <strong>{{ item.shift.zone.name|default:"—" }}</strong>
+                        </div>
+
+                        <div class="detail-box">
+                            <span>Shift</span>
+                            <strong>{{ item.shift.title }}</strong>
+                        </div>
+
+                        <div class="detail-box">
+                            <span>Shift Date</span>
+                            <strong>{{ item.shift.date|date:"d M Y" }}</strong>
+                        </div>
+
+                        <div class="detail-box">
+                            <span>Assigned Time</span>
+                            <strong>
+                                {{ item.shift.start_time|time:"h:i A" }}
+                                – {{ item.shift.end_time|time:"h:i A" }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty">
+                <div class="empty-icon">♙</div>
+                <h2>No Approved Volunteers Yet</h2>
+                <p>
+                    Volunteers will appear here after you approve
+                    their shift requests.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        VolunteerConnect | Zone Lead Workspace
+    </footer>
+
+</main>
+
+</body>
+</html>

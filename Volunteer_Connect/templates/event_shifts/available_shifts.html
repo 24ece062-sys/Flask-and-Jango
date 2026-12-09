@@ -1,0 +1,353 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Shifts | VolunteerConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F7F6ED;
+        }
+
+        .available-page {
+            padding: 35px;
+            min-height: 100vh;
+            color: #344B43;
+        }
+
+        .available-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #829B83;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .available-header h1 {
+            color: #01332F;
+            font-size: 30px;
+            margin: 8px 0;
+        }
+
+        .available-header p {
+            color: #82736D;
+        }
+
+        .back-btn {
+            background: #01332F;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+        }
+
+        .shift-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .available-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(1, 51, 47, 0.07);
+            border: 1px solid #EAECE4;
+            transition: 0.25s;
+        }
+
+        .available-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(1, 51, 47, 0.12);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .shift-tag {
+            color: #829B83;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .slots-badge {
+            background: #F5E5A3;
+            color: #344B43;
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .available-card h2 {
+            color: #01332F;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .event-name {
+            color: #829B83;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .shift-description {
+            color: #82736D;
+            line-height: 1.6;
+            min-height: 45px;
+        }
+
+        .shift-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 22px 0;
+        }
+
+        .shift-details > div {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #F7F6ED;
+            padding: 12px;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .shift-details > div > span {
+            font-size: 18px;
+        }
+
+        .shift-details small {
+            display: block;
+            color: #829B83;
+            font-size: 9px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .shift-details strong {
+            color: #344B43;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .request-btn {
+            width: 100%;
+            border: none;
+            background: #01332F;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .request-btn:hover {
+            background: #285D50;
+        }
+
+        .request-status {
+            padding: 13px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .request-status.pending {
+            background: #FFF4D6;
+            color: #856404;
+        }
+
+        .request-status.approved {
+            background: #DFF2E4;
+            color: #23633B;
+        }
+
+        .request-status.rejected {
+            background: #FBE4E2;
+            color: #A33A32;
+        }
+
+        .empty-shifts {
+            grid-column: 1 / -1;
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 18px;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+        }
+
+        .empty-shifts h2 {
+            color: #01332F;
+            margin: 15px 0 8px;
+        }
+
+        .empty-shifts p {
+            color: #82736D;
+        }
+
+        .message {
+            padding: 13px 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .message.success {
+            background: #DFF2E4;
+            color: #23633B;
+        }
+
+        .message.warning {
+            background: #FFF4D6;
+            color: #856404;
+        }
+
+        .message.error {
+            background: #FBE4E2;
+            color: #A33A32;
+        }
+
+        @media(max-width: 650px) {
+            .available-page {
+                padding: 20px 14px;
+            }
+
+            .available-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .shift-card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="available-page">
+
+    <div class="available-header">
+        <div>
+            <p class="eyebrow">VOLUNTEER CONNECT</p>
+            <h1>Explore Available Shifts</h1>
+            <p>Find opportunities, share your time and make a difference.</p>
+        </div>
+        <a href="{% url 'role_redirect' %}" class="back-btn">← Dashboard</a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="shift-card-grid">
+
+        {% for item in available_shifts %}
+            <div class="available-card">
+
+                <div class="card-top">
+                    <span class="shift-tag">VOLUNTEER OPPORTUNITY</span>
+                    <span class="slots-badge">{{ item.remaining_slots }} Slots Left</span>
+                </div>
+
+                <h2>{{ item.shift.title }}</h2>
+
+                <p class="event-name">{{ item.shift.event.title }}</p>
+
+                <p class="shift-description">
+                    {{ item.shift.description|default:"Join this activity and contribute to the community." }}
+                </p>
+
+                <div class="shift-details">
+                    <div>
+                        <span>📅</span>
+                        <div>
+                            <small>DATE</small>
+                            <strong>{{ item.shift.date|date:"d M Y" }}</strong>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span>⏰</span>
+                        <div>
+                            <small>TIME</small>
+                            <strong>{{ item.shift.start_time|time:"h:i A" }} – {{ item.shift.end_time|time:"h:i A" }}</strong>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span>📍</span>
+                        <div>
+                            <small>LOCATION</small>
+                            <strong>{{ item.shift.event.location }}</strong>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span>👥</span>
+                        <div>
+                            <small>VOLUNTEERS</small>
+                            <strong>{{ item.assigned_count }} / {{ item.shift.required_volunteers }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                {% if item.my_request %}
+                    <div class="request-status {{ item.my_request.status|lower }}">
+                        Request Status: {{ item.my_request.get_status_display }}
+                    </div>
+                {% else %}
+                    <form method="POST" action="{% url 'request_shift' item.shift.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="request-btn">
+                            Request to Join →
+                        </button>
+                    </form>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+            <div class="empty-shifts">
+                <div class="empty-icon">🌱</div>
+                <h2>No Available Shifts</h2>
+                <p>There are no upcoming shifts with available slots right now. Please check again later.</p>
+            </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+</body>
+</html>

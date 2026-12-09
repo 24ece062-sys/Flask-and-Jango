@@ -1,0 +1,241 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Profile | VolunteerConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #F7F6ED;
+            color: #344B43;
+            min-height: 100vh;
+            padding: 45px 20px;
+        }
+
+        .profile-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #01332F;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #78917F;
+        }
+
+        .profile-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(1, 51, 47, 0.09);
+        }
+
+        .profile-header {
+            background: #01332F;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #F5E5A3;
+            color: #01332F;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .profile-header h1 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .profile-header p {
+            color: #D5E0D8;
+            font-size: 14px;
+        }
+
+        .profile-body {
+            padding: 35px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            color: #01332F;
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-item {
+            background: #F7F6ED;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #E9EAE0;
+        }
+
+        .detail-item span {
+            display: block;
+            font-size: 12px;
+            color: #82736D;
+            margin-bottom: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item h3 {
+            font-size: 15px;
+            color: #01332F;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #F5E5A3;
+            color: #65551D;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile-footer {
+            border-top: 1px solid #EEEEEA;
+            padding: 20px 35px;
+            color: #82736D;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .profile-header {
+                padding: 25px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-body {
+                padding: 25px 18px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-footer {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <a href="{% url 'volunteers' %}" class="back-link">
+        ← Back to Volunteers
+    </a>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <div class="profile-avatar">
+                {{ volunteer.first_name|default:volunteer.username|first|upper }}
+            </div>
+
+            <div>
+                <h1>{{ volunteer.first_name }} {{ volunteer.last_name }}</h1>
+                <p>Volunteer Profile Information</p>
+            </div>
+
+        </div>
+
+        <div class="profile-body">
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span>Username</span>
+                    <h3>{{ volunteer.username }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email Address</span>
+                    <h3>{{ volunteer.email|default:"Not provided" }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <span>Phone Number</span>
+                    <h3>{{ volunteer.phone_number|default:"Not provided" }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <span>User Role</span>
+                    <h3>{{ volunteer.get_role_display }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <span>Volunteer Status</span>
+                    <div>
+                        <span class="status">
+                            {{ volunteer.get_volunteer_status_display }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <span>Date Joined</span>
+                    <h3>{{ volunteer.date_joined|date:"d M Y" }}</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="profile-footer">
+            © 2026 VolunteerConnect. Making every contribution count.
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

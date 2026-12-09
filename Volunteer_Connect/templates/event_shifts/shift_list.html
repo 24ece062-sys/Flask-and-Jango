@@ -1,0 +1,482 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunteerConnect | Shifts</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<style>
+/* Shift table design */
+.shift-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.shift-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.shift-table th {
+    background: #F3F5EF;
+    color: #344B43;
+    padding: 16px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.shift-table td {
+    padding: 18px 14px;
+    border-bottom: 1px solid #E8EAE3;
+    color: #344B43;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.shift-table tbody tr:hover {
+    background: #FAFBF7;
+}
+
+.shift-name {
+    font-weight: 700;
+    color: #01332F !important;
+}
+
+.shift-event {
+    font-weight: 600;
+}
+
+.shift-count {
+    display: inline-block;
+    background: #F5E5A3;
+    color: #344B43;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.shift-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shift-edit-btn,
+.shift-delete-btn {
+    border: none;
+    padding: 8px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.shift-edit-btn {
+    background: #E3ECE5;
+    color: #01332F;
+}
+
+.shift-delete-btn {
+    background: #FCE9E5;
+    color: #B64A3B;
+}
+
+.shift-edit-btn:hover {
+    background: #A8B9A5;
+}
+
+.shift-delete-btn:hover {
+    background: #F5D5CF;
+}
+
+
+
+/* Premium Assigned Shift Details Section */
+.shift-details-card {
+    background: #FFFFFF;
+    border: 1px solid #E8EAE3;
+    border-radius: 18px;
+    padding: 26px;
+    margin-top: 22px;
+    box-shadow: 0 8px 25px rgba(1, 51, 47, 0.06);
+}
+
+.shift-analytics-label {
+    color: #82736D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.shift-details-title {
+    color: #01332F;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.shift-details-subtitle {
+    color: #82736D;
+    font-size: 13px;
+    margin: 0 0 24px;
+}
+
+.shift-table-heading {
+    color: #01332F;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+
+.shift-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E8EAE3;
+    border-radius: 12px;
+}
+
+.shift-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+@media (max-width: 768px) {
+    .shift-details-card {
+        padding: 18px;
+    }
+
+    .shift-details-title {
+        font-size: 21px;
+    }
+}
+
+</style>
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">V</span>
+            <span>VolunteerConnect</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            {% if request.user.role == 'ADMIN' %}
+                <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+            {% else %}
+                <a href="{% url 'organizer_dashboard' %}" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+            {% endif %}
+
+            <a href="{% url 'event_list' %}" class="nav-link">
+                <span>▤</span> Events
+            </a>
+
+            <a href="{% url 'shift_list' %}" class="nav-link active">
+                <span>◷</span> Shifts
+            </a>
+
+            <a href="{% url 'volunteers' %}" class="nav-link">
+                <span>♧</span> Volunteers
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>▥</span> Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <strong>Need help?</strong>
+                <p>Manage your volunteering activities with ease.</p>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    ↪ Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOP NAVIGATION -->
+        <header class="top-navbar">
+
+            <div class="page-heading">
+                <p>VolunteerConnect / Management</p>
+                <h1>Shifts</h1>
+            </div>
+
+            <div class="user-profile">
+
+                <div class="notification-icon">♧</div>
+
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>{{ request.user.get_role_display }}</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-tag">VOLUNTEER OPPORTUNITIES</p>
+
+                <h2>Manage Event Shifts</h2>
+
+                <p>
+                    Organize volunteer schedules and monitor shift availability.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">✦</div>
+
+        </section>
+
+
+        <!-- SHIFT OVERVIEW -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Shift Overview</h2>
+                    <p>Overview of all available event shifts.</p>
+                </div>
+
+                {% if request.user.role == 'ORGANIZER' %}
+                    <a href="{% url 'add_shift' %}" class="primary-button">
+                        + Add New Shift
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green-icon">◷</div>
+                    <p>Total Shifts</p>
+                    <h3>{{ shifts.count }}</h3>
+                    <span>Shifts created</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow-icon">▤</div>
+                    <p>Events Covered</p>
+                    <h3>{{ total_events|default:0 }}</h3>
+                    <span>Shift records</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon sage-icon">♧</div>
+                    <p>Volunteer Slots</p>
+                    <h3>{{ total_required|default:0 }}</h3>
+                    <span>Required volunteers</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon moss-icon">✓</div>
+                    <p>Assigned Volunteers</p>
+                    <h3>{{ total_assigned|default:0 }}</h3>
+                    <span>Currently assigned</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+<!-- ALL SHIFTS -->
+<section class="section-block">
+
+    <div class="shift-details-card">
+
+        <p class="shift-analytics-label">
+            VolunteerConnect Analytics
+        </p>
+
+        <h2 class="shift-details-title">
+            Assigned Shift Details
+        </h2>
+
+        <p class="shift-details-subtitle">
+            View and manage the shift schedules, volunteer capacity,
+            and event assignments.
+        </p>
+
+        <h3 class="shift-table-heading">
+            Your Assigned Shifts
+        </h3>
+
+        {% if shifts %}
+
+        <div class="shift-table-wrapper">
+
+            <table class="shift-table">
+
+                <thead>
+                    <tr>
+                        <th>Shift Name</th>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Timing</th>
+                        <th>Required</th>
+                        <th>Assigned</th>
+
+                        {% if request.user.role == 'ADMIN' %}
+                            <th>Organizer</th>
+                        {% else %}
+                            <th>Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for shift in shifts %}
+                    <tr>
+                        <td class="shift-name">{{ shift.title }}</td>
+
+                        <td class="shift-event">{{ shift.event.title }}</td>
+
+                        <td>{{ shift.date|date:"d M Y" }}</td>
+
+                        <td>
+                            {{ shift.start_time|time:"g:i A" }}
+                            – {{ shift.end_time|time:"g:i A" }}
+                        </td>
+
+                        <td>
+                            <span class="shift-count">
+                                {{ shift.required_volunteers }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="shift-count">
+                                {{ shift.assigned_volunteers.count }}
+                            </span>
+                        </td>
+
+                        {% if request.user.role == 'ADMIN' %}
+                            <td>
+                                {{ shift.event.organizer.username|default:"—" }}
+                            </td>
+                        {% else %}
+                            <td>
+                                <div class="shift-actions">
+
+                                    <a href="{% url 'edit_shift' shift.id %}"
+                                       class="shift-edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{% url 'delete_shift' shift.id %}"
+                                          style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit"
+                                                class="shift-delete-btn"
+                                                onclick="return confirm('Delete this shift?')">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+                        {% endif %}
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <div style="text-align:center; padding:45px 20px;">
+
+                <div style="font-size:42px; margin-bottom:12px;">
+                    ◷
+                </div>
+
+                <h3>No Shifts Created Yet</h3>
+
+                <p>
+                    There are currently no shifts available.
+                    Once an organizer creates a shift, it will appear here.
+                </p>
+
+                {% if request.user.role == 'ORGANIZER' %}
+                    <a href="{% url 'add_shift' %}" class="primary-button">
+                        + Create Your First Shift
+                    </a>
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            © 2026 VolunteerConnect. Making every contribution count.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

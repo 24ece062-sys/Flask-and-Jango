@@ -1,0 +1,276 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone Lead Assignments | VolunteerConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #F7F6ED;
+            color: #344B43;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .header {
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            color: #01332F;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718078;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 20px rgba(1, 51, 47, 0.07);
+        }
+
+        .card h2 {
+            color: #01332F;
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #DCE4DD;
+            border-radius: 9px;
+            background: #FCFCF8;
+            color: #344B43;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #01332F;
+            box-shadow: 0 0 0 3px rgba(1, 51, 47, 0.08);
+        }
+
+        .submit-btn {
+            margin-top: 24px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 9px;
+            background: #01332F;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #075047;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #EDF0EA;
+        }
+
+        th {
+            background: #F2F5EF;
+            color: #01332F;
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .lead-name {
+            font-weight: 600;
+            color: #01332F;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #829087;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #01332F;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="{% url 'admin_dashboard' %}" class="back-link">
+        ← Back to Admin Dashboard
+    </a>
+
+    <div class="header">
+        <h1>Zone Lead Assignments</h1>
+        <p>Assign Zone Leads to specific event shifts and manage assignments.</p>
+    </div>
+
+    <div class="card">
+        <h2>Assign a Zone Lead</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="zone_lead">Select Zone Lead</label>
+
+                    <select name="zone_lead" id="zone_lead" required>
+                        <option value="">Choose a Zone Lead</option>
+
+                        {% for lead in zone_leads %}
+                            <option value="{{ lead.id }}">
+                                {{ lead.get_full_name|default:lead.username }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="shift">Select Event Shift</label>
+
+                    <select name="shift" id="shift" required>
+                        <option value="">Choose an Event Shift</option>
+
+                        {% for shift in shifts %}
+                            <option value="{{ shift.id }}">
+                                {{ shift.event.title }} |
+                                {{ shift.zone.name|default:"No Zone" }} |
+                                {{ shift.title }} |
+                                {{ shift.start_time|time:"h:i A" }} -
+                                {{ shift.end_time|time:"h:i A" }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                + Assign Zone Lead
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Existing Assignments</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Zone Lead</th>
+                        <th>Event Name</th>
+                        <th>Zone</th>
+                        <th>Assigned Shift</th>
+                        <th>Assigned Time</th>
+                        <th>Assigned Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for assignment in assignments %}
+                    <tr>
+                        <td class="lead-name">
+                            {{ assignment.zone_lead.get_full_name|default:assignment.zone_lead.username }}
+                        </td>
+
+                        <td>{{ assignment.shift.event.title }}</td>
+
+                        <td>
+                            {{ assignment.shift.zone.name|default:"—" }}
+                        </td>
+
+                        <td>{{ assignment.shift.title }}</td>
+
+                        <td>
+                            {{ assignment.shift.start_time|time:"h:i A" }}
+                            -
+                            {{ assignment.shift.end_time|time:"h:i A" }}
+                        </td>
+
+                        <td>
+                            {{ assignment.assigned_at|date:"d M Y" }}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No Zone Lead assignments yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

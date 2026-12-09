@@ -1,0 +1,338 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunteerConnect | Volunteer Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">V</span>
+            <span>VolunteerConnect</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="/admin-dashboard/" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#" class="nav-link">
+                <span>▤</span> Events
+            </a>
+            <a href="#" class="nav-link">
+                <span>◷</span> Shifts
+            </a>
+            <a href="/volunteers/" class="nav-link active">
+                <span>♧</span> Volunteers
+            </a>
+            <a href="#" class="nav-link">
+                <span>▥</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <strong>Need help?</strong>
+                <p>Manage your volunteering activities with ease.</p>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    ↪ Logout
+                </button>
+            </form>
+
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOP NAVIGATION -->
+        <header class="top-navbar">
+
+            <div class="page-heading">
+                <p>VolunteerConnect / Management</p>
+                <h1>Volunteer Management</h1>
+            </div>
+
+            <div class="user-profile">
+
+                <div class="notification-icon">♧</div>
+
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>{{ role_name }}</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-tag">BUILDING A STRONGER COMMUNITY</p>
+
+                <h2>Volunteer Community</h2>
+
+                <p>
+                    Manage registrations, track participation
+                    and support your volunteers.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">✦</div>
+
+        </section>
+
+
+        <!-- VOLUNTEER OVERVIEW -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Volunteer Overview</h2>
+                    <p>Quick summary of your volunteer community.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green-icon">♧</div>
+                    <p>Total Volunteers</p>
+                    <h3>{{ total_volunteers }}</h3>
+                    <span>Registered volunteers</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow-icon">✓</div>
+                    <p>Active Volunteers</p>
+                    <h3>{{ approved_volunteers }}</h3>
+                    <span>Currently active</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon sage-icon">◷</div>
+                    <p>Pending Approvals</p>
+                    <h3>{{ pending_volunteers }}</h3>
+                    <span>Awaiting approval</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon moss-icon">!</div>
+                    <p>Inactive Volunteers</p>
+                    <h3>{{ rejected_volunteers }}</h3>
+                    <span>Currently inactive</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VOLUNTEER LIST -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Volunteers</h2>
+                    <p>View and manage registered volunteers.</p>
+                </div>
+
+                <a href="{% url 'add_volunteer' %}" class="add-volunteer-btn">
+                 + Add Volunteer
+                </a>
+            </div>
+
+
+<!-- SEARCH AND FILTER -->
+<div class="content-card volunteer-toolbar">
+
+    <input
+        type="search"
+        id="volunteerSearch"
+        placeholder="Search by name or email..."
+        class="volunteer-search"
+    >
+
+    <select class="volunteer-filter" id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="general">General Volunteer</option>
+        <option value="event">Event Volunteer</option>
+        <option value="zone">Zone Volunteer</option>
+    </select>
+
+    <select class="volunteer-filter" id="statusFilter">
+        <option value="">All Status</option>
+        <option value="active">Active</option>
+        <option value="pending">Pending</option>
+        <option value="inactive">Inactive</option>
+    </select>
+
+</div>
+
+
+
+            <!-- VOLUNTEER TABLE -->
+            <div class="content-card volunteer-table-card">
+
+                <div class="table-responsive">
+
+                    <table class="volunteer-table">
+
+                        <thead>
+                            <tr>
+                                <th>Volunteer</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+
+
+<tbody>
+    {% for volunteer in volunteers %}
+    <tr>
+        <td>{{ volunteer.first_name }} {{ volunteer.last_name }}</td>
+        <td>{{ volunteer.email }}</td>
+        <td>{{ volunteer.phone_number|default:"Not provided" }}</td>
+        <td>{{ volunteer.get_volunteer_category_display }}</td>
+        <td>{{ volunteer.volunteer_status }}</td>
+
+<td>
+    <a href="{% url 'volunteer_detail' volunteer.id %}" class="view-btn">
+        View
+    </a>
+
+    {% if volunteer.volunteer_status == 'PENDING' %}
+
+    <form method="POST" action="{% url 'approve_volunteer' volunteer.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="action-btn action-approve">
+    Approve
+</button>
+    </form>
+
+    <form method="POST" action="{% url 'reject_volunteer' volunteer.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="action-btn action-reject">
+    Reject
+</button>
+    </form>
+
+    {% endif %}
+</td>
+
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="empty-message">
+            No volunteers registered yet.
+            Volunteer records will appear here.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            © 2026 VolunteerConnect. Making every contribution count.
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("volunteerSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const statusFilter = document.getElementById("statusFilter");
+
+    const rows = document.querySelectorAll("tbody tr");
+
+    function filterVolunteers() {
+
+        const searchText = searchInput.value.toLowerCase();
+        const selectedCategory = categoryFilter.value.toLowerCase();
+        const selectedStatus = statusFilter.value.toLowerCase();
+
+        rows.forEach(function (row) {
+
+            const cells = row.querySelectorAll("td");
+
+            if (cells.length < 6) return;
+
+            const name = cells[0].textContent.toLowerCase();
+            const email = cells[1].textContent.toLowerCase();
+            const category = cells[3].textContent.trim().toLowerCase();
+            const status = cells[4].textContent.trim().toLowerCase();
+
+            const searchMatch =
+                name.includes(searchText) ||
+                email.includes(searchText);
+
+            const categoryMatch =
+                !selectedCategory ||
+                category.includes(selectedCategory);
+
+            let actualStatus = status;
+
+            if (status === "approved") actualStatus = "active";
+            if (status === "rejected") actualStatus = "inactive";
+
+            const statusMatch =
+                !selectedStatus || actualStatus === selectedStatus;
+
+            row.style.display =
+                searchMatch && categoryMatch && statusMatch ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", filterVolunteers);
+    categoryFilter.addEventListener("change", filterVolunteers);
+    statusFilter.addEventListener("change", filterVolunteers);
+
+});
+</script>
+
+
+
+</body>
+</html>

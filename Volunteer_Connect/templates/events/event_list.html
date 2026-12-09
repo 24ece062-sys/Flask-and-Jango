@@ -1,0 +1,894 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .events-page {
+            min-height: 100vh;
+            background: #F2F3EB;
+            color: #344B43;
+        }
+
+        .events-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .events-sidebar {
+            width: 255px;
+            min-width: 255px;
+            background: #01332F;
+            color: white;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .events-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 19px;
+            font-weight: 750;
+            margin-bottom: 45px;
+        }
+
+        .events-brand span {
+            display: grid;
+            place-items: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: #F5E5A3;
+            color: #01332F;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .sidebar-heading {
+            color: #A8B9A5;
+            font-size: 10px;
+            letter-spacing: 1.7px;
+            margin-bottom: 15px;
+        }
+
+        .events-nav a {
+            display: block;
+            color: #E5EEE8;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin-bottom: 9px;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .events-nav a:hover,
+        .events-nav a.active {
+            background: #24534B;
+            color: #F5E5A3;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            background: #F5E5A3;
+            color: #01332F;
+            border: 0;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .logout-button:hover {
+            background: #EBD98B;
+        }
+
+        /* MAIN CONTENT */
+
+        .events-main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 38px;
+        }
+
+        .events-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .events-topbar small {
+            color: #82736D;
+        }
+
+        .events-topbar h1 {
+            font-size: 27px;
+            color: #01332F;
+            margin: 7px 0 0;
+        }
+
+        .events-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #FFFFFF;
+            padding: 9px 16px 9px 9px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(1,51,47,.05);
+        }
+
+        .events-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #F5E5A3;
+            color: #01332F;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .events-user strong {
+            display: block;
+            color: #01332F;
+            font-size: 13px;
+        }
+
+        .events-user small {
+            color: #82736D;
+            font-size: 11px;
+        }
+
+        /* WELCOME BANNER */
+
+        .events-welcome {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #01332F, #24534B);
+            color: white;
+            padding: 30px 34px;
+            border-radius: 19px;
+            margin-bottom: 27px;
+            box-shadow: 0 9px 25px rgba(1,51,47,.12);
+        }
+
+        .events-welcome::after {
+            content: "✦";
+            position: absolute;
+            right: 45px;
+            top: 10px;
+            font-size: 100px;
+            color: rgba(245,229,163,.13);
+        }
+
+        .events-welcome small {
+            color: #F5E5A3;
+            letter-spacing: 1.7px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .events-welcome h2 {
+            margin: 12px 0;
+            font-size: 25px;
+        }
+
+        .events-welcome p {
+            color: #E0EAE4;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* STATISTICS */
+
+        .events-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .events-stat {
+            background: #FFFFFF;
+            padding: 21px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(1,51,47,.05);
+            border: 1px solid #E9ECE3;
+            transition: .2s;
+        }
+
+        .events-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(1,51,47,.09);
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #E5EEE8;
+            margin-bottom: 14px;
+            font-size: 18px;
+        }
+
+        .stat-icon.yellow {
+            background: #FBF2D2;
+        }
+
+        .stat-icon.sage {
+            background: #E4EBE0;
+        }
+
+        .events-stat p {
+            color: #82736D;
+            font-size: 12px;
+            margin: 0 0 10px;
+        }
+
+        .events-stat h2 {
+            color: #01332F;
+            font-size: 27px;
+            margin: 0;
+        }
+
+        /* EVENT SECTION */
+
+        .events-content {
+            background: #F7F6ED;
+            padding: 4px 0;
+        }
+
+        .events-content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .events-content-header h2 {
+            color: #01332F;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .events-content-header p {
+            color: #82736D;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        .create-event-btn {
+            background: #01332F;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .create-event-btn:hover {
+            background: #24534B;
+            transform: translateY(-2px);
+        }
+
+        /* TWO-COLUMN EVENT GRID */
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .showcase-event-card {
+            background: #FFFFFF;
+            border: 1px solid #E7EAE1;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(1,51,47,.055);
+            transition: .25s ease;
+            min-width: 0;
+        }
+
+        .showcase-event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 27px rgba(1,51,47,.11);
+            border-color: #A8B9A5;
+        }
+
+        /* SMALLER EVENT IMAGE */
+
+        .showcase-image {
+            height: 175px;
+            position: relative;
+            overflow: hidden;
+            background: #E5EEE8;
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .showcase-event-card:hover .showcase-image img {
+            transform: scale(1.045);
+        }
+
+        .showcase-no-image {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #718078;
+            gap: 7px;
+        }
+
+        .showcase-no-image span {
+            font-size: 35px;
+        }
+
+        .showcase-no-image p {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .showcase-status {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            background: #F5E5A3;
+            color: #344B43;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 750;
+            text-transform: uppercase;
+        }
+
+        .showcase-number {
+            position: absolute;
+            bottom: 12px;
+            left: 13px;
+            background: rgba(1,51,47,.9);
+            color: #F5E5A3;
+            padding: 7px 11px;
+            border-radius: 7px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        /* EVENT DETAILS */
+
+        .showcase-content {
+            padding: 19px;
+        }
+
+        .showcase-label {
+            color: #82947F;
+            font-size: 9px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
+            margin: 0 0 8px;
+        }
+
+        .showcase-heading h3 {
+            color: #01332F;
+            font-size: 19px;
+            line-height: 1.35;
+            margin: 0 0 10px;
+        }
+
+        .showcase-description {
+            color: #82736D;
+            font-size: 12px;
+            line-height: 1.65;
+            margin: 0 0 17px;
+            max-height: 59px;
+            overflow: hidden;
+        }
+
+        .showcase-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .showcase-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 11px 10px;
+            background: #F5F6F0;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .showcase-info > span {
+            font-size: 16px;
+        }
+
+        .showcase-info small {
+            display: block;
+            color: #82947F;
+            font-size: 8px;
+            font-weight: 750;
+            letter-spacing: .5px;
+            margin-bottom: 5px;
+        }
+
+        .showcase-info strong {
+            display: block;
+            color: #344B43;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .showcase-organizer {
+            margin-top: 14px;
+            color: #82736D;
+            font-size: 11px;
+        }
+
+        .showcase-organizer strong {
+            color: #01332F;
+        }
+
+        /* ACTION BUTTONS */
+
+        .showcase-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 17px;
+            padding-top: 15px;
+            border-top: 1px solid #E8EAE3;
+        }
+
+        .showcase-edit-btn,
+        .showcase-zone-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .showcase-edit-btn {
+            background: #01332F;
+            color: white;
+        }
+
+        .showcase-edit-btn:hover {
+            background: #24534B;
+        }
+
+        .showcase-zone-btn {
+            background: #F5E5A3;
+            color: #01332F;
+        }
+
+        .showcase-zone-btn:hover {
+            background: #EBD98B;
+        }
+
+        /* EMPTY EVENTS */
+
+        .empty-events {
+            text-align: center;
+            padding: 55px 15px;
+            background: #FFFFFF;
+            border: 1px dashed #C8D2C6;
+            border-radius: 17px;
+            color: #82736D;
+            grid-column: 1 / -1;
+        }
+
+        .empty-events .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty-events h3 {
+            color: #01332F;
+            margin-bottom: 9px;
+        }
+
+        .events-footer {
+            text-align: center;
+            color: #82736D;
+            font-size: 11px;
+            padding: 30px 0 8px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1100px) {
+            .events-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .events-sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .events-main {
+                padding: 25px;
+            }
+        }
+
+        @media(max-width: 760px) {
+            .events-layout {
+                display: block;
+            }
+
+            .events-sidebar {
+                width: 100%;
+                min-width: 0;
+                padding: 18px;
+            }
+
+            .events-brand {
+                margin-bottom: 20px;
+            }
+
+            .events-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .events-nav a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .events-main {
+                padding: 22px 16px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-image {
+                height: 200px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .events-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .events-stat {
+                padding: 15px;
+            }
+
+            .events-welcome {
+                padding: 24px 20px;
+            }
+
+            .events-welcome h2 {
+                font-size: 21px;
+            }
+
+            .showcase-info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .showcase-content {
+                padding: 16px;
+            }
+
+            .showcase-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body class="events-page">
+
+<div class="events-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="events-sidebar">
+
+        <div class="events-brand">
+            <span>V</span>
+            VolunteerConnect
+        </div>
+
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav class="events-nav">
+
+            {% if request.user.role == 'ADMIN' %}
+                <a href="{% url 'admin_dashboard' %}">▦ Dashboard</a>
+            {% elif request.user.role == 'ORGANIZER' %}
+                <a href="{% url 'organizer_dashboard' %}">▦ Dashboard</a>
+            {% endif %}
+
+            <a href="{% url 'event_list' %}" class="active">▤ Events</a>
+            <a href="#">◷ Shifts</a>
+            <a href="{% url 'volunteers' %}">♧ Volunteers</a>
+            <a href="#">▥ Reports</a>
+
+        </nav>
+
+        <div style="margin-top:auto;padding-top:30px;">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    ↪ Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="events-main">
+
+        <!-- TOPBAR -->
+
+        <header class="events-topbar">
+
+            <div>
+                <small>VolunteerConnect / Events</small>
+                <h1>Events Overview</h1>
+            </div>
+
+            <div class="events-user">
+                <div class="events-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>{{ request.user.get_role_display }}</small>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- WELCOME BANNER -->
+
+        <section class="events-welcome">
+            <small>YOUR COMMUNITY. YOUR IMPACT.</small>
+            <h2>Manage and monitor events</h2>
+            <p>Stay updated with all your community activities in one place.</p>
+        </section>
+
+        <!-- EVENT STATISTICS -->
+
+        <section class="events-stats">
+
+            <div class="events-stat">
+                <div class="stat-icon">▤</div>
+                <p>Total Events</p>
+                <h2>{{ total_events }}</h2>
+            </div>
+
+            <div class="events-stat">
+                <div class="stat-icon yellow">◷</div>
+                <p>Upcoming Events</p>
+                <h2>{{ upcoming_events }}</h2>
+            </div>
+
+            <div class="events-stat">
+                <div class="stat-icon sage">◉</div>
+                <p>Ongoing Events</p>
+                <h2>{{ ongoing_events }}</h2>
+            </div>
+
+            <div class="events-stat">
+                <div class="stat-icon yellow">✓</div>
+                <p>Completed Events</p>
+                <h2>{{ completed_events }}</h2>
+            </div>
+
+        </section>
+
+        <!-- EVENTS LIST -->
+
+        <section class="events-content">
+
+            <div class="events-content-header">
+
+                <div>
+                    <h2>
+                        {% if request.user.role == 'ADMIN' %}
+                            All Events
+                        {% else %}
+                            My Events
+                        {% endif %}
+                    </h2>
+                    <p>Explore and manage your community activities.</p>
+                </div>
+
+                {% if request.user.role == 'ORGANIZER' %}
+                    <a href="{% url 'add_event' %}" class="create-event-btn">
+                        + Create Event
+                    </a>
+                {% endif %}
+
+            </div>
+
+            <div class="event-grid">
+
+                {% for event in events %}
+
+                    <article class="showcase-event-card">
+
+                        <!-- EVENT IMAGE -->
+
+                        <div class="showcase-image">
+
+                            {% if event.image %}
+                                <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                            {% else %}
+                                <div class="showcase-no-image">
+                                    <span>✦</span>
+                                    <p>Event Image</p>
+                                </div>
+                            {% endif %}
+
+                            <span class="showcase-status">
+                                {{ event.get_status_display }}
+                            </span>
+
+                            <div class="showcase-number">
+                                EVENT #{{ forloop.counter|stringformat:"02d" }}
+                            </div>
+
+                        </div>
+
+                        <!-- EVENT DETAILS -->
+
+                        <div class="showcase-content">
+
+                            <p class="showcase-label">VOLUNTEER OPPORTUNITY</p>
+
+                            <div class="showcase-heading">
+                                <h3>{{ event.title }}</h3>
+                            </div>
+
+                            <p class="showcase-description">
+                                {{ event.description }}
+                            </p>
+
+                            <div class="showcase-info-grid">
+
+                                <div class="showcase-info">
+                                    <span>📅</span>
+                                    <div>
+                                        <small>EVENT DATE</small>
+                                        <strong>{{ event.event_date|date:"d M Y" }}</strong>
+                                    </div>
+                                </div>
+
+                                <div class="showcase-info">
+                                    <span>◷</span>
+                                    <div>
+                                        <small>EVENT TIME</small>
+                                        <strong>
+                                            {{ event.start_time|time:"h:i A" }} –
+                                            {{ event.end_time|time:"h:i A" }}
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="showcase-info">
+                                    <span>📍</span>
+                                    <div>
+                                        <small>LOCATION</small>
+                                        <strong>{{ event.location }}</strong>
+                                    </div>
+                                </div>
+
+                                <div class="showcase-info">
+                                    <span>♧</span>
+                                    <div>
+                                        <small>VOLUNTEER CAPACITY</small>
+                                        <strong>{{ event.capacity }} Volunteers</strong>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            {% if request.user.role == 'ADMIN' %}
+                                <div class="showcase-organizer">
+                                    Organizer:
+                                    <strong>{{ event.organizer|default:"Not assigned" }}</strong>
+                                </div>
+                            {% endif %}
+
+                            {% if request.user.role == 'ORGANIZER' %}
+                                <div class="showcase-actions">
+
+                                    <a href="{% url 'zones_by_event' event.id %}"
+                                       class="showcase-zone-btn">
+                                        Manage Zones →
+                                    </a>
+
+                                    <a href="{% url 'edit_event' event.id %}"
+                                       class="showcase-edit-btn">
+                                        Edit Event →
+                                    </a>
+
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="empty-events">
+                        <div class="empty-icon">▤</div>
+                        <h3>No events available yet</h3>
+                        <p>Events will appear here once they are created.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <footer class="events-footer">
+            © 2026 VolunteerConnect. Making every contribution count.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

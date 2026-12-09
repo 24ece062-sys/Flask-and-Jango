@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Attendance | VolunteerConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #F7F6ED;
+            color: #344B43;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #01332F, #24594D);
+            padding: 35px;
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 28px rgba(1,51,47,.14);
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 29px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #D6E2D8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .back {
+            display: inline-block;
+            background: #F5E5A3;
+            color: #01332F;
+            padding: 13px 20px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .back:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 22px;
+        }
+
+        .heading-line {
+            width: 5px;
+            height: 28px;
+            background: #D9B94E;
+            border-radius: 10px;
+        }
+
+        .section-heading h2 {
+            color: #01332F;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .attendance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 23px;
+        }
+
+        .attendance-card {
+            background: #E8F0E7;
+            border: 1px solid #D4E2D3;
+            border-radius: 19px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(1,51,47,.07);
+            transition: .3s;
+        }
+
+        .attendance-card:nth-child(even) {
+            background: #FFF3CE;
+            border-color: #F0E3B9;
+        }
+
+        .attendance-card:nth-child(3n) {
+            background: #E1ECE7;
+            border-color: #CFDFD6;
+        }
+
+        .attendance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(1,51,47,.13);
+        }
+
+        .card-header {
+            background: #01332F;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar {
+            width: 49px;
+            height: 49px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: #F5E5A3;
+            color: #01332F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .volunteer-info h3 {
+            color: white;
+            font-size: 16px;
+            margin: 0 0 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .volunteer-info span {
+            color: #BFE4C8;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: .7px;
+        }
+
+        .card-body {
+            padding: 23px;
+        }
+
+        .event-name {
+            color: #01332F;
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin: 0 0 18px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+
+        .detail-box {
+            background: rgba(255,255,255,.72);
+            border: 1px solid rgba(1,51,47,.07);
+            padding: 13px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .detail-box span {
+            display: block;
+            color: #7B897D;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 7px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #01332F;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .attendance-form {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(1,51,47,.13);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #01332F;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #C9D7CB;
+            border-radius: 10px;
+            background: rgba(255,255,255,.88);
+            color: #344B43;
+            font-size: 13px;
+            outline: none;
+        }
+
+        select:focus, textarea:focus {
+            border-color: #24594D;
+            box-shadow: 0 0 0 3px rgba(36,89,77,.10);
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .save-btn {
+            width: 100%;
+            border: none;
+            background: #01332F;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .save-btn:hover {
+            background: #24594D;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(1,51,47,.15);
+        }
+
+        .saved-info {
+            color: #64756A;
+            font-size: 11px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            background: #E8F0E7;
+            border: 1px dashed #A8B9A5;
+            padding: 60px 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            background: #D4E5D5;
+            color: #01332F;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        .empty h2 {
+            color: #01332F;
+            margin: 0 0 10px;
+        }
+
+        .empty p {
+            color: #65776B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            color: #82736D;
+            font-size: 12px;
+            padding: 35px 0 10px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 25px 21px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .attendance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="hero">
+        <div>
+            <h1>Manage Attendance</h1>
+            <p>
+                Record and update attendance for volunteers
+                participating in your assigned shifts.
+            </p>
+        </div>
+
+        <a href="{% url 'zone_lead_dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <section>
+
+        <div class="section-heading">
+            <span class="heading-line"></span>
+            <h2>Volunteer Attendance</h2>
+        </div>
+
+        <div class="attendance-grid">
+
+            {% for item in approved_requests %}
+
+            <article class="attendance-card">
+
+                <div class="card-header">
+
+                    <div class="avatar">
+                        {{ item.volunteer.get_full_name|default:item.volunteer.username|first|upper }}
+                    </div>
+
+                    <div class="volunteer-info">
+                        <h3>
+                            {{ item.volunteer.get_full_name|default:item.volunteer.username }}
+                        </h3>
+                        <span>APPROVED VOLUNTEER</span>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p class="event-name">
+                        {{ item.shift.event.title }}
+                    </p>
+
+                    <div class="detail-grid">
+
+                        <div class="detail-box">
+                            <span>Assigned Zone</span>
+                            <strong>{{ item.shift.zone.name|default:"—" }}</strong>
+                        </div>
+
+                        <div class="detail-box">
+                            <span>Shift Name</span>
+                            <strong>{{ item.shift.title }}</strong>
+                        </div>
+
+                        <div class="detail-box">
+                            <span>Shift Date</span>
+                            <strong>{{ item.shift.date|date:"d M Y" }}</strong>
+                        </div>
+
+                        <div class="detail-box">
+                            <span>Assigned Time</span>
+                            <strong>
+                                {{ item.shift.start_time|time:"h:i A" }}
+                                – {{ item.shift.end_time|time:"h:i A" }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <form method="POST" class="attendance-form">
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="request_id"
+                               value="{{ item.id }}">
+
+                        <div class="form-group">
+                            <label>Attendance Status</label>
+
+                            <select name="status" required>
+                                {% for value, label in attendance_choices %}
+                                <option value="{{ value }}"
+                                    {% if item.attendance and item.attendance.status == value %}
+                                        selected
+                                    {% elif not item.attendance and value == 'PRESENT' %}
+                                        selected
+                                    {% endif %}>
+                                    {{ label }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Remarks / Reason</label>
+
+                            <textarea name="remarks"
+                                      placeholder="Enter reason or additional remarks (optional)">{% if item.attendance %}{{ item.attendance.remarks }}{% endif %}</textarea>
+                        </div>
+
+                        <button type="submit" class="save-btn">
+                            ✓ Save Attendance
+                        </button>
+
+                        {% if item.attendance %}
+                        <div class="saved-info">
+                            Last updated: {{ item.attendance.marked_at|date:"d M Y, h:i A" }}
+                        </div>
+                        {% endif %}
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty">
+                <div class="empty-icon">✓</div>
+                <h2>No Approved Volunteers Yet</h2>
+                <p>
+                    Approved volunteers will appear here.
+                    You can record their attendance after their
+                    shift requests have been approved.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        VolunteerConnect | Zone Lead Workspace
+    </footer>
+
+</main>
+
+</body>
+</html>

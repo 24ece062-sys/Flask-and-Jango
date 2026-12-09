@@ -1,0 +1,366 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Zones | VolunteerConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #F7F6ED;
+            color: #344B43;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #01332F, #24594D);
+            padding: 35px;
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 28px rgba(1,51,47,.14);
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            color: #fff;
+            font-size: 29px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #D6E2D8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .back {
+            display: inline-block;
+            background: #F5E5A3;
+            color: #01332F;
+            padding: 13px 20px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .back:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 22px;
+        }
+
+        .heading-line {
+            width: 5px;
+            height: 28px;
+            background: #D9B94E;
+            border-radius: 10px;
+        }
+
+        .section-heading h2 {
+            color: #01332F;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .zone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        .zone-card {
+            background: #E8F0E7;
+            border: 1px solid #D4E2D3;
+            border-radius: 19px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(1,51,47,.07);
+            transition: .3s;
+        }
+
+        .zone-card:nth-child(even) {
+            background: #FFF3CE;
+            border-color: #F0E3B9;
+        }
+
+        .zone-card:nth-child(3n) {
+            background: #E1ECE7;
+            border-color: #CFDFD6;
+        }
+
+        .zone-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(1,51,47,.13);
+        }
+
+        .zone-header {
+            background: #01332F;
+            padding: 23px 24px;
+        }
+
+        .zone-label {
+            display: block;
+            color: #F5E5A3;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .zone-header h3 {
+            color: white;
+            font-size: 20px;
+            line-height: 1.4;
+            margin: 0 0 9px;
+        }
+
+        .event-name {
+            color: #D6E2D8;
+            font-size: 12px;
+        }
+
+        .zone-body {
+            padding: 23px;
+        }
+
+        .description {
+            color: #64756A;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0 0 20px;
+            min-height: 44px;
+        }
+
+        .shift-title {
+            color: #01332F;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0 0 13px;
+        }
+
+        .shift-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+
+        .detail-box {
+            background: rgba(255,255,255,.72);
+            border: 1px solid rgba(1,51,47,.07);
+            padding: 13px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .detail-box span {
+            display: block;
+            color: #7B897D;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 7px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #01332F;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .shift-divider {
+            height: 1px;
+            background: rgba(1,51,47,.12);
+            margin: 19px 0;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            background: #E8F0E7;
+            border: 1px dashed #A8B9A5;
+            padding: 60px 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            background: #D4E5D5;
+            color: #01332F;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        .empty h2 {
+            color: #01332F;
+            margin: 0 0 10px;
+        }
+
+        .empty p {
+            color: #65776B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            color: #82736D;
+            font-size: 12px;
+            padding: 35px 0 10px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 25px 21px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .zone-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="hero">
+        <div>
+            <h1>My Assigned Zones</h1>
+            <p>
+                Manage your assigned zones, explore shift schedules
+                and coordinate your volunteer activities.
+            </p>
+        </div>
+
+        <a href="{% url 'zone_lead_dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <section>
+        <div class="section-heading">
+            <span class="heading-line"></span>
+            <h2>Your Assigned Zones & Shifts</h2>
+        </div>
+
+        <div class="zone-grid">
+
+            {% for shift in shifts %}
+
+            <article class="zone-card">
+
+                <div class="zone-header">
+                    <span class="zone-label">Assigned Zone</span>
+
+                    <h3>{{ shift.zone.name|default:"No Zone" }}</h3>
+
+                    <div class="event-name">
+                        Event: {{ shift.event.title }}
+                    </div>
+                </div>
+
+                <div class="zone-body">
+
+                    <p class="description">
+                        {{ shift.zone.description|default:"No zone description available." }}
+                    </p>
+
+                    <div class="shift-title">
+                        Shift: {{ shift.title }}
+                    </div>
+
+                    <div class="shift-details">
+
+                        <div class="detail-box">
+                            <span>Shift Date</span>
+                            <strong>{{ shift.date|date:"d M Y" }}</strong>
+                        </div>
+
+                        <div class="detail-box">
+                            <span>Required Volunteers</span>
+                            <strong>{{ shift.required_volunteers }} Volunteers</strong>
+                        </div>
+
+                        <div class="detail-box" style="grid-column: 1 / -1;">
+                            <span>Assigned Time</span>
+                            <strong>
+                                {{ shift.start_time|time:"h:i A" }}
+                                – {{ shift.end_time|time:"h:i A" }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty">
+                <div class="empty-icon">⌖</div>
+                <h2>No Zones Assigned Yet</h2>
+                <p>
+                    Your assigned zones and shifts will appear here
+                    once the Organizer assigns shifts to you.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        VolunteerConnect | Zone Lead Workspace
+    </footer>
+
+</main>
+
+</body>
+</html>

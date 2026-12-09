@@ -1,0 +1,395 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assigned Events | VolunteerConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F7F6ED;
+            color: #344B43;
+        }
+
+        .page-container {
+            min-height: 100vh;
+            padding: 35px;
+        }
+
+        /* HERO HEADER */
+        .page-header {
+            background: linear-gradient(120deg, #01332F, #24594D);
+            padding: 32px 35px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 24px rgba(1, 51, 47, 0.15);
+        }
+
+        .header-content h1 {
+            color: #FFFFFF;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header-content p {
+            color: #D6E2D8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #F5E5A3;
+            color: #01332F;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION HEADING */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .heading-line {
+            width: 5px;
+            height: 27px;
+            background: #D9B94E;
+            border-radius: 10px;
+        }
+
+        .section-heading h2 {
+            color: #01332F;
+            font-size: 21px;
+        }
+
+        /* EVENT GRID */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 23px;
+        }
+
+        /* EVENT CARD */
+        .event-card {
+            background: #E8F0E7;
+            border: 1px solid #D4E2D3;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(1, 51, 47, 0.07);
+            transition: 0.3s;
+        }
+
+        .event-card:nth-child(even) {
+            background: #FFF3CE;
+            border-color: #F0E3B9;
+        }
+
+        .event-card:nth-child(3n) {
+            background: #E1ECE7;
+            border-color: #CFDFD6;
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(1, 51, 47, 0.13);
+        }
+
+        .event-card-header {
+            background: #01332F;
+            padding: 22px 24px;
+            position: relative;
+        }
+
+        .event-label {
+            color: #F5E5A3;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .event-card-header h2 {
+            color: #FFFFFF;
+            font-size: 21px;
+            line-height: 1.4;
+        }
+
+        .event-card-body {
+            padding: 23px 24px;
+        }
+
+        .event-description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #53665B;
+            min-height: 72px;
+            margin-bottom: 22px;
+        }
+
+        /* EVENT INFORMATION */
+        .event-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.65);
+            padding: 13px;
+            border-radius: 11px;
+            border: 1px solid rgba(1, 51, 47, 0.07);
+        }
+
+        .info-box span {
+            display: block;
+            color: #748477;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .info-box strong {
+            color: #01332F;
+            font-size: 13px;
+        }
+
+        /* STATUS BADGES */
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-published {
+            background: #CDEBD3;
+            color: #236A39;
+        }
+
+        .status-draft {
+            background: #FFF0C2;
+            color: #876819;
+        }
+
+        .status-completed {
+            background: #DCE5F3;
+            color: #405B83;
+        }
+
+        .status-cancelled {
+            background: #F6DAD5;
+            color: #A13D31;
+        }
+
+        .status-default {
+            background: #E1E8E2;
+            color: #53665B;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            grid-column: 1 / -1;
+            background: #E8F0E7;
+            border: 1px dashed #A8B9A5;
+            padding: 55px 25px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            background: #D4E5D5;
+            color: #01332F;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .empty-state h2 {
+            color: #01332F;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #65776B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            color: #82736D;
+            font-size: 12px;
+            padding: 30px 0 5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .page-container {
+                padding: 18px;
+            }
+
+            .page-header {
+                padding: 25px 20px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header-content h1 {
+                font-size: 23px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="page-container">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="header-content">
+            <h1>My Assigned Events</h1>
+            <p>
+                Explore your assigned events and stay updated
+                on their schedules and status.
+            </p>
+        </div>
+
+        <a href="{% url 'zone_lead_dashboard' %}" class="back-button">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+
+    <!-- EVENTS SECTION -->
+    <section>
+
+        <div class="section-heading">
+            <span class="heading-line"></span>
+            <h2>Your Events</h2>
+        </div>
+
+        <div class="event-grid">
+
+            {% for event in events %}
+
+            <article class="event-card">
+
+                <div class="event-card-header">
+                    <span class="event-label">Assigned Event</span>
+                    <h2>{{ event.title }}</h2>
+                </div>
+
+                <div class="event-card-body">
+
+                    <p class="event-description">
+                        {{ event.description|default:"No description available." }}
+                    </p>
+
+                    <div class="event-info">
+
+                        <div class="info-box">
+                            <span>Event Date</span>
+                            <strong>
+                                {{ event.event_date|date:"d M Y"|default:"Not specified" }}
+                            </strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Event Status</span>
+
+                            {% if event.status == 'PUBLISHED' %}
+                                <strong class="status status-published">
+                                    {{ event.get_status_display }}
+                                </strong>
+                            {% elif event.status == 'DRAFT' %}
+                                <strong class="status status-draft">
+                                    {{ event.get_status_display }}
+                                </strong>
+                            {% elif event.status == 'COMPLETED' %}
+                                <strong class="status status-completed">
+                                    {{ event.get_status_display }}
+                                </strong>
+                            {% elif event.status == 'CANCELLED' %}
+                                <strong class="status status-cancelled">
+                                    {{ event.get_status_display }}
+                                </strong>
+                            {% else %}
+                                <strong class="status status-default">
+                                    {{ event.get_status_display }}
+                                </strong>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-state">
+                <div class="empty-icon">▣</div>
+                <h2>No Events Assigned Yet</h2>
+                <p>
+                    Your assigned events will appear here once
+                    the Organizer assigns shifts to you.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+        VolunteerConnect | Zone Lead Workspace
+    </footer>
+
+</main>
+
+</body>
+</html>

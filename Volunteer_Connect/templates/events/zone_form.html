@@ -1,0 +1,195 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F7F6ED;
+            color: #344B43;
+        }
+
+        .page {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(1,51,47,.08);
+        }
+
+        h1 {
+            color: #01332F;
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: #82736D;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .event-info {
+            background: #E5EEE8;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 22px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #01332F;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #DDE4DC;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #24534B;
+            box-shadow: 0 0 0 3px rgba(36,83,75,.10);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .errorlist {
+            color: #B33A32;
+            font-size: 13px;
+            padding-left: 20px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            background: #01332F;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #F5E5A3;
+            color: #01332F;
+        }
+
+        @media(max-width: 550px) {
+            .page {
+                margin: 22px auto;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="form-card">
+
+        <p class="muted">VolunteerConnect / My Events / Zones</p>
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="muted">
+            Create or update an activity zone for your selected event.
+        </p>
+
+        <div class="event-info">
+            <strong>Selected Event:</strong>
+            <p>{{ event.title }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Zone Name</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">
+                    Zone Description
+                </label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn save-btn">
+                    Save Zone
+                </button>
+
+                <a href="{% url 'zones_by_event' event.id %}"
+                   class="btn cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
