@@ -26,3 +26,6 @@ Thumbs.db
 
 # Uploaded media files
 media/
+
+# Django collected static files
+staticfiles/
