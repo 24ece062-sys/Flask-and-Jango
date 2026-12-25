@@ -97,11 +97,11 @@ def login():
     return render_template("login.html")
 
 
+
 @bp.route("/google")
 def google_login():
 
     if current_user.is_authenticated:
-
         destination = get_dashboard_url(
             current_user._get_current_object()
         )
@@ -110,8 +110,6 @@ def google_login():
             return redirect(destination)
 
         logout_user()
-
-    session["login_portal"] = "participant"
 
     redirect_uri = url_for(
         "auth.google_callback",
@@ -124,19 +122,7 @@ def google_login():
 @bp.route("/google/callback")
 def google_callback():
 
-    if current_user.is_authenticated:
-
-        destination = get_dashboard_url(
-            current_user._get_current_object()
-        )
-
-        if destination:
-            return redirect(destination)
-
-        logout_user()
-
     try:
-
         token = oauth.google.authorize_access_token()
 
         user_info = token.get("userinfo")
@@ -170,30 +156,33 @@ def google_callback():
             )
             return redirect(url_for("auth.login"))
 
+        # First check Google ID
         user = User.query.filter_by(
             google_id=google_id
         ).first()
 
+        # If Google ID is not linked, check registered email
         if not user:
 
-            existing_user = User.query.filter_by(
+            user = User.query.filter_by(
                 email=email
             ).first()
 
-            if existing_user:
+            if user:
 
-                if existing_user.google_id:
+                # Link Google ID to existing account
+                if user.google_id and user.google_id != google_id:
                     flash(
                         "This email is linked to another Google account.",
                         "danger"
                     )
                     return redirect(url_for("auth.login"))
 
-                existing_user.google_id = google_id
-                user = existing_user
+                user.google_id = google_id
 
             else:
 
+                # Create a new participant account only
                 user = User(
                     name=name,
                     email=email,
@@ -203,27 +192,37 @@ def google_callback():
 
                 db.session.add(user)
 
-        if user.role != "participant":
+        # Check account status
+        if not user.is_active:
             db.session.rollback()
             flash(
-                "Google login is available only for participant accounts.",
+                "Your account is inactive. Please contact the administrator.",
                 "danger"
             )
             return redirect(url_for("auth.login"))
 
+        # Save Google account connection
         db.session.commit()
 
+        # Login user with existing role
         login_user(user)
-        flash("Login successful!", "success")
 
-        next_page = request.args.get("next")
+        flash("Google login successful!", "success")
 
-        if next_page and is_safe_url(next_page):
-            return redirect(next_page)
+        # Redirect according to existing account role
+        destination = get_dashboard_url(user)
 
-        return redirect(
-            url_for("participants.dashboard")
+        if destination:
+            return redirect(destination)
+
+        logout_user()
+
+        flash(
+            "Your account role is not authorized.",
+            "danger"
         )
+
+        return redirect(url_for("auth.login"))
 
     except OAuthError:
 
@@ -240,6 +239,20 @@ def google_callback():
 
         return redirect(url_for("auth.login"))
 
+    except Exception:
+
+        db.session.rollback()
+
+        current_app.logger.exception(
+            "Unexpected Google login error"
+        )
+
+        flash(
+            "An unexpected error occurred during Google login.",
+            "danger"
+        )
+
+        return redirect(url_for("auth.login"))
 
 @bp.route("/logout")
 @login_required
