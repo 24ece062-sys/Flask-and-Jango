@@ -9,3 +9,4 @@ pytest
 email-validator
 Authlib
 requests
+gunicorn
