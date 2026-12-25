@@ -250,7 +250,7 @@ The application is organized into the following layers:
 
 ## 10. Project Directory Structure
 
-The following is the complete directory structure of the EventSync project, including Python files, HTML templates, CSS, JavaScript, configuration files, database files, and migration scripts.
+The following is the directory structure of the EventSync project, including Python files, HTML templates, CSS, JavaScript, configuration files, and migration scripts.
 
 ```text
 EventSync/
@@ -258,7 +258,6 @@ EventSync/
 ├── app/
 │   ├── __init__.py
 │   ├── models.py
-│   │
 │   ├── routes/
 │   │   ├── __init__.py
 │   │   ├── admin.py
@@ -274,7 +273,6 @@ EventSync/
 │   │   ├── css/
 │   │   │   ├── style.css
 │   │   │   └── style_backup_before_ui.css
-│   │   │
 │   │   └── js/
 │   │       └── main.js
 │   │
@@ -283,53 +281,41 @@ EventSync/
 │       ├── checkers.html
 │       ├── checkin.html
 │       ├── dashboard.html
-│       ├── events.html
 │       ├── event_form.html
+│       ├── events.html
 │       ├── index.html
 │       ├── login.html
 │       ├── participant_dashboard.html
 │       ├── register.html
+│       ├── session_form.html
 │       ├── sessions.html
 │       ├── sessions_overview.html
-│       ├── session_form.html
-│       │
 │       └── admin/
 │           ├── all_workshops.html
 │           ├── dashboard.html
 │           ├── edit_organizer.html
-│           ├── organizers.html
 │           ├── organizer_form.html
 │           ├── organizer_workshops.html
+│           ├── organizers.html
 │           ├── participants.html
 │           └── reset_organizer_password.html
-│
-├── instance/
-│   └── eventsync.db
 │
 ├── migrations/
 │   ├── alembic.ini
 │   ├── env.py
 │   ├── README
 │   ├── script.py.mako
-│   │
 │   └── versions/
 │       ├── 1cdcd6668077_add_user_active_status.py
 │       ├── 1d48972e2a6a_create_eventsync_database_tables.py
 │       ├── 301261f1d94a_add_google_login_support.py
 │       └── 9b26b96e1f9d_add_checker_assignments.py
 │
-├── tests/
-│
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── config.py
 ├── create_admin.py
 ├── create_admin_account.py
-├── eventsync.db
-├── eventsync_backup.db
-├── eventsync_before_admin.db
-├── eventsync_before_checker_migration.db
 ├── requirements.txt
 ├── run.py
 └── README.md
@@ -339,9 +325,10 @@ EventSync/
 
 | File / Folder | Purpose |
 |---|---|
+| `app/` | Contains the main Flask application. |
 | `app/__init__.py` | Initializes the Flask application and registers extensions and blueprints. |
 | `app/models.py` | Defines database models and relationships. |
-| `routes/` | Contains application route modules. |
+| `app/routes/` | Contains application route modules. |
 | `admin.py` | Admin management operations. |
 | `auth.py` | Login and authentication operations. |
 | `checkers.py` | Volunteer checker management. |
@@ -350,21 +337,18 @@ EventSync/
 | `events.py` | Workshop management. |
 | `participants.py` | Participant registration and dashboard. |
 | `sessions.py` | Workshop session management. |
+| `app/static/` | Contains CSS and JavaScript files. |
 | `style.css` | Main application styling. |
 | `style_backup_before_ui.css` | Previous CSS backup. |
 | `main.js` | Client-side JavaScript functionality. |
-| `base.html` | Common application layout. |
+| `app/templates/` | Contains HTML templates. |
 | `templates/admin/` | Admin interface templates. |
+| `migrations/` | Database migration configuration and history. |
 | `config.py` | Application configuration. |
 | `run.py` | Application entry point. |
 | `requirements.txt` | Python dependencies. |
 | `create_admin.py` | Admin/organizer account creation script. |
 | `create_admin_account.py` | Additional admin account creation script. |
-| `migrations/` | Database migration configuration and history. |
-| `tests/` | Project testing directory. |
-| `eventsync.db` | Root-level SQLite database. |
-| `instance/eventsync.db` | SQLite database located in the Flask instance folder. |
-| `.env` | Environment variables and potentially sensitive configuration. |
 | `.env.example` | Example environment configuration. |
 | `.gitignore` | Specifies files Git should ignore. |
 
@@ -372,6 +356,158 @@ EventSync/
 
 - The `venv/` folder is excluded because it contains installed Python packages rather than project source files.
 - `__pycache__/` contains automatically generated Python cache files.
-- `.env` and database files should not be committed to a public GitHub repository.
-- The `tests/` directory appeared in your folder listing, but no files inside it appeared in the file output.
+- The `.env` file contains sensitive configuration and should not be uploaded to GitHub.
+- Database files are excluded to protect local application data.
+- The `.env.example` file is included to help developers configure the application.
+## 11. Installation and Setup
+
+Follow these steps to run EventSync on your local system.
+
+### 11.1 Prerequisites
+
+- Python 3.x
+- Git
+- Visual Studio Code (recommended)
+- Google Chrome or any modern web browser
+
+### 11.2 Clone the Repository
+
+```bash
+git clone https://github.com/24ece062-sys/Flask-and-Jango.git
+```
+
+### 11.3 Navigate to the EventSync Folder
+
+```bash
+cd Flask-and-Jango/EventSync
+```
+
+### 11.4 Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 11.5 Activate the Virtual Environment
+
+```cmd
+venv\Scripts\activate
+```
+
+### 11.6 Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 11.7 Configure Environment Variables
+
+Create a `.env` file using `.env.example` as a reference.
+
+Add the required application settings and Google OAuth credentials if Google Login is being used.
+
+**Important:** Never upload your `.env` file or secret credentials to GitHub.
+
+### 11.8 Apply Database Migrations
+
+```bash
+python -m flask --app run.py db upgrade
+```
+
+### 11.9 Run the Application
+
+```bash
+python run.py
+```
+
+### 11.10 Open the Application
+
+Visit `http://127.0.0.1:5000` in your browser.
+
+### 11.11 Stop the Application
+
+Press `CTRL + C` in Command Prompt to stop the Flask development server.
+
+---
+
+## 12. Security and Access Control
+
+EventSync implements security measures to protect user accounts, workshop information, and attendance records.
+
+### 12.1 Password Security
+
+- User passwords are stored securely using password hashing.
+- Plain-text passwords are not stored in the database.
+
+### 12.2 Role-Based Access Control
+
+- Access is restricted according to user roles.
+- Admin, Organizer, Participant, and Volunteer Checker have separate permissions.
+- Users cannot access features that are not authorized for their roles.
+
+### 12.3 Authentication and Session Management
+
+- Flask-Login manages user authentication and login sessions.
+- Protected pages require users to log in.
+
+### 12.4 Duplicate Account Prevention
+
+- Email addresses are unique to prevent duplicate user accounts.
+- The application validates account information during registration.
+
+### 12.5 QR-Based Attendance Security
+
+- Each participant receives a unique participant code and QR code.
+- QR codes have an expiry period.
+- Duplicate check-ins are prevented.
+- Attendance verification checks the selected workshop session.
+
+### 12.6 Server-Side Validation
+
+- User inputs are validated on the server.
+- Unauthorized requests are restricted through role and permission checks.
+
+### 12.7 Environment Variable Protection
+
+- Sensitive configuration values and OAuth credentials are stored in environment variables.
+- The `.env` file should not be uploaded to public repositories.
+
+---
+
+## 13. Future Enhancements
+
+1. **Email Notifications:** Send automated registration confirmations, workshop reminders, and attendance updates.
+2. **Advanced Analytics:** Provide detailed attendance reports and workshop performance statistics.
+3. **Mobile-Friendly Interface:** Improve the user experience on smartphones and tablets.
+4. **Automated Certificate Generation:** Generate participation certificates for attendees.
+5. **Cloud Deployment:** Deploy the application to a cloud platform.
+6. **Report Export:** Allow organizers to download participant and attendance reports in PDF and Excel formats.
+7. **Enhanced QR Scanning:** Improve QR scanning functionality for faster participant verification.
+
+---
+
+## 14. Project Information
+
+| Detail | Description |
+|---|---|
+| Project Name | EventSync – Workshop Management System |
+| Developed By | Kanimozhi E |
+| Department | Electronics and Communication Engineering (ECE) |
+| Year | III Year – B.E. |
+| Institution | Vivekanandha College of Engineering for Women |
+| Framework | Python Flask |
+| Database | SQLite |
+| Project Type | Web-Based Application |
+
+---
+
+## 15. Conclusion
+
+EventSync provides a centralized and efficient platform for managing workshops, participant registrations, sessions, and attendance records.
+
+By combining role-based access control, QR-based attendance verification, and real-time attendance monitoring, the system reduces manual work and improves workshop coordination.
+
+The application demonstrates how Python Flask and web technologies can be used to develop a practical workshop management solution.
+
+EventSync aims to make workshop management more organized, secure, and convenient for administrators, organizers, participants, and volunteer checkers.
 
