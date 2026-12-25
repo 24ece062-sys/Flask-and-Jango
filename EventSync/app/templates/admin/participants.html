@@ -1,0 +1,790 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Participants | EventSync{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   EVENTSYNC - PREMIUM PARTICIPANT MANAGEMENT
+========================================== */
+
+.participant-admin {
+    padding-bottom: 35px;
+    animation: participantPageIn 0.8s ease both;
+}
+
+@keyframes participantPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO SECTION */
+
+.participant-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 195px;
+    padding: 38px 42px;
+    margin-bottom: 30px;
+    border-radius: 21px;
+    background: linear-gradient(125deg, #1B2A43, #243653 55%, #405A7F);
+    box-shadow: 0 14px 35px rgba(36,54,83,0.19);
+    color: white;
+}
+
+.participant-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 300px;
+    height: 300px;
+    right: 5%;
+    top: -180px;
+    border: 1px solid rgba(246,217,121,0.28);
+    border-radius: 50%;
+    animation: participantOrbit 18s linear infinite;
+}
+
+.participant-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 215px;
+    height: 215px;
+    right: 10%;
+    bottom: -155px;
+    border: 1px solid rgba(246,217,121,0.24);
+    border-radius: 50%;
+    animation: participantOrbit 15s linear infinite reverse;
+}
+
+@keyframes participantOrbit {
+    to { transform: rotate(360deg); }
+}
+
+.participant-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.participant-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    color: #F6D979;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.participant-hero-label span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F6D979;
+    box-shadow: 0 0 7px #F6D979, 0 0 17px #E5B82E;
+    animation: participantPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes participantPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(1.35); }
+}
+
+.participant-hero h1 {
+    color: #FFFFFF;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.participant-hero p {
+    color: #D8E0EC;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 470px;
+}
+
+.participant-hero-art {
+    position: relative;
+    z-index: 2;
+    width: 108px;
+    height: 108px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 48px;
+    border: 1px solid rgba(246,217,121,0.5);
+    border-radius: 27px;
+    background: rgba(255,255,255,0.08);
+    color: #F6D979;
+    font-size: 43px;
+    box-shadow: 0 0 25px rgba(229,184,46,0.15),
+                inset 0 0 20px rgba(246,217,121,0.06);
+    animation: participantFloat 4s ease-in-out infinite;
+}
+
+@keyframes participantFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+}
+
+/* SECTION HEADING */
+
+.participant-section-heading {
+    margin-bottom: 17px;
+}
+
+.participant-section-heading h2 {
+    color: #243653;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.participant-section-heading p {
+    color: #7D8795;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* SUMMARY CARDS */
+
+.participant-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 30px;
+}
+
+.participant-stat-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 105px;
+    padding: 21px;
+    border: 1px solid #E8E5D9;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #FFFFFF, #FFFDF5);
+    box-shadow: 0 5px 17px rgba(36,54,83,0.06),
+                0 0 12px rgba(229,184,46,0.09);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+    animation: participantCardIn 0.7s ease both;
+}
+
+.participant-stat-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.participant-stat-card:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+@keyframes participantCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.participant-stat-card::before {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    right: -55px;
+    top: -65px;
+    border-radius: 50%;
+    background: rgba(229,184,46,0.12);
+    filter: blur(19px);
+    transition: 0.4s ease;
+}
+
+.participant-stat-card:hover {
+    transform: translateY(-8px);
+    border-color: #E5B82E;
+    box-shadow: 0 13px 28px rgba(36,54,83,0.11),
+                0 0 25px rgba(229,184,46,0.27);
+}
+
+.participant-stat-card:hover::before {
+    transform: scale(1.6);
+    background: rgba(229,184,46,0.27);
+}
+
+.participant-stat-icon {
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #E9EEF6;
+    color: #243653;
+    font-size: 22px;
+    transition: 0.35s ease;
+}
+
+.participant-stat-card:nth-child(2) .participant-stat-icon {
+    background: #FBF4DF;
+    color: #A17B13;
+}
+
+.participant-stat-card:nth-child(3) .participant-stat-icon {
+    background: #EDF5EE;
+    color: #39734A;
+}
+
+.participant-stat-card:hover .participant-stat-icon {
+    transform: scale(1.12) rotate(-7deg);
+    box-shadow: 0 0 20px rgba(229,184,46,0.4);
+}
+
+.participant-stat-info {
+    position: relative;
+    z-index: 1;
+}
+
+.participant-stat-info p {
+    color: #7D8795;
+    font-size: 11px;
+    margin: 0 0 5px;
+}
+
+.participant-stat-info h3 {
+    color: #243653;
+    font-size: 27px;
+    font-weight: 850;
+    margin: 0;
+    text-shadow: 0 0 13px rgba(229,184,46,0.18);
+}
+
+/* DIRECTORY PANEL */
+
+.participant-directory {
+    overflow: hidden;
+    border: 1px solid #E8E5D9;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 24px rgba(36,54,83,0.06);
+}
+
+.participant-directory-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 25px;
+    border-bottom: 1px solid #ECEEF2;
+}
+
+.participant-directory-heading h2 {
+    color: #243653;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.participant-directory-heading p {
+    color: #929BA8;
+    font-size: 11px;
+    margin: 0;
+}
+
+.participant-count {
+    padding: 8px 12px;
+    border: 1px solid #F2E5B8;
+    border-radius: 20px;
+    background: #FBF5DF;
+    color: #8A6A15;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* PARTICIPANT TABLE */
+
+.participant-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.participant-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.participant-table thead {
+    background: #F5F7FA;
+}
+
+.participant-table th {
+    padding: 15px 17px;
+    color: #738096;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.participant-table td {
+    padding: 19px 17px;
+    border-bottom: 1px solid #EEF0F3;
+    color: #46546A;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.participant-table tbody tr {
+    transition: background 0.25s ease;
+}
+
+.participant-table tbody tr:hover {
+    background: #FFFCF2;
+}
+
+.participant-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.participant-id {
+    color: #A18A43 !important;
+    font-weight: 800;
+}
+
+/* PARTICIPANT PROFILE */
+
+.participant-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 170px;
+}
+
+.participant-avatar {
+    position: relative;
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #F6D979;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #F6D979, #E5B82E);
+    color: #243653;
+    font-size: 14px;
+    font-weight: 850;
+    box-shadow: 0 0 12px rgba(229,184,46,0.20);
+    transition: 0.3s ease;
+}
+
+.participant-table tr:hover .participant-avatar {
+    transform: rotate(-6deg) scale(1.08);
+    box-shadow: 0 0 20px rgba(229,184,46,0.48);
+}
+
+.participant-profile strong {
+    display: block;
+    color: #243653;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.participant-profile small {
+    display: block;
+    color: #929BA8;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.participant-email {
+    color: #65738A !important;
+    white-space: nowrap;
+}
+
+/* WORKSHOP BADGE */
+
+.participant-workshop {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 210px;
+    padding: 8px 10px;
+    border: 1px solid #DCE4EF;
+    border-radius: 8px;
+    background: #E9EEF6;
+    color: #344D73;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* REGISTRATION CODE */
+
+.participant-code {
+    display: inline-block;
+    padding: 8px 11px;
+    border: 1px dashed #D8C47F;
+    border-radius: 8px;
+    background: #FFFBEB;
+    color: #806315;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.participant-table tr:hover .participant-code {
+    border-color: #E5B82E;
+    box-shadow: 0 0 12px rgba(229,184,46,0.19);
+}
+
+/* DATE BADGE */
+
+.participant-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #F5F7FA;
+    color: #46546A;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* EMPTY STATE */
+
+.participant-empty {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.participant-empty-icon {
+    display: inline-flex;
+    width: 70px;
+    height: 70px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border: 1px solid #F2E5B8;
+    border-radius: 22px;
+    background: #FBF5DF;
+    color: #A17B13;
+    font-size: 30px;
+    animation: participantFloat 4s ease-in-out infinite;
+}
+
+.participant-empty h3 {
+    color: #243653;
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.participant-empty p {
+    color: #929BA8;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .participant-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .participant-hero {
+        min-height: 160px;
+        padding: 25px;
+    }
+
+    .participant-hero h1 {
+        font-size: 23px;
+    }
+
+    .participant-hero-art {
+        width: 65px;
+        height: 65px;
+        margin-right: 0;
+        font-size: 28px;
+    }
+
+    .participant-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .participant-directory-heading {
+        padding: 18px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .participant-admin,
+    .participant-hero-art,
+    .participant-hero::before,
+    .participant-hero::after,
+    .participant-stat-card,
+    .participant-empty-icon,
+    .participant-hero-label span {
+        animation: none;
+    }
+
+    .participant-stat-card,
+    .participant-stat-icon,
+    .participant-avatar,
+    .participant-code {
+        transition: none;
+    }
+}
+</style>
+
+
+{% set workshop_ids = participants|map(attribute='event_id')|unique|list %}
+
+
+<div class="participant-admin">
+
+    <!-- HERO BANNER -->
+
+    <section class="participant-hero">
+
+        <div class="participant-hero-content">
+
+            <div class="participant-hero-label">
+                <span></span>
+                EVENTSYNC ADMINISTRATION
+            </div>
+
+            <h1>Manage Participants</h1>
+
+            <p>
+                Discover registered participants, explore their workshop
+                connections and monitor registration activity.
+            </p>
+
+        </div>
+
+        <div class="participant-hero-art">
+            ♙
+        </div>
+
+    </section>
+
+
+    <!-- OVERVIEW -->
+
+    <div class="participant-section-heading">
+
+        <h2>Participant Overview</h2>
+
+        <p>A quick overview of participant registrations.</p>
+
+    </div>
+
+
+    <div class="participant-stats">
+
+        <div class="participant-stat-card">
+
+            <div class="participant-stat-icon">♙</div>
+
+            <div class="participant-stat-info">
+                <p>Total Participants</p>
+                <h3>{{ participants|length }}</h3>
+            </div>
+
+        </div>
+
+
+        <div class="participant-stat-card">
+
+            <div class="participant-stat-icon">▤</div>
+
+            <div class="participant-stat-info">
+                <p>Workshops Represented</p>
+                <h3>{{ workshop_ids|length }}</h3>
+            </div>
+
+        </div>
+
+
+        <div class="participant-stat-card">
+
+            <div class="participant-stat-icon">✓</div>
+
+            <div class="participant-stat-info">
+                <p>Total Registrations</p>
+                <h3>{{ participants|length }}</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PARTICIPANT DIRECTORY -->
+
+    <section class="participant-directory">
+
+        <div class="participant-directory-heading">
+
+            <div>
+                <h2>Registered Participants</h2>
+                <p>Participant profiles and workshop registration details.</p>
+            </div>
+
+            <span class="participant-count">
+                {{ participants|length }} PARTICIPANTS
+            </span>
+
+        </div>
+
+
+        {% if participants %}
+
+        <div class="participant-table-wrapper">
+
+            <table class="participant-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Participant</th>
+                        <th>Email Address</th>
+                        <th>Workshop</th>
+                        <th>Registration Code</th>
+                        <th>Registered On</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for participant in participants %}
+
+                    <tr>
+
+                        <td class="participant-id">
+                            #{{ participant.id }}
+                        </td>
+
+                        <td>
+
+                            <div class="participant-profile">
+
+                                <div class="participant-avatar">
+                                    {{ participant.name[0]|upper if participant.name else '?' }}
+                                </div>
+
+                                <div>
+                                    <strong>{{ participant.name }}</strong>
+                                    <small>Registered Participant</small>
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td class="participant-email">
+                            {{ participant.email }}
+                        </td>
+
+                        <td>
+
+                            <span class="participant-workshop">
+                                ▤
+                                {{ participant.event.title if participant.event else "N/A" }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="participant-code">
+                                {{ participant.participant_code }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="participant-date">
+                                ◷
+                                {{ participant.registered_at.strftime('%d %b %Y') if participant.registered_at else "N/A" }}
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="participant-empty">
+
+            <div class="participant-empty-icon">♙</div>
+
+            <h3>No Participants Yet</h3>
+
+            <p>
+                Participant registrations will appear here when
+                someone registers for a workshop.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

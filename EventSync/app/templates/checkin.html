@@ -1,0 +1,1011 @@
+
+{% extends "base.html" %}
+
+{% block title %}Live Entry Control | EventSync{% endblock %}
+
+{% block content %}
+
+<section class="checkin-control-page">
+
+    <div class="checkin-topbar">
+        <div>
+            <span class="checkin-eyebrow">EVENTSYNC / ENTRY MANAGEMENT</span>
+            <h1>Live Entry Control</h1>
+            <p>Verify participant registrations and manage workshop access.</p>
+        </div>
+
+        <div class="checkin-live-status">
+            <span class="checkin-live-dot"></span>
+            ENTRY SYSTEM
+            <strong>READY</strong>
+        </div>
+    </div>
+
+    <div class="checkin-main-layout">
+
+        <!-- LEFT: PARTICIPANT VERIFICATION -->
+
+        <div class="checkin-verification-card">
+
+            <div class="checkin-card-heading">
+                <div class="checkin-heading-icon">✓</div>
+
+                <div>
+                    <span class="checkin-small-label">PARTICIPANT VERIFICATION</span>
+                    <h2>Authorize Entry</h2>
+                    <p>Scan a QR code or enter the registration details.</p>
+                </div>
+            </div>
+
+            <!-- QR SCANNER -->
+
+            <div class="checkin-qr-scanner-section">
+
+                <div class="checkin-qr-heading">
+                    <span>▦</span>
+                    <div>
+                        <h3>Scan Participant QR</h3>
+                        <p>Use your camera to scan the participant's QR code.</p>
+                    </div>
+                </div>
+
+                <div id="checkin-qr-reader"></div>
+
+                <div class="checkin-scanner-controls">
+
+                    <button
+                        type="button"
+                        id="start-qr-scanner"
+                        class="checkin-scan-button"
+                    >
+                        <span>▦</span>
+                        Start Scanner
+                    </button>
+
+                    <button
+                        type="button"
+                        id="stop-qr-scanner"
+                        class="checkin-stop-button"
+                        disabled
+                    >
+                        Stop Scanner
+                    </button>
+
+                </div>
+
+                <p id="qr-scan-status" class="checkin-scan-status">
+                    Camera scanner is currently stopped.
+                </p>
+
+            </div>
+
+            <div class="checkin-or-divider">
+                <span>OR ENTER MANUALLY</span>
+            </div>
+
+            <!-- CHECK-IN FORM -->
+
+            <form method="POST" class="checkin-form" id="checkin-form">
+
+                <div class="checkin-input-section">
+                    <label for="participant_code">REGISTRATION CODE</label>
+
+                    <div class="checkin-code-input">
+                        <span>⌗</span>
+
+                        <input
+                            type="text"
+                            id="participant_code"
+                            name="participant_code"
+                            placeholder="Enter unique participant code"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                    <small>
+                        The scanned QR code will automatically fill this field.
+                    </small>
+                </div>
+
+                <div class="checkin-input-section">
+                    <label for="session_id">SELECT WORKSHOP SESSION</label>
+
+                    <select id="session_id" name="session_id" required>
+                        <option value="">Choose a session</option>
+
+                        {% for session in sessions %}
+                            <option value="{{ session.id }}">
+                                {{ session.title }} ({{ session.event.title }})
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <!-- PARTICIPANT PREVIEW -->
+
+                <div id="participant-preview" class="participant-preview" hidden>
+
+                    <div class="preview-heading">
+                        <span>✓</span>
+                        <div>
+                            <h3>Participant Verification</h3>
+                            <p>Registration details retrieved successfully.</p>
+                        </div>
+                    </div>
+
+                    <div class="preview-details">
+
+                        <div class="preview-detail-item">
+                            <span>PARTICIPANT NAME</span>
+                            <strong id="preview-name">-</strong>
+                        </div>
+
+                        <div class="preview-detail-item">
+                            <span>EMAIL ADDRESS</span>
+                            <strong id="preview-email">-</strong>
+                        </div>
+
+                        <div class="preview-detail-item">
+                            <span>WORKSHOP</span>
+                            <strong id="preview-workshop">-</strong>
+                        </div>
+
+                        <div class="preview-detail-item">
+                            <span>SELECTED SESSION</span>
+                            <strong id="preview-session">-</strong>
+                        </div>
+
+                        <div class="preview-detail-item">
+                            <span>SESSION CAPACITY</span>
+                            <strong id="preview-capacity">-</strong>
+                        </div>
+
+                    </div>
+
+                    <div id="preview-attendance-status" class="preview-attendance-status">
+                        Awaiting verification
+                    </div>
+
+                </div>
+
+                <!-- VERIFY BUTTON -->
+
+                <button
+                    type="button"
+                    id="verify-participant-button"
+                    class="checkin-verify-button"
+                >
+                    <span>⌕</span>
+                    Verify Participant
+                    <span class="checkin-button-arrow">→</span>
+                </button>
+
+                <!-- FINAL CHECK-IN BUTTON -->
+
+                <button
+                    type="submit"
+                    id="confirm-checkin-button"
+                    class="checkin-verify-button"
+                    disabled
+                >
+                    <span>✓</span>
+                    Confirm Check-In
+                    <span class="checkin-button-arrow">→</span>
+                </button>
+
+                <div class="checkin-security-note">
+                    <span>◈</span>
+                    <p>
+                        Attendance will only be recorded after successful verification and confirmation.
+                    </p>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- RIGHT: ENTRY CONTROL PANEL -->
+
+        <aside class="checkin-control-panel">
+
+            <div class="checkin-panel-decoration">✦</div>
+
+            <span class="checkin-panel-label">WORKSHOP ACCESS SYSTEM</span>
+
+            <div class="checkin-visual">
+                <div class="checkin-visual-ring checkin-ring-one"></div>
+                <div class="checkin-visual-ring checkin-ring-two"></div>
+
+                <div class="checkin-visual-center">
+                    <span>✓</span>
+                </div>
+            </div>
+
+            <h2>Every Entry<br>Matters.</h2>
+
+            <p>
+                Keep your workshop organized with a reliable participant verification process.
+            </p>
+
+            <div class="checkin-process">
+
+                <div class="checkin-process-item">
+                    <span>01</span>
+                    <div>
+                        <strong>Identify</strong>
+                        <small>Scan QR or enter participant code</small>
+                    </div>
+                </div>
+
+                <div class="checkin-process-line"></div>
+
+                <div class="checkin-process-item">
+                    <span>02</span>
+                    <div>
+                        <strong>Verify</strong>
+                        <small>Check participant registration</small>
+                    </div>
+                </div>
+
+                <div class="checkin-process-line"></div>
+
+                <div class="checkin-process-item">
+                    <span>03</span>
+                    <div>
+                        <strong>Record Entry</strong>
+                        <small>Confirm participant check-in</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LIVE ENTRY INTELLIGENCE -->
+
+            <div class="entry-intelligence">
+
+                <div class="entry-intelligence-heading">
+                    <span class="entry-intelligence-icon">✦</span>
+
+                    <div>
+                        <span>LIVE OVERVIEW</span>
+                        <h3>Entry Intelligence</h3>
+                    </div>
+
+                    <span class="entry-live-badge" id="live-sync-status">
+                        <span class="live-sync-dot"></span>
+                        LIVE SYNC
+                    </span>
+                </div>
+
+                <div class="entry-stats-grid">
+
+                    <div class="entry-stat-card">
+                        <span class="entry-stat-icon">♙</span>
+                        <strong id="live-registered">{{ total_registered|default(0) }}</strong>
+                        <small>REGISTERED</small>
+                    </div>
+
+                    <div class="entry-stat-card">
+                        <span class="entry-stat-icon">✓</span>
+                        <strong id="live-checked-in">{{ total_checked_in|default(0) }}</strong>
+                        <small>CHECKED IN</small>
+                    </div>
+
+                    <div class="entry-stat-card entry-stat-wide">
+                        <span class="entry-stat-icon">◷</span>
+                        <strong id="live-pending">{{ total_pending|default(0) }}</strong>
+                        <small>AWAITING ENTRY</small>
+                    </div>
+
+                </div>
+
+                <div class="entry-progress-section">
+
+                    <div class="entry-progress-heading">
+                        <span>Attendance Progress</span>
+                        <strong id="live-progress-text">{{ overall_progress|default(0) }}%</strong>
+                    </div>
+
+                    <div class="entry-progress-track">
+                        <div
+                            id="live-progress-bar"
+                            class="entry-progress-fill"
+                            style="--progress: {{ overall_progress|default(0)|int }}%;"
+                        ></div>
+                    </div>
+
+                    <p>
+                        <span id="live-completion-text">
+                            {{ total_checked_in|default(0) }} of
+                            {{ total_registered|default(0) }}
+                            session registrations completed.
+                        </span>
+                    </p>
+
+                    <div class="live-last-updated">
+                        <span>Last updated:</span>
+                        <strong id="live-last-updated">Waiting...</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SESSION-WISE ATTENDANCE -->
+
+            <div class="session-intelligence">
+
+                <div class="session-intelligence-heading">
+                    <div>
+                        <span>SESSION BREAKDOWN</span>
+                        <h3>Attendance by Session</h3>
+                    </div>
+                    <span class="session-heading-icon">◈</span>
+                </div>
+
+            {% for item in attendance_data %}
+
+            <div
+                class="session-attendance-card"
+                data-session-id="{{ item.session_id }}"
+            >
+
+                <div class="session-card-top">
+                    <h4>{{ item.session_title }}</h4>
+
+                    {% if item.status == "COMPLETED" %}
+                        <span class="session-status status-completed live-session-status">
+                            ✓ COMPLETED
+                        </span>
+
+                    {% elif item.status == "IN PROGRESS" %}
+                        <span class="session-status status-progress live-session-status">
+                            ◷ IN PROGRESS
+                        </span>
+
+                    {% else %}
+                        <span class="session-status status-awaiting live-session-status">
+                            ○ AWAITING ENTRY
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="session-attendance-count">
+                    <strong class="live-session-checked">{{ item.checked_in }}</strong>
+                    <span>
+                        / <span class="live-session-registered">{{ item.registered }}</span>
+                        checked in
+                    </span>
+                </div>
+
+                <div class="session-progress-track">
+                    <div
+                        class="session-progress-fill live-session-progress"
+                        style="--progress: {{ item.progress|int }}%;"
+                    ></div>
+                </div>
+
+                <div class="session-attendance-footer">
+                    <span>
+                        <span class="live-session-percentage">{{ item.progress }}</span>% attendance
+                    </span>
+
+                    <span>
+                        <span class="live-session-pending">{{ item.pending }}</span> pending
+                    </span>
+                </div>
+
+<!-- SESSION CAPACITY -->
+
+<div class="session-capacity-info">
+
+    <div class="session-capacity-heading">
+        <span>Session Capacity</span>
+
+        {% if item.registered >= item.capacity %}
+            <span class="capacity-full live-capacity-status">FULL</span>
+        {% else %}
+            <span class="capacity-available live-capacity-status">AVAILABLE</span>
+        {% endif %}
+    </div>
+
+    <div class="session-seats-remaining">
+    <span>Remaining Seats</span>
+
+    <strong class="live-seats-remaining">
+        {{ [item.capacity - item.registered, 0]|max }}
+    </strong>
+</div>
+
+<div class="session-capacity-percentage">
+    <span>Capacity Used</span>
+
+    <strong class="live-capacity-percentage">
+        {{ ((item.registered / item.capacity) * 100)|int if item.capacity > 0 else 0 }}%
+    </strong>
+</div>
+
+    <div class="session-capacity-track">
+        <div
+            class="session-capacity-fill live-capacity-fill"
+            style="--capacity-progress: {{ ((item.registered / item.capacity) * 100)|int if item.capacity > 0 else 0 }}%;"
+        ></div>
+    </div>
+
+</div>
+
+            </div>
+
+            {% else %}
+
+            <p class="session-empty-message">
+                No active sessions available for attendance tracking.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+
+            <!-- EVENTSYNC SIGNATURE -->
+
+            <div class="checkin-signature">
+
+                <div class="checkin-signature-line"></div>
+
+                <span class="checkin-signature-logo">E</span>
+
+                <h3>One Scan. One Seamless Entry.</h3>
+
+                <p>Learn. Connect. Participate.</p>
+
+            </div>
+
+            <div class="checkin-panel-footer">
+                EVENTSYNC · LIVE WORKSHOP CHECK-IN
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<!-- QR SCANNER LIBRARY -->
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const startButton = document.getElementById("start-qr-scanner");
+    const stopButton = document.getElementById("stop-qr-scanner");
+
+    const codeInput = document.getElementById("participant_code");
+    const sessionSelect = document.getElementById("session_id");
+
+    const scanStatus = document.getElementById("qr-scan-status");
+
+    const verifyButton = document.getElementById("verify-participant-button");
+    const confirmButton = document.getElementById("confirm-checkin-button");
+
+    const preview = document.getElementById("participant-preview");
+    const attendanceStatus = document.getElementById("preview-attendance-status");
+
+    let qrScanner = null;
+    let scannerRunning = false;
+    let verifiedCode = "";
+    let verifiedSession = "";
+
+    // RESET VERIFICATION
+
+    function resetPreview() {
+
+        verifiedCode = "";
+        verifiedSession = "";
+
+        preview.hidden = true;
+        confirmButton.disabled = true;
+
+    }
+
+    codeInput.addEventListener("input", resetPreview);
+    sessionSelect.addEventListener("change", resetPreview);
+
+    // VERIFY PARTICIPANT
+
+    async function verifyParticipant() {
+
+        const code = codeInput.value.trim();
+        const sessionId = sessionSelect.value;
+
+        resetPreview();
+
+        if (!code) {
+            alert("Please enter or scan a participant code.");
+            return;
+        }
+
+        if (!sessionId) {
+            alert("Please select a workshop session.");
+            return;
+        }
+
+        verifyButton.disabled = true;
+        verifyButton.textContent = "Verifying...";
+
+        try {
+
+            const response = await fetch(
+                "{{ url_for('checkin.verify_participant') }}",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        participant_code: code,
+                        session_id: sessionId
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.valid) {
+                alert(data.message || "Participant verification failed.");
+                return;
+            }
+
+            // DISPLAY PARTICIPANT INFORMATION
+
+            document.getElementById("preview-name").textContent =
+                data.participant.name;
+
+            document.getElementById("preview-email").textContent =
+                data.participant.email;
+
+            document.getElementById("preview-workshop").textContent =
+                data.workshop.title;
+
+            document.getElementById("preview-session").textContent =
+                data.session.title;
+
+            document.getElementById("preview-capacity").textContent =
+                data.session.attendance_count + " / " +
+                data.session.capacity;
+
+            attendanceStatus.textContent = data.attendance_status;
+
+            if (data.can_check_in) {
+
+                attendanceStatus.className =
+                    "preview-attendance-status preview-eligible";
+
+                verifiedCode = code;
+                verifiedSession = sessionId;
+
+                confirmButton.disabled = false;
+
+            } else {
+
+                attendanceStatus.className =
+                    "preview-attendance-status preview-ineligible";
+
+                confirmButton.disabled = true;
+
+            }
+
+            preview.hidden = false;
+
+        } catch (error) {
+
+            console.error("Verification error:", error);
+
+            alert("Unable to verify participant. Please try again.");
+
+        } finally {
+
+            verifyButton.disabled = false;
+
+            verifyButton.innerHTML =
+                '<span>⌕</span> Verify Participant <span class="checkin-button-arrow">→</span>';
+
+        }
+
+    }
+
+    verifyButton.addEventListener("click", verifyParticipant);
+
+    // FINAL FORM VALIDATION
+
+    document.getElementById("checkin-form").addEventListener(
+        "submit",
+        function (event) {
+
+            if (
+                !verifiedCode ||
+                !verifiedSession ||
+                codeInput.value.trim() !== verifiedCode ||
+                sessionSelect.value !== verifiedSession
+            ) {
+
+                event.preventDefault();
+
+                alert("Please verify the participant before confirming check-in.");
+
+            }
+
+        }
+    );
+
+    // START QR SCANNER
+
+    startButton.addEventListener("click", async function () {
+
+        if (scannerRunning) {
+            return;
+        }
+
+        if (typeof Html5Qrcode === "undefined") {
+
+            scanStatus.textContent =
+                "QR scanner library could not be loaded. Check your internet connection.";
+
+            return;
+        }
+
+        qrScanner = new Html5Qrcode("checkin-qr-reader");
+
+        const config = {
+            fps: 10,
+            qrbox: {
+                width: 250,
+                height: 250
+            }
+        };
+
+        try {
+
+            await qrScanner.start(
+                { facingMode: "environment" },
+                config,
+
+                async function (decodedText) {
+
+                    codeInput.value = decodedText;
+
+                    resetPreview();
+
+                    scanStatus.textContent =
+                        "QR code scanned successfully! Registration code filled.";
+
+                    if (scannerRunning) {
+
+                        scannerRunning = false;
+
+                        try {
+                            await qrScanner.stop();
+                        } catch (error) {
+                            console.error(error);
+                        }
+
+                        startButton.disabled = false;
+                        stopButton.disabled = true;
+
+                    }
+
+                    // AUTOMATICALLY VERIFY AFTER QR SCAN
+
+                    await verifyParticipant();
+
+                }
+            );
+
+            scannerRunning = true;
+
+            startButton.disabled = true;
+            stopButton.disabled = false;
+
+            scanStatus.textContent =
+                "Camera is active. Point it at the participant's QR code.";
+
+        } catch (error) {
+
+            scanStatus.textContent =
+                "Unable to access camera. Please allow camera permission and try again.";
+
+            console.error("Camera error:", error);
+
+            qrScanner = null;
+            scannerRunning = false;
+
+        }
+
+    });
+
+    // STOP QR SCANNER
+
+    stopButton.addEventListener("click", async function () {
+
+        if (!qrScanner || !scannerRunning) {
+            return;
+        }
+
+        try {
+
+            await qrScanner.stop();
+
+            scannerRunning = false;
+
+            startButton.disabled = false;
+            stopButton.disabled = true;
+
+            scanStatus.textContent = "Camera scanner stopped.";
+
+        } catch (error) {
+
+            console.error("Scanner stop error:", error);
+
+            scanStatus.textContent = "Unable to stop scanner.";
+
+        }
+
+    });
+
+});
+
+async function updateLiveAttendance() {
+
+    try {
+
+        const response = await fetch(
+            "/checkin/live-attendance"
+        );
+
+        if (!response.ok) {
+            return;
+        }
+
+        const data = await response.json();
+
+        // UPDATE LAST SYNC TIME
+
+const lastUpdated = document.getElementById("live-last-updated");
+
+if (lastUpdated) {
+    lastUpdated.textContent = new Date().toLocaleTimeString();
+}
+
+// UPDATE COMPLETION MESSAGE
+
+const completionText = document.getElementById("live-completion-text");
+
+if (completionText) {
+    completionText.textContent =
+        `${data.total_checked_in} of ${data.total_registered} session registrations completed.`;
+}
+
+        // UPDATE OVERALL STATISTICS
+
+        const registeredNumber = document.getElementById("live-registered");
+
+if (registeredNumber.textContent !== String(data.total_registered)) {
+
+    registeredNumber.textContent = data.total_registered;
+
+    registeredNumber.classList.remove("attendance-number-update");
+
+    void registeredNumber.offsetWidth;
+
+    registeredNumber.classList.add("attendance-number-update");
+}
+            const checkedInNumber = document.getElementById("live-checked-in");
+
+        if (checkedInNumber.textContent !== String(data.total_checked_in)) {
+
+            checkedInNumber.textContent = data.total_checked_in;
+
+            checkedInNumber.classList.remove("attendance-number-update");
+
+            void checkedInNumber.offsetWidth;
+
+            checkedInNumber.classList.add("attendance-number-update");
+        }
+
+        const pendingNumber = document.getElementById("live-pending");
+
+if (pendingNumber.textContent !== String(data.total_pending)) {
+
+    pendingNumber.textContent = data.total_pending;
+
+    pendingNumber.classList.remove("attendance-number-update");
+
+    void pendingNumber.offsetWidth;
+
+    pendingNumber.classList.add("attendance-number-update");
+}
+
+        const progressNumber = document.getElementById("live-progress-text");
+
+if (progressNumber.textContent !== data.overall_progress + "%") {
+
+    progressNumber.textContent = data.overall_progress + "%";
+
+    progressNumber.classList.remove("attendance-number-update");
+
+    void progressNumber.offsetWidth;
+
+    progressNumber.classList.add("attendance-number-update");
+}
+
+        document.getElementById("live-progress-bar").style.setProperty(
+            "--progress",
+            data.overall_progress + "%"
+        );
+
+        // UPDATE EACH SESSION
+
+        data.sessions.forEach(session => {
+
+            const card = document.querySelector(
+                `[data-session-id="${session.session_id}"]`
+            );
+
+            if (!card) return;
+
+            const sessionChecked = card.querySelector(".live-session-checked");
+
+if (sessionChecked.textContent !== String(session.checked_in)) {
+
+    sessionChecked.textContent = session.checked_in;
+
+    sessionChecked.classList.remove("attendance-number-update");
+
+    void sessionChecked.offsetWidth;
+
+    sessionChecked.classList.add("attendance-number-update");
+}
+            card.querySelector(".live-session-registered").textContent =
+                session.registered;
+
+            const sessionPercentage = card.querySelector(".live-session-percentage");
+
+if (sessionPercentage.textContent !== String(session.progress)) {
+
+    sessionPercentage.textContent = session.progress;
+
+    sessionPercentage.classList.remove("attendance-number-update");
+
+    void sessionPercentage.offsetWidth;
+
+    sessionPercentage.classList.add("attendance-number-update");
+}
+            const sessionPending = card.querySelector(".live-session-pending");
+
+if (sessionPending.textContent !== String(session.pending)) {
+
+    sessionPending.textContent = session.pending;
+
+    sessionPending.classList.remove("attendance-number-update");
+
+    void sessionPending.offsetWidth;
+
+    sessionPending.classList.add("attendance-number-update");
+}
+            card.querySelector(".live-session-progress").style.setProperty(
+                "--progress",
+                session.progress + "%"
+            );
+
+            // UPDATE REMAINING SEATS
+
+const remainingSeats = card.querySelector(".live-seats-remaining");
+
+if (remainingSeats) {
+    remainingSeats.textContent = Math.max(
+        session.capacity - session.registered,
+        0
+    );
+}
+
+
+// UPDATE CAPACITY PERCENTAGE
+
+const capacityPercentage = card.querySelector(
+    ".live-capacity-percentage"
+);
+
+if (capacityPercentage) {
+    const usedPercentage = session.capacity > 0
+        ? Math.round(
+            (session.registered / session.capacity) * 100
+        )
+        : 0;
+
+    capacityPercentage.textContent = usedPercentage + "%";
+}
+
+// UPDATE CAPACITY PROGRESS BAR
+
+const capacityBar = card.querySelector(".live-capacity-fill");
+
+if (capacityBar) {
+    const capacityProgress = session.capacity > 0
+        ? Math.round(
+            (session.registered / session.capacity) * 100
+        )
+        : 0;
+
+    capacityBar.style.setProperty(
+        "--capacity-progress",
+        capacityProgress + "%"
+    );
+}
+
+// UPDATE SESSION AVAILABILITY
+
+const capacityStatus = card.querySelector(".live-capacity-status");
+
+if (capacityStatus) {
+    if (session.registered >= session.capacity) {
+        capacityStatus.textContent = "FULL";
+        capacityStatus.className =
+            "capacity-full live-capacity-status";
+    } else {
+        capacityStatus.textContent = "AVAILABLE";
+        capacityStatus.className =
+            "capacity-available live-capacity-status";
+    }
+}
+
+            // UPDATE SESSION STATUS
+
+            const status = card.querySelector(".live-session-status");
+            const newStatus = session.status;
+
+if (!status.textContent.includes(newStatus)) {
+    status.classList.remove("attendance-number-update");
+    void status.offsetWidth;
+    status.classList.add("attendance-number-update");
+}
+
+            status.className = "session-status live-session-status";
+
+            if (session.status === "COMPLETED") {
+
+                status.classList.add("status-completed");
+                status.textContent = "✓ COMPLETED";
+
+            } else if (session.status === "IN PROGRESS") {
+
+                status.classList.add("status-progress");
+                status.textContent = "◷ IN PROGRESS";
+
+            } else {
+
+                status.classList.add("status-awaiting");
+                status.textContent = "○ AWAITING ENTRY";
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Live attendance update failed:", error);
+
+    }
+
+}
+
+// Refresh attendance every 5 seconds.
+
+updateLiveAttendance();
+
+setInterval(updateLiveAttendance, 5000);
+
+</script>
+
+{% endblock %}

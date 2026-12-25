@@ -1,0 +1,719 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Organizers | EventSync{% endblock %}
+
+{% block content %}
+
+<style>
+/* =================================
+   PREMIUM ORGANIZER MANAGEMENT
+================================= */
+
+.organizer-page {
+    animation: orgFade 0.6s ease both;
+    padding-bottom: 30px;
+}
+
+@keyframes orgFade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page Heading */
+
+.org-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.org-page-heading h1 {
+    color: #243653;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.org-page-heading p {
+    color: #7D8795;
+    font-size: 13px;
+    margin: 0;
+}
+
+.org-create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 19px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #344D73, #243653);
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    font-weight: 750;
+    box-shadow: 0 5px 15px rgba(36,54,83,0.16);
+    transition: 0.25s ease;
+    white-space: nowrap;
+}
+
+.org-create-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(36,54,83,0.23);
+    background: #344D73;
+}
+
+.org-create-btn span {
+    color: #F6D979;
+    font-size: 19px;
+}
+
+/* Summary Cards */
+
+.org-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.org-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E8E5D9;
+    box-shadow: 0 4px 15px rgba(36,54,83,0.045);
+    transition: 0.25s ease;
+}
+
+.org-summary-card:hover {
+    transform: translateY(-5px);
+    border-color: #E5B82E;
+    box-shadow: 0 9px 22px rgba(36,54,83,0.09);
+}
+
+.org-summary-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #E9EEF6;
+    color: #243653;
+    font-size: 20px;
+}
+
+.org-summary-card:nth-child(2) .org-summary-icon {
+    background: #EDF5EE;
+    color: #39734A;
+}
+
+.org-summary-card:nth-child(3) .org-summary-icon {
+    background: #FBF4DF;
+    color: #A17B13;
+}
+
+.org-summary-card p {
+    color: #7D8795;
+    font-size: 11px;
+    margin: 0 0 5px;
+}
+
+.org-summary-card h3 {
+    color: #243653;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* Organizer Table Container */
+
+.org-table-panel {
+    background: #FFFFFF;
+    border: 1px solid #E8E5D9;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(36,54,83,0.055);
+}
+
+.org-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 25px;
+    border-bottom: 1px solid #ECEEF2;
+}
+
+.org-table-heading h2 {
+    color: #243653;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.org-table-heading p {
+    color: #929BA8;
+    font-size: 11px;
+    margin: 0;
+}
+
+.org-count-label {
+    padding: 7px 12px;
+    background: #FBF5DF;
+    border: 1px solid #F2E5B8;
+    color: #8A6A15;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* Table */
+
+.org-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.org-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.org-table thead {
+    background: #F5F7FA;
+}
+
+.org-table th {
+    padding: 15px 17px;
+    color: #738096;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.org-table td {
+    padding: 19px 17px;
+    border-bottom: 1px solid #EEF0F3;
+    color: #46546A;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.org-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.org-table tbody tr:hover {
+    background: #FFFCF2;
+}
+
+.org-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.org-id {
+    color: #9AA3AF !important;
+    font-weight: 750;
+}
+
+.org-person {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 160px;
+}
+
+.org-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #F6D979, #E5B82E);
+    color: #243653;
+    font-size: 14px;
+    font-weight: 850;
+    box-shadow: 0 3px 9px rgba(229,184,46,0.16);
+}
+
+.org-person strong {
+    display: block;
+    color: #243653;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.org-person small {
+    display: block;
+    color: #9AA3AF;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.org-email {
+    color: #65738A !important;
+    white-space: nowrap;
+}
+
+.org-date {
+    color: #7D8795 !important;
+    white-space: nowrap;
+}
+
+/* Status Badges */
+
+.org-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.org-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.org-status.active {
+    color: #287044;
+    background: #EAF5ED;
+    border: 1px solid #D4EBDD;
+}
+
+.org-status.active::before {
+    background: #3A9B5C;
+    box-shadow: 0 0 7px rgba(58,155,92,0.4);
+}
+
+.org-status.inactive {
+    color: #A16E24;
+    background: #FFF5E7;
+    border: 1px solid #F4E2C4;
+}
+
+.org-status.inactive::before {
+    background: #D69B3C;
+}
+
+/* Action Buttons */
+
+.org-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    min-width: 245px;
+}
+
+.org-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.org-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    text-decoration: none !important;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.22s ease;
+}
+
+.org-action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.org-action-toggle {
+    color: #FFFFFF !important;
+    background: #344D73;
+}
+
+.org-action-toggle:hover {
+    background: #243653;
+    box-shadow: 0 4px 12px rgba(36,54,83,0.2);
+}
+
+.org-action-edit {
+    color: #344D73 !important;
+    background: #E9EEF6;
+    border-color: #DCE4EF;
+}
+
+.org-action-edit:hover {
+    background: #DCE5F2;
+}
+
+.org-action-reset {
+    color: #8A6A15 !important;
+    background: #FBF5DF;
+    border-color: #F2E5B8;
+}
+
+.org-action-reset:hover {
+    background: #F6EABF;
+    box-shadow: 0 4px 12px rgba(229,184,46,0.14);
+}
+
+.org-action-view {
+    color: #39734A !important;
+    background: #EDF5EE;
+    border-color: #DCEBDF;
+}
+
+.org-action-view:hover {
+    background: #DFEEE2;
+}
+
+/* Empty State */
+
+.org-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.org-empty-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #C99B17;
+}
+
+.org-empty h3 {
+    color: #243653;
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.org-empty p {
+    color: #929BA8;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .org-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .org-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .org-page-heading h1 {
+        font-size: 23px;
+    }
+
+    .org-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .org-table-heading {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .organizer-page {
+        animation: none;
+    }
+
+    .org-summary-card,
+    .org-action-btn,
+    .org-create-btn {
+        transition: none;
+    }
+}
+
+
+/* Golden Glow Effects for Organizer Summary Cards */
+
+.org-summary-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 5px 18px rgba(36, 54, 83, 0.07),
+        0 0 12px rgba(229, 184, 46, 0.10);
+    transition: all 0.35s ease;
+}
+
+.org-summary-card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -55px;
+    top: -65px;
+    border-radius: 50%;
+    background: rgba(229, 184, 46, 0.10);
+    filter: blur(20px);
+    transition: all 0.35s ease;
+    pointer-events: none;
+}
+
+.org-summary-card:hover {
+    transform: translateY(-7px);
+    border-color: #E5B82E;
+    box-shadow:
+        0 12px 28px rgba(36, 54, 83, 0.10),
+        0 0 22px rgba(229, 184, 46, 0.30);
+}
+
+.org-summary-card:hover::before {
+    background: rgba(229, 184, 46, 0.25);
+    transform: scale(1.5);
+}
+
+.org-summary-icon {
+    box-shadow: 0 0 12px rgba(229, 184, 46, 0.12);
+    transition: all 0.35s ease;
+}
+
+.org-summary-card:hover .org-summary-icon {
+    box-shadow: 0 0 20px rgba(229, 184, 46, 0.40);
+    transform: scale(1.10);
+}
+
+.org-summary-card h3 {
+    text-shadow: 0 0 12px rgba(229, 184, 46, 0.18);
+}
+
+
+</style>
+
+
+<div class="organizer-page">
+
+    <!-- Page Heading -->
+
+    <div class="org-page-heading">
+
+        <div>
+            <h1>Manage Organizers</h1>
+            <p>View, manage and monitor all registered EventSync organizers.</p>
+        </div>
+
+        <a href="{{ url_for('admin.create_organizer') }}"
+           class="org-create-btn">
+            <span>+</span> Create Organizer
+        </a>
+
+    </div>
+
+
+    <!-- Summary Cards -->
+
+    {% set active_count = organizers|selectattr('is_active')|list|length %}
+    {% set inactive_count = organizers|length - active_count %}
+
+    <div class="org-summary-grid">
+
+        <div class="org-summary-card">
+            <div class="org-summary-icon">♙</div>
+            <div>
+                <p>Total Organizers</p>
+                <h3>{{ organizers|length }}</h3>
+            </div>
+        </div>
+
+        <div class="org-summary-card">
+            <div class="org-summary-icon">✓</div>
+            <div>
+                <p>Active Accounts</p>
+                <h3>{{ active_count }}</h3>
+            </div>
+        </div>
+
+        <div class="org-summary-card">
+            <div class="org-summary-icon">◷</div>
+            <div>
+                <p>Inactive Accounts</p>
+                <h3>{{ inactive_count }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Organizer Accounts -->
+
+    <section class="org-table-panel">
+
+        <div class="org-table-heading">
+
+            <div>
+                <h2>Organizer Accounts</h2>
+                <p>Manage organizer profiles, access and workshop activities.</p>
+            </div>
+
+            <span class="org-count-label">
+                {{ organizers|length }} ACCOUNTS
+            </span>
+
+        </div>
+
+
+        {% if organizers %}
+
+        <div class="org-table-wrapper">
+
+            <table class="org-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Organizer</th>
+                        <th>Email Address</th>
+                        <th>Account Status</th>
+                        <th>Created On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for organizer in organizers %}
+
+                    <tr>
+
+                        <td class="org-id">
+                            #{{ organizer.id }}
+                        </td>
+
+                        <td>
+                            <div class="org-person">
+
+                                <div class="org-avatar">
+                                    {{ organizer.name[0]|upper }}
+                                </div>
+
+                                <div>
+                                    <strong>{{ organizer.name }}</strong>
+                                    <small>EventSync Organizer</small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td class="org-email">
+                            {{ organizer.email }}
+                        </td>
+
+                        <td>
+
+                            {% if organizer.is_active %}
+                                <span class="org-status active">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="org-status inactive">
+                                    Inactive
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td class="org-date">
+                            {{ organizer.created_at.strftime('%d %b %Y') if organizer.created_at else 'N/A' }}
+                        </td>
+
+                        <td>
+
+                            <div class="org-actions">
+
+                                <form method="POST"
+                                      action="{{ url_for('admin.toggle_organizer', user_id=organizer.id) }}"
+                                      onsubmit="return confirm('Are you sure you want to change this organizer account status?');">
+
+                                    {% if organizer.is_active %}
+                                        <button type="submit"
+                                                class="org-action-btn org-action-toggle">
+                                            Deactivate
+                                        </button>
+                                    {% else %}
+                                        <button type="submit"
+                                                class="org-action-btn org-action-toggle">
+                                            Activate
+                                        </button>
+                                    {% endif %}
+
+                                </form>
+
+
+                                <a href="{{ url_for('admin.edit_organizer', user_id=organizer.id) }}"
+                                   class="org-action-btn org-action-edit">
+                                    Edit
+                                </a>
+
+
+                                <a href="{{ url_for('admin.reset_organizer_password', user_id=organizer.id) }}"
+                                   class="org-action-btn org-action-reset">
+                                    Reset Password
+                                </a>
+
+
+                                <a href="{{ url_for('admin.organizer_workshops', user_id=organizer.id) }}"
+                                   class="org-action-btn org-action-view">
+                                    View Workshops
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="org-empty">
+            <div class="org-empty-icon">♙</div>
+            <h3>No Organizers Found</h3>
+            <p>Create your first organizer account to get started.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

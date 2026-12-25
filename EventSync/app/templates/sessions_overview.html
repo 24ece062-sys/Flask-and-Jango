@@ -1,0 +1,330 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sessions | EventSync{% endblock %}
+
+{% block content %}
+
+<section class="sessions-page">
+
+    <!-- HERO HEADER -->
+    <div class="sessions-hero">
+        <div class="sessions-hero-content">
+            <div class="sessions-eyebrow">
+                <span class="sessions-eyebrow-dot"></span>
+                EVENTSYNC / ORGANIZER WORKSPACE
+            </div>
+
+            <h1>Sessions <span>Management.</span></h1>
+
+            <p>
+                Plan, organize and monitor every workshop session
+                from one intelligent workspace.
+            </p>
+
+            <div class="sessions-hero-actions">
+                <a href="{{ url_for('events.index') }}" class="sessions-primary-btn">
+                    <span>＋</span> Explore Workshops
+                </a>
+
+                <a href="{{ url_for('events.index') }}" class="sessions-secondary-btn">
+                    View Events <span>→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="sessions-hero-visual">
+            <div class="hero-visual-circle circle-one"></div>
+            <div class="hero-visual-circle circle-two"></div>
+
+            <div class="hero-calendar-card">
+                <div class="hero-calendar-top">
+                    <span>YOUR WORKSPACE</span>
+                    <span class="hero-calendar-icon">◷</span>
+                </div>
+
+                <div class="hero-calendar-number">
+                    {{ sessions|length }}
+                </div>
+
+                <div class="hero-calendar-label">Total Sessions</div>
+
+                <div class="hero-calendar-divider"></div>
+
+                <div class="hero-calendar-bottom">
+                    <span class="hero-live-dot"></span>
+                    Workshop schedule overview
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ANALYTICS -->
+    <div class="sessions-stats-grid">
+
+        <div class="sessions-stat-card">
+            <div class="sessions-stat-top">
+                <div class="sessions-stat-icon navy-icon">▤</div>
+                <span class="sessions-stat-tag">ALL TIME</span>
+            </div>
+            <div class="sessions-stat-value">{{ sessions|length }}</div>
+            <div class="sessions-stat-title">Total Sessions</div>
+            <p>Across your workshops</p>
+        </div>
+
+        <div class="sessions-stat-card">
+            <div class="sessions-stat-top">
+                <div class="sessions-stat-icon gold-icon">◷</div>
+                <span class="sessions-stat-tag">SCHEDULED</span>
+            </div>
+            <div class="sessions-stat-value">
+                {{ sessions|selectattr('start_time', 'ge', now)|list|length }}
+            </div>
+            <div class="sessions-stat-title">Upcoming Sessions</div>
+            <p>Ready to take place</p>
+        </div>
+
+        <div class="sessions-stat-card">
+            <div class="sessions-stat-top">
+                <div class="sessions-stat-icon green-icon">◉</div>
+                <span class="sessions-stat-tag">LIVE</span>
+            </div>
+            <div class="sessions-stat-value">
+                {{ sessions|selectattr('start_time', 'le', now)|selectattr('end_time', 'ge', now)|list|length }}
+            </div>
+            <div class="sessions-stat-title">Ongoing Sessions</div>
+            <p>Currently in progress</p>
+        </div>
+
+        <div class="sessions-stat-card">
+            <div class="sessions-stat-top">
+                <div class="sessions-stat-icon purple-icon">✓</div>
+                <span class="sessions-stat-tag">FINISHED</span>
+            </div>
+            <div class="sessions-stat-value">
+                {{ sessions|selectattr('end_time', 'lt', now)|list|length }}
+            </div>
+            <div class="sessions-stat-title">Completed Sessions</div>
+            <p>Successfully scheduled</p>
+        </div>
+
+    </div>
+
+
+    <!-- SESSION CONTENT -->
+    <div class="sessions-content-card">
+
+        <div class="sessions-content-header">
+            <div>
+                <span class="sessions-section-label">SESSION DIRECTORY</span>
+                <h2>All Workshop Sessions</h2>
+                <p>View and manage your complete session schedule.</p>
+            </div>
+
+            <div class="sessions-total-pill">
+                <span></span>
+                {{ sessions|length }} Total
+            </div>
+        </div>
+
+
+        {% if sessions %}
+
+        <!-- SEARCH AND FILTER -->
+        <div class="sessions-toolbar">
+
+            <div class="sessions-search">
+                <span>⌕</span>
+                <input type="text"
+                       id="sessionSearch"
+                       placeholder="Search sessions or workshops...">
+            </div>
+
+            <div class="sessions-filter">
+                <select id="sessionStatusFilter">
+                    <option value="all">All Sessions</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="ongoing">Ongoing</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- SESSION TABLE -->
+        <div class="sessions-table-wrapper">
+            <table class="sessions-premium-table">
+
+                <thead>
+                    <tr>
+                        <th>SESSION DETAILS</th>
+                        <th>WORKSHOP</th>
+                        <th>DATE & TIME</th>
+                        <th>CAPACITY</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="sessionsTableBody">
+
+                    {% for session in sessions %}
+
+                    {% if session.end_time < now %}
+                        {% set status = 'completed' %}
+                    {% elif session.start_time <= now and session.end_time >= now %}
+                        {% set status = 'ongoing' %}
+                    {% else %}
+                        {% set status = 'upcoming' %}
+                    {% endif %}
+
+                    <tr class="session-row"
+                        data-status="{{ status }}"
+                        data-search="{{ (session.title ~ ' ' ~ session.event.title)|lower }}">
+
+                        <td>
+                            <div class="session-name-cell">
+                                <div class="session-row-icon">◷</div>
+                                <div>
+                                    <strong>{{ session.title }}</strong>
+                                    <small>Session ID #{{ session.id }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="session-workshop-name">
+                                {{ session.event.title }}
+                            </div>
+                            <small class="session-subtext">Workshop event</small>
+                        </td>
+
+                        <td>
+                            <div class="session-date">
+                                {{ session.start_time.strftime("%d %b %Y") }}
+                            </div>
+                            <small class="session-subtext">
+                                {{ session.start_time.strftime("%I:%M %p") }}
+                                – {{ session.end_time.strftime("%I:%M %p") }}
+                            </small>
+                        </td>
+
+                        <td>
+                            <div class="session-capacity">
+                                <strong>{{ session.capacity }}</strong>
+                                <small>Seats</small>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="session-status status-{{ status }}">
+                                <span></span>
+                                {{ status|capitalize }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for('sessions.index', event_id=session.event_id) }}"
+                               class="sessions-view-btn">
+                                View <span>→</span>
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sessions-table-footer">
+            <span>Showing <strong id="visibleSessionCount">{{ sessions|length }}</strong> sessions</span>
+            <span>EventSync Management Workspace</span>
+        </div>
+
+        <div class="sessions-no-results" id="sessionsNoResults" style="display:none;">
+            <div>⌕</div>
+            <h3>No matching sessions</h3>
+            <p>Try changing your search or filter.</p>
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="sessions-empty-state">
+            <div class="sessions-empty-illustration">
+                <span>◷</span>
+            </div>
+
+            <span class="sessions-section-label">NOTHING SCHEDULED YET</span>
+            <h3>Your sessions will appear here.</h3>
+            <p>
+                Start by creating a workshop and adding sessions
+                to organize your event schedule.
+            </p>
+
+            <a href="{{ url_for('events.index') }}" class="sessions-primary-btn">
+                Explore Workshops <span>→</span>
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="sessions-bottom-note">
+        <span>✦</span>
+        Organized events begin with well-planned sessions.
+    </div>
+
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("sessionSearch");
+    const statusFilter = document.getElementById("sessionStatusFilter");
+    const rows = document.querySelectorAll(".session-row");
+    const noResults = document.getElementById("sessionsNoResults");
+    const count = document.getElementById("visibleSessionCount");
+
+    function filterSessions() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const selectedStatus = statusFilter.value;
+
+        let visibleCount = 0;
+
+        rows.forEach(function(row) {
+            const searchText = row.dataset.search;
+            const rowStatus = row.dataset.status;
+
+            const matchesSearch = searchText.includes(searchValue);
+            const matchesStatus =
+                selectedStatus === "all" || rowStatus === selectedStatus;
+
+            const visible = matchesSearch && matchesStatus;
+
+            row.style.display = visible ? "" : "none";
+
+            if (visible) {
+                visibleCount++;
+            }
+        });
+
+        count.textContent = visibleCount;
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    if (searchInput && statusFilter) {
+        searchInput.addEventListener("input", filterSessions);
+        statusFilter.addEventListener("change", filterSessions);
+    }
+
+});
+</script>
+
+{% endblock %}

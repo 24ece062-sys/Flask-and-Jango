@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ "Edit Session" if session else "Create Session" }} | EventSync{% endblock %}
+
+{% block content %}
+
+<section class="session-form-page">
+
+    <div class="session-form-header">
+        <a href="{{ url_for('sessions.index', event_id=event.id) }}" class="session-form-back">
+            ← Back to Sessions
+        </a>
+
+        <div class="session-form-heading">
+            <span class="session-form-eyebrow">EVENT MANAGEMENT</span>
+            <h1>{{ "Edit Session" if session else "Create a New Session" }}</h1>
+            <p>Organize your workshop schedule and manage participant capacity.</p>
+        </div>
+    </div>
+
+    <div class="session-form-layout">
+
+        <div class="session-form-card">
+
+            <div class="session-form-card-heading">
+                <div>
+                    <span class="session-form-step">SESSION DETAILS</span>
+                    <h2>Plan your session</h2>
+                    <p>Fill in the information below to {{ "update" if session else "create" }} your session.</p>
+                </div>
+                <div class="session-form-icon">✦</div>
+            </div>
+
+            <div class="session-form-event">
+                <span class="event-label">ASSOCIATED EVENT</span>
+                <strong>{{ event.title }}</strong>
+            </div>
+
+            <form method="POST" class="session-form-fields" id="sessionForm">
+
+                <div class="form-group">
+                    <label for="title">Session Title <span>*</span></label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        value="{{ session.title if session else '' }}"
+                        placeholder="e.g. Introduction to Artificial Intelligence"
+                        required
+                    >
+                </div>
+
+                <div class="session-form-date-grid">
+
+                    <div class="form-group">
+                        <label for="start_time">Start Date and Time <span>*</span></label>
+                        <input
+                            type="datetime-local"
+                            id="start_time"
+                            name="start_time"
+                            value="{{ session.start_time.strftime('%Y-%m-%dT%H:%M') if session else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end_time">End Date and Time <span>*</span></label>
+                        <input
+                            type="datetime-local"
+                            id="end_time"
+                            name="end_time"
+                            value="{{ session.end_time.strftime('%Y-%m-%dT%H:%M') if session else '' }}"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group session-capacity-group">
+                    <label for="capacity">Maximum Capacity <span>*</span></label>
+                    <input
+                        type="number"
+                        id="capacity"
+                        name="capacity"
+                        min="1"
+                        value="{{ session.capacity if session else 50 }}"
+                        required
+                    >
+                    <small>Enter the maximum number of participants allowed.</small>
+                </div>
+
+                <div class="session-form-actions">
+                    <button type="submit" class="session-submit-btn">
+                        {{ "Update Session" if session else "Create Session" }}
+                        <span>→</span>
+                    </button>
+
+                    <a href="{{ url_for('sessions.index', event_id=event.id) }}"
+                       class="session-cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+        <aside class="session-form-side">
+            <div class="session-side-decoration">✦</div>
+            <span class="session-side-label">EVENTSYNC WORKSPACE</span>
+            <h2>Make every session count.</h2>
+            <p>Create a well-organized schedule for your workshop participants.</p>
+
+            <div class="session-side-divider"></div>
+
+            <div class="session-side-tip">
+                <span>01</span>
+                <div>
+                    <strong>Set the schedule</strong>
+                    <p>Choose the session's starting and ending time.</p>
+                </div>
+            </div>
+
+            <div class="session-side-tip">
+                <span>02</span>
+                <div>
+                    <strong>Manage capacity</strong>
+                    <p>Set a suitable participant limit.</p>
+                </div>
+            </div>
+
+            <div class="session-side-tip">
+                <span>03</span>
+                <div>
+                    <strong>Stay organized</strong>
+                    <p>Keep your workshop activities on track.</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+</section>
+
+<script>
+document.getElementById("sessionForm").addEventListener("submit", function(event) {
+    const start = document.getElementById("start_time").value;
+    const end = document.getElementById("end_time").value;
+
+    if (start && end && new Date(end) <= new Date(start)) {
+        event.preventDefault();
+        alert("End date and time must be later than the start date and time.");
+    }
+});
+</script>
+
+{% endblock %}

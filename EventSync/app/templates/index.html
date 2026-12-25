@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}EventSync - Live Workshop Check-In{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Welcome to EventSync</h1>
+
+    <p>
+        Manage workshops, register participants and track attendance
+        with a simple live check-in system.
+    </p>
+
+    <div class="hero-actions">
+        <a href="{{ url_for('events.index') }}" class="btn">
+            Explore Events
+        </a>
+
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline">
+            Organizer Login
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Everything in One Place</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Event Management</h3>
+            <p>Create and manage workshops and sessions.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Participant Registration</h3>
+            <p>Register participants and generate unique codes.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Live Check-In</h3>
+            <p>Validate participant codes and track attendance.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Attendance Dashboard</h3>
+            <p>Monitor event participation and check-in records.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

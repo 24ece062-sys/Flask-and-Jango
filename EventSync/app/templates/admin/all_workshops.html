@@ -1,0 +1,720 @@
+
+{% extends "base.html" %}
+
+{% block title %}All Workshops | EventSync{% endblock %}
+
+{% block content %}
+
+<style>
+/* ===================================
+   EVENTSYNC - ALL WORKSHOPS PREMIUM UI
+=================================== */
+
+.workshop-admin-page {
+    padding-bottom: 30px;
+    animation: workshopPageIn 0.7s ease both;
+}
+
+@keyframes workshopPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Banner */
+
+.workshop-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 185px;
+    padding: 35px 40px;
+    margin-bottom: 28px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #243653, #344D73);
+    box-shadow: 0 12px 30px rgba(36, 54, 83, 0.16);
+    color: #FFFFFF;
+}
+
+.workshop-hero::before,
+.workshop-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(246, 217, 121, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.workshop-hero::before {
+    width: 280px;
+    height: 280px;
+    right: 35px;
+    top: -155px;
+}
+
+.workshop-hero::after {
+    width: 195px;
+    height: 195px;
+    right: 78px;
+    top: -110px;
+}
+
+.workshop-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.workshop-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #F6D979;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.workshop-hero-label span {
+    width: 8px;
+    height: 8px;
+    background: #F6D979;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #F6D979;
+}
+
+.workshop-hero h1 {
+    color: #FFFFFF;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.workshop-hero p {
+    color: #D8E0EC;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.workshop-hero-art {
+    position: relative;
+    z-index: 2;
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 45px;
+    border: 1px solid rgba(246, 217, 121, 0.45);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    color: #F6D979;
+    font-size: 43px;
+    box-shadow: 0 0 30px rgba(229,184,46,0.15);
+    animation: workshopFloat 4s ease-in-out infinite;
+}
+
+@keyframes workshopFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* Overview Cards */
+
+.workshop-overview-title {
+    margin-bottom: 17px;
+}
+
+.workshop-overview-title h2 {
+    color: #243653;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.workshop-overview-title p {
+    color: #7D8795;
+    font-size: 12px;
+    margin: 0;
+}
+
+.workshop-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 30px;
+}
+
+.workshop-stat {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 21px;
+    min-height: 105px;
+    border: 1px solid #E8E5D9;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #FFFFFF, #FFFDF5);
+    box-shadow: 0 5px 17px rgba(36,54,83,0.06),
+                0 0 12px rgba(229,184,46,0.09);
+    transition: 0.3s ease;
+    animation: workshopCardIn 0.6s ease both;
+}
+
+.workshop-stat:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.workshop-stat:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+@keyframes workshopCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.workshop-stat::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -48px;
+    bottom: -60px;
+    border-radius: 50%;
+    background: rgba(229,184,46,0.10);
+    filter: blur(15px);
+    transition: 0.3s ease;
+}
+
+.workshop-stat:hover {
+    transform: translateY(-7px);
+    border-color: #E5B82E;
+    box-shadow: 0 12px 26px rgba(36,54,83,0.10),
+                0 0 22px rgba(229,184,46,0.25);
+}
+
+.workshop-stat:hover::after {
+    transform: scale(1.6);
+    background: rgba(229,184,46,0.23);
+}
+
+.workshop-stat-icon {
+    position: relative;
+    z-index: 1;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #E9EEF6;
+    color: #243653;
+    font-size: 22px;
+    transition: 0.3s ease;
+}
+
+.workshop-stat:nth-child(2) .workshop-stat-icon {
+    background: #FBF4DF;
+    color: #A17B13;
+}
+
+.workshop-stat:nth-child(3) .workshop-stat-icon {
+    background: #EDF5EE;
+    color: #39734A;
+}
+
+.workshop-stat:hover .workshop-stat-icon {
+    transform: scale(1.1) rotate(-6deg);
+    box-shadow: 0 0 18px rgba(229,184,46,0.35);
+}
+
+.workshop-stat-info {
+    position: relative;
+    z-index: 1;
+}
+
+.workshop-stat-info p {
+    color: #7D8795;
+    font-size: 11px;
+    margin: 0 0 5px;
+}
+
+.workshop-stat-info h3 {
+    color: #243653;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 0 12px rgba(229,184,46,0.16);
+}
+
+/* Workshop Table Panel */
+
+.workshop-table-panel {
+    overflow: hidden;
+    border: 1px solid #E8E5D9;
+    border-radius: 17px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 22px rgba(36,54,83,0.055);
+}
+
+.workshop-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 25px;
+    border-bottom: 1px solid #ECEEF2;
+}
+
+.workshop-table-heading h2 {
+    color: #243653;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.workshop-table-heading p {
+    color: #929BA8;
+    font-size: 11px;
+    margin: 0;
+}
+
+.workshop-count {
+    padding: 7px 12px;
+    border: 1px solid #F2E5B8;
+    border-radius: 20px;
+    background: #FBF5DF;
+    color: #8A6A15;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Table */
+
+.workshop-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.workshop-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.workshop-table thead {
+    background: #F5F7FA;
+}
+
+.workshop-table th {
+    padding: 15px 18px;
+    color: #738096;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.workshop-table td {
+    padding: 20px 18px;
+    border-bottom: 1px solid #EEF0F3;
+    color: #46546A;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.workshop-table tbody tr {
+    transition: background 0.25s ease;
+}
+
+.workshop-table tbody tr:hover {
+    background: #FFFCF2;
+}
+
+.workshop-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.workshop-id {
+    color: #A18A43 !important;
+    font-weight: 800;
+}
+
+.workshop-name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 190px;
+}
+
+.workshop-name-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #F6D979, #E5B82E);
+    color: #243653;
+    font-size: 17px;
+    box-shadow: 0 3px 10px rgba(229,184,46,0.18);
+}
+
+.workshop-name strong {
+    display: block;
+    color: #243653;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.workshop-name small {
+    display: block;
+    color: #929BA8;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.workshop-organizer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #344D73;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.workshop-organizer-avatar {
+    width: 29px;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #E9EEF6;
+    color: #243653;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.workshop-location {
+    color: #65738A;
+    white-space: nowrap;
+}
+
+.workshop-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #F5F7FA;
+    color: #46546A;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Empty State */
+
+.workshop-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.workshop-empty-icon {
+    color: #C99B17;
+    font-size: 40px;
+    margin-bottom: 13px;
+}
+
+.workshop-empty h3 {
+    color: #243653;
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.workshop-empty p {
+    color: #929BA8;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .workshop-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .workshop-hero {
+        padding: 25px;
+        min-height: 155px;
+    }
+
+    .workshop-hero h1 {
+        font-size: 23px;
+    }
+
+    .workshop-hero-art {
+        width: 65px;
+        height: 65px;
+        font-size: 28px;
+        margin-right: 0;
+    }
+
+    .workshop-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .workshop-table-heading {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workshop-admin-page,
+    .workshop-hero-art,
+    .workshop-stat {
+        animation: none;
+    }
+
+    .workshop-stat {
+        transition: none;
+    }
+}
+</style>
+
+
+{% set organizer_ids = workshops|map(attribute='created_by')|unique|list %}
+
+{% set location_names = workshops|map(attribute='location')|unique|list %}
+
+
+<div class="workshop-admin-page">
+
+    <!-- Hero Banner -->
+
+    <section class="workshop-hero">
+
+        <div class="workshop-hero-content">
+
+            <div class="workshop-hero-label">
+                <span></span>
+                EVENTSYNC ADMINISTRATION
+            </div>
+
+            <h1>All Workshops</h1>
+
+            <p>
+                Explore and monitor workshops created by your
+                registered organizers, all in one place.
+            </p>
+
+        </div>
+
+        <div class="workshop-hero-art">
+            ✦
+        </div>
+
+    </section>
+
+
+    <!-- Workshop Overview -->
+
+    <div class="workshop-overview-title">
+
+        <h2>Workshop Overview</h2>
+
+        <p>A quick summary of your platform's workshop activities.</p>
+
+    </div>
+
+
+    <div class="workshop-stats">
+
+        <div class="workshop-stat">
+
+            <div class="workshop-stat-icon">▤</div>
+
+            <div class="workshop-stat-info">
+                <p>Total Workshops</p>
+                <h3>{{ workshops|length }}</h3>
+            </div>
+
+        </div>
+
+
+        <div class="workshop-stat">
+
+            <div class="workshop-stat-icon">♙</div>
+
+            <div class="workshop-stat-info">
+                <p>Organizers Involved</p>
+                <h3>{{ organizer_ids|length }}</h3>
+            </div>
+
+        </div>
+
+
+        <div class="workshop-stat">
+
+            <div class="workshop-stat-icon">⌖</div>
+
+            <div class="workshop-stat-info">
+                <p>Workshop Locations</p>
+                <h3>{{ location_names|length }}</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Workshop List -->
+
+    <section class="workshop-table-panel">
+
+        <div class="workshop-table-heading">
+
+            <div>
+                <h2>Workshop Directory</h2>
+                <p>All workshops registered on the EventSync platform.</p>
+            </div>
+
+            <span class="workshop-count">
+                {{ workshops|length }} WORKSHOPS
+            </span>
+
+        </div>
+
+
+        {% if workshops %}
+
+        <div class="workshop-table-wrapper">
+
+            <table class="workshop-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Workshop</th>
+                        <th>Organizer</th>
+                        <th>Location</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for workshop in workshops %}
+
+                    <tr>
+
+                        <td class="workshop-id">
+                            #{{ workshop.id }}
+                        </td>
+
+                        <td>
+
+                            <div class="workshop-name">
+
+                                <div class="workshop-name-icon">
+                                    ✦
+                                </div>
+
+                                <div>
+                                    <strong>{{ workshop.title }}</strong>
+                                    <small>EventSync Workshop</small>
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="workshop-organizer">
+
+                                <span class="workshop-organizer-avatar">
+                                    {{ workshop.organizer.name[0]|upper if workshop.organizer and workshop.organizer.name else '?' }}
+                                </span>
+
+                                {{ workshop.organizer.name if workshop.organizer else "N/A" }}
+
+                            </div>
+
+                        </td>
+
+                        <td class="workshop-location">
+                            ⌖ {{ workshop.location or 'Not specified' }}
+                        </td>
+
+                        <td>
+                            <span class="workshop-date">
+                                ◷ {{ workshop.start_date.strftime('%d %b %Y') if workshop.start_date else 'N/A' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="workshop-date">
+                                ◷ {{ workshop.end_date.strftime('%d %b %Y') if workshop.end_date else 'N/A' }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="workshop-empty">
+
+            <div class="workshop-empty-icon">▤</div>
+
+            <h3>No Workshops Yet</h3>
+
+            <p>
+                Workshops created by organizers will appear here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

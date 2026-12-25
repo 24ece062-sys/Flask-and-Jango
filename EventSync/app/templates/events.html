@@ -1,0 +1,1027 @@
+
+{% extends "base.html" %}
+
+{% block title %}Explore Events | EventSync{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   EVENTSYNC — PREMIUM WORKSHOP DISCOVERY
+========================================= */
+
+.events-page {
+    padding: 12px 0 45px;
+    color: #243653;
+}
+
+/* HERO */
+
+.events-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 42px;
+    margin-bottom: 30px;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #1D2D47, #344D73 75%, #49658D);
+    box-shadow: 0 17px 38px rgba(36,54,83,.17);
+    animation: eventFadeUp .65s ease both;
+}
+
+.events-header::before,
+.events-header::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(246,217,121,.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.events-header::before {
+    width: 300px;
+    height: 300px;
+    right: 80px;
+    top: -205px;
+}
+
+.events-header::after {
+    width: 210px;
+    height: 210px;
+    right: -35px;
+    bottom: -150px;
+}
+
+.events-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.events-eyebrow {
+    display: inline-block;
+    color: #F6D979;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.events-header h1 {
+    color: #FFFFFF;
+    font-size: clamp(28px, 3vw, 37px);
+    font-weight: 850;
+    margin: 0 0 11px;
+}
+
+.events-header p {
+    color: #D6DFEC;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 550px;
+}
+
+.event-create-btn {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 21px;
+    background: linear-gradient(135deg, #F6D979, #E5B82E);
+    color: #243653;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 7px 20px rgba(229,184,46,.25);
+    transition: all .3s ease;
+    white-space: nowrap;
+}
+
+.event-create-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(229,184,46,.35);
+    color: #243653;
+}
+
+/* HERO DECORATION */
+
+.events-hero-decoration {
+    position: absolute;
+    right: 17%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(246,217,121,.35);
+    border-radius: 30px;
+    background: rgba(255,255,255,.055);
+    color: #F6D979;
+    font-size: 43px;
+    box-shadow: 0 0 35px rgba(229,184,46,.12);
+    animation: eventFloat 4s ease-in-out infinite;
+}
+
+/* STATISTICS */
+
+.events-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 34px;
+}
+
+.event-stat-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 23px 19px;
+    min-height: 128px;
+    background: linear-gradient(145deg, #FFFFFF, #FFFCF3);
+    border: 1px solid #EAE6DA;
+    border-radius: 19px;
+    box-shadow: 0 7px 22px rgba(36,54,83,.055);
+    transition: all .35s ease;
+    animation: eventFadeUp .7s ease both;
+}
+
+.event-stat-card:nth-child(2) { animation-delay: .1s; }
+.event-stat-card:nth-child(3) { animation-delay: .2s; }
+.event-stat-card:nth-child(4) { animation-delay: .3s; }
+
+.event-stat-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -42px;
+    top: -48px;
+    border-radius: 50%;
+    background: rgba(229,184,46,.09);
+    transition: transform .4s ease;
+}
+
+.event-stat-card:hover {
+    transform: translateY(-7px);
+    border-color: #E5B82E;
+    box-shadow: 0 15px 30px rgba(36,54,83,.11),
+                0 0 18px rgba(229,184,46,.15);
+}
+
+.event-stat-card:hover::after {
+    transform: scale(1.65);
+}
+
+.event-stat-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 51px;
+    height: 51px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FFF1BC, #F6D979);
+    color: #243653;
+    font-size: 23px;
+    font-weight: 800;
+    box-shadow: 0 5px 14px rgba(229,184,46,.2);
+    transition: transform .35s ease;
+}
+
+.event-stat-card:hover .event-stat-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.event-stat-card span {
+    display: block;
+    color: #8791A1;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.1px;
+}
+
+.event-stat-card h2 {
+    color: #243653;
+    font-size: 31px;
+    font-weight: 850;
+    margin: 6px 0 2px;
+}
+
+.event-stat-card p {
+    color: #8791A1;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* MAIN PANEL */
+
+.events-list-section {
+    background: #FFFFFF;
+    border: 1px solid #E8EAF0;
+    border-radius: 23px;
+    padding: 30px;
+    box-shadow: 0 9px 30px rgba(36,54,83,.055);
+    animation: eventFadeUp .8s ease both;
+}
+
+.events-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.events-list-heading h2 {
+    color: #243653;
+    font-size: 23px;
+    font-weight: 850;
+    margin: 0 0 7px;
+}
+
+.events-list-heading p {
+    color: #8791A1;
+    font-size: 13px;
+    margin: 0;
+}
+
+.event-count {
+    padding: 10px 15px;
+    border-radius: 30px;
+    background: #FFF5D8;
+    color: #96721C;
+    border: 1px solid #F1E0AC;
+    font-size: 11px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+/* SEARCH AND FILTER */
+
+.events-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.event-search {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px;
+    height: 49px;
+    background: #F7F8FA;
+    border: 1px solid #E5E9F0;
+    border-radius: 12px;
+    transition: all .25s ease;
+}
+
+.event-search:focus-within {
+    background: #FFFFFF;
+    border-color: #D7AF36;
+    box-shadow: 0 0 0 4px rgba(229,184,46,.11);
+}
+
+.event-search span {
+    color: #A17A16;
+    font-size: 25px;
+}
+
+.event-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #243653;
+    font-size: 12px;
+}
+
+.event-search input::placeholder {
+    color: #A0A8B5;
+}
+
+.event-filter {
+    height: 49px;
+    min-width: 165px;
+    padding: 0 14px;
+    border: 1px solid #E5E9F0;
+    border-radius: 12px;
+    outline: none;
+    background: #F7F8FA;
+    color: #344D73;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.event-filter:focus {
+    border-color: #D7AF36;
+    box-shadow: 0 0 0 4px rgba(229,184,46,.11);
+}
+
+/* EVENT GRID */
+
+.event-management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.management-event-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(150deg, #FFFFFF 65%, #FFFCF3);
+    border: 1px solid #E6EAF0;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(36,54,83,.045);
+    transition: transform .35s ease, box-shadow .35s ease,
+                border-color .35s ease;
+    animation: eventFadeUp .65s ease both;
+}
+
+.management-event-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #E5B82E, #F6D979, transparent);
+    opacity: .8;
+}
+
+.management-event-card:hover {
+    transform: translateY(-7px);
+    border-color: #E5B82E;
+    box-shadow: 0 16px 32px rgba(36,54,83,.10),
+                0 0 17px rgba(229,184,46,.12);
+}
+
+.management-event-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 19px 21px;
+    background: linear-gradient(110deg, #F5F7FA, #FFFCF2);
+    border-bottom: 1px solid #EDF0F4;
+}
+
+.event-category-label {
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: #243653;
+    color: #F6D979;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+}
+
+.event-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 850;
+    text-transform: capitalize;
+}
+
+.event-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-upcoming {
+    color: #A07816;
+    background: #FFF3CF;
+}
+
+.status-ongoing {
+    color: #247C59;
+    background: #E4F6EC;
+}
+
+.status-completed {
+    color: #68768B;
+    background: #EDF0F5;
+}
+
+.management-event-body {
+    padding: 25px 22px 21px;
+    flex: 1;
+}
+
+.management-event-body h3 {
+    color: #243653;
+    font-size: 21px;
+    font-weight: 850;
+    margin: 0 0 10px;
+    line-height: 1.4;
+    transition: color .25s ease;
+}
+
+.management-event-card:hover .management-event-body h3 {
+    color: #9A771E;
+}
+
+.management-event-description {
+    color: #7D899A;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 43px;
+    margin: 0 0 21px;
+}
+
+.management-event-info {
+    display: grid;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 14px;
+    background: #F7F8FA;
+    border: 1px solid #EDF0F4;
+}
+
+.management-event-info div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #536176;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.management-event-info div span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    background: #FFF0C2;
+    color: #947018;
+    font-size: 15px;
+}
+
+/* ACTIONS */
+
+.management-event-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 17px 21px;
+    border-top: 1px solid #EDF0F4;
+    background: #FFFEFA;
+}
+
+.management-event-footer form {
+    margin: 0;
+}
+
+.management-event-footer a,
+.event-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    min-height: 38px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.event-action-primary {
+    background: #243653;
+    color: #FFFFFF;
+    border: 1px solid #243653;
+}
+
+.event-action-primary:hover {
+    background: #344D73;
+    color: #F6D979;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(36,54,83,.15);
+}
+
+.event-action-secondary {
+    background: #FFF5D8;
+    color: #8C6A18;
+    border: 1px solid #F0E0AE;
+}
+
+.event-action-secondary:hover {
+    background: #F6D979;
+    color: #243653;
+    transform: translateY(-2px);
+}
+
+.event-delete-btn {
+    background: #FFF0EF;
+    color: #C14F49;
+    border: 1px solid #F4D5D2;
+}
+
+.event-delete-btn:hover {
+    background: #C94D48;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* EMPTY STATES */
+
+.events-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 58px 20px;
+    border: 1px dashed #D8DFE9;
+    border-radius: 18px;
+    background: #FAFBFD;
+}
+
+.events-empty-icon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    background: #FFF1C7;
+    border-radius: 21px;
+    color: #947018;
+    font-size: 29px;
+    box-shadow: 0 7px 18px rgba(229,184,46,.15);
+}
+
+.events-empty-state h3 {
+    color: #243653;
+    font-size: 19px;
+    margin: 0 0 9px;
+}
+
+.events-empty-state p {
+    color: #8791A1;
+    font-size: 13px;
+    margin: 0 0 20px;
+}
+
+.no-search-results {
+    text-align: center;
+    padding: 25px;
+    color: #8791A1;
+    font-size: 13px;
+    background: #FAFBFD;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* ANIMATIONS */
+
+@keyframes eventFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes eventFloat {
+    0%, 100% { transform: translateY(-50%); }
+    50% { transform: translateY(calc(-50% - 9px)); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .events-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .events-hero-decoration {
+        right: 8%;
+        opacity: .6;
+    }
+}
+
+@media (max-width: 750px) {
+    .events-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 24px;
+    }
+
+    .events-hero-decoration {
+        display: none;
+    }
+
+    .event-management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .events-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .event-filter {
+        width: 100%;
+    }
+
+    .events-list-section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .events-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .events-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .management-event-footer {
+        gap: 7px;
+    }
+
+    .management-event-footer a,
+    .event-delete-btn {
+        padding: 9px 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .events-page *,
+    .events-page *::before,
+    .events-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+<section class="events-page">
+
+    <!-- ROLE-BASED HERO -->
+    <div class="events-header">
+
+        <div class="events-header-content">
+
+            {% if current_user.is_authenticated and current_user.role in ['organizer', 'admin'] %}
+
+                <span class="events-eyebrow">EVENT MANAGEMENT</span>
+                <h1>Workshop Events</h1>
+                <p>Discover, organize and manage all your workshops in one place.</p>
+
+            {% else %}
+
+                <span class="events-eyebrow">PARTICIPANT WORKSPACE</span>
+                <h1>Discover Workshops</h1>
+                <p>Explore exciting learning opportunities, find workshops that interest you and register to participate.</p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="events-hero-decoration">✦</div>
+
+        {% if current_user.is_authenticated and current_user.role in ['organizer', 'admin'] %}
+        <a href="{{ url_for('events.create') }}" class="event-create-btn">
+            + Create New Event
+        </a>
+        {% endif %}
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="events-stats">
+
+        <div class="event-stat-card">
+            <div class="event-stat-icon">▣</div>
+            <div>
+                <span>TOTAL EVENTS</span>
+                <h2 id="totalEvents">{{ events|length }}</h2>
+                <p>All workshops</p>
+            </div>
+        </div>
+
+        <div class="event-stat-card">
+            <div class="event-stat-icon">◷</div>
+            <div>
+                <span>UPCOMING</span>
+                <h2 id="upcomingEvents">0</h2>
+                <p>Scheduled workshops</p>
+            </div>
+        </div>
+
+        <div class="event-stat-card">
+            <div class="event-stat-icon">◉</div>
+            <div>
+                <span>ONGOING</span>
+                <h2 id="ongoingEvents">0</h2>
+                <p>Currently active</p>
+            </div>
+        </div>
+
+        <div class="event-stat-card">
+            <div class="event-stat-icon">✓</div>
+            <div>
+                <span>COMPLETED</span>
+                <h2 id="completedEvents">0</h2>
+                <p>Finished workshops</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- WORKSHOP LIST -->
+    <div class="events-list-section">
+
+        <div class="events-list-heading">
+
+            <div>
+                <span class="events-eyebrow">YOUR WORKSPACE</span>
+
+                {% if current_user.is_authenticated and current_user.role in ['organizer', 'admin'] %}
+                    <h2>All Workshop Events</h2>
+                    <p>Manage and keep track of your workshops.</p>
+                {% else %}
+                    <h2>Available Workshops</h2>
+                    <p>Find your next learning experience and reserve your place.</p>
+                {% endif %}
+            </div>
+
+            <span class="event-count">{{ events|length }} Events</span>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="events-toolbar">
+
+            <div class="event-search">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="eventSearch"
+                    placeholder="Search workshops by name, location or description..."
+                >
+            </div>
+
+            <select id="eventFilter" class="event-filter">
+                <option value="all">All Events</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="ongoing">Ongoing</option>
+                <option value="completed">Completed</option>
+            </select>
+
+        </div>
+
+        <!-- EVENT CARDS -->
+        <div class="event-management-grid" id="eventGrid">
+
+            {% for event in events %}
+
+            <article
+                class="management-event-card"
+                data-title="{{ event.title|lower }}"
+                data-location="{{ (event.location or '')|lower }}"
+                data-description="{{ (event.description or '')|lower }}"
+                data-start="{{ event.start_date.strftime('%Y-%m-%dT%H:%M:%S') }}"
+                data-end="{{ event.end_date.strftime('%Y-%m-%dT%H:%M:%S') }}"
+            >
+
+                <div class="management-event-top">
+
+                    <span class="event-category-label">WORKSHOP</span>
+
+                    <span class="event-status">Checking status...</span>
+
+                </div>
+
+                <div class="management-event-body">
+
+                    <h3>{{ event.title }}</h3>
+
+                    <p class="management-event-description">
+                        {{ event.description or "No description available for this workshop." }}
+                    </p>
+
+                    <div class="management-event-info">
+
+                        <div>
+                            <span>◷</span>
+                            {{ event.start_date.strftime("%d %b %Y, %I:%M %p") }}
+                        </div>
+
+                        <div>
+                            <span>⌖</span>
+                            {{ event.location or "Location not specified" }}
+                        </div>
+
+                        <div>
+                            <span>◷</span>
+                            Ends: {{ event.end_date.strftime("%d %b %Y, %I:%M %p") }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="management-event-footer">
+
+                    {% if not current_user.is_authenticated or current_user.role == 'participant' %}
+
+                    <a
+                        href="{{ url_for('participants.register', event_id=event.id) }}"
+                        class="event-action-primary"
+                    >
+                        Register Now →
+                    </a>
+
+                    {% endif %}
+
+                    {% if current_user.is_authenticated and current_user.role in ['organizer', 'admin'] and event.created_by == current_user.id %}
+
+                    <a
+                        href="{{ url_for('events.edit', event_id=event.id) }}"
+                        class="event-action-secondary"
+                    >
+                        Edit
+                    </a>
+
+                    <a
+                        href="{{ url_for('sessions.index', event_id=event.id) }}"
+                        class="event-action-secondary"
+                    >
+                        Sessions
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('events.delete', event_id=event.id) }}"
+                        onsubmit="return confirm('Are you sure you want to delete this event?');"
+                    >
+                        <button type="submit" class="event-delete-btn">
+                            Delete
+                        </button>
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="events-empty-state" id="emptyEvents">
+
+                <div class="events-empty-icon">▣</div>
+
+                {% if current_user.is_authenticated and current_user.role in ['organizer', 'admin'] %}
+                    <h3>No Workshop Events Yet</h3>
+                    <p>Create your first workshop to get started.</p>
+
+                    <a href="{{ url_for('events.create') }}" class="event-create-btn">
+                        + Create Your First Event
+                    </a>
+                {% else %}
+                    <h3>No Workshops Available Yet</h3>
+                    <p>There are no workshops available right now. Please check again later.</p>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p id="noSearchResults" class="no-search-results" hidden>
+            No matching workshops found. Try another search.
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".management-event-card");
+
+    const searchInput = document.getElementById("eventSearch");
+    const filterSelect = document.getElementById("eventFilter");
+    const noResults = document.getElementById("noSearchResults");
+
+    let upcoming = 0;
+    let ongoing = 0;
+    let completed = 0;
+
+    const now = new Date();
+
+    // Calculate workshop status
+    cards.forEach(function (card) {
+
+        const start = new Date(card.dataset.start);
+        const end = new Date(card.dataset.end);
+
+        let status;
+
+        if (now < start) {
+            status = "upcoming";
+            upcoming++;
+        } else if (now <= end) {
+            status = "ongoing";
+            ongoing++;
+        } else {
+            status = "completed";
+            completed++;
+        }
+
+        card.dataset.status = status;
+
+        const statusLabel = card.querySelector(".event-status");
+
+        statusLabel.textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+        statusLabel.classList.add("status-" + status);
+
+    });
+
+    // Update statistics
+    document.getElementById("upcomingEvents").textContent = upcoming;
+    document.getElementById("ongoingEvents").textContent = ongoing;
+    document.getElementById("completedEvents").textContent = completed;
+
+    // Search and filter workshops
+    function filterEvents() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedStatus = filterSelect.value;
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+
+            const searchableText =
+                card.dataset.title + " " +
+                card.dataset.location + " " +
+                card.dataset.description;
+
+            const matchesSearch = searchableText.includes(searchText);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                card.dataset.status === selectedStatus;
+
+            if (matchesSearch && matchesStatus) {
+                card.style.display = "";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        noResults.hidden = visibleCount !== 0 || cards.length === 0;
+    }
+
+    searchInput.addEventListener("input", filterEvents);
+    filterSelect.addEventListener("change", filterEvents);
+
+});
+</script>
+
+{% endblock %}

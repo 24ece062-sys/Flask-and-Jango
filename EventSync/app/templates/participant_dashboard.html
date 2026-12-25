@@ -1,0 +1,1024 @@
+
+{% extends "base.html" %}
+
+{% block title %}Participant Dashboard | EventSync{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   EVENTSYNC — ELITE PARTICIPANT EXPERIENCE
+========================================== */
+
+.participant-dashboard {
+    padding: 5px 0 38px;
+    color: #243653;
+    animation: pdPageIn .7s ease both;
+}
+
+@keyframes pdPageIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* WELCOME HERO */
+
+.participant-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 225px;
+    padding: 38px 42px;
+    margin-bottom: 23px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #192941, #243653 58%, #405B81);
+    box-shadow: 0 16px 38px rgba(36,54,83,.19);
+    color: #FFFFFF;
+}
+
+.participant-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 310px;
+    height: 310px;
+    right: 8%;
+    top: -210px;
+    border: 1px solid rgba(246,217,121,.25);
+    border-radius: 50%;
+}
+
+.participant-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 230px;
+    height: 230px;
+    right: 16%;
+    bottom: -175px;
+    border: 1px solid rgba(246,217,121,.22);
+    border-radius: 50%;
+}
+
+.participant-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.participant-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #F6D979;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.participant-eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F6D979;
+    box-shadow: 0 0 12px #F6D979;
+    animation: pdPulse 1.8s infinite;
+}
+
+@keyframes pdPulse {
+    50% { opacity: .45; transform: scale(1.3); }
+}
+
+.participant-hero h1 {
+    color: #FFFFFF;
+    font-size: 33px;
+    font-weight: 850;
+    letter-spacing: -.8px;
+    margin: 0 0 12px;
+}
+
+.participant-hero p {
+    color: #D9E1ED;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+    max-width: 490px;
+}
+
+.participant-hero-icon {
+    position: relative;
+    z-index: 2;
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 45px;
+    border: 1px solid rgba(246,217,121,.55);
+    border-radius: 30px;
+    background: rgba(255,255,255,.08);
+    color: #F6D979;
+    font-size: 48px;
+    box-shadow: 0 0 35px rgba(229,184,46,.15),
+                inset 0 0 20px rgba(246,217,121,.08);
+    animation: pdFloat 4s ease-in-out infinite;
+}
+
+@keyframes pdFloat {
+    50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+/* EMAIL IDENTITY */
+
+.participant-profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 24px;
+    margin-bottom: 28px;
+    border: 1px solid #E9E5D8;
+    border-radius: 17px;
+    background: linear-gradient(110deg, #FFFDF5, #FFFFFF);
+    box-shadow: 0 6px 20px rgba(36,54,83,.045);
+}
+
+.participant-profile > div:first-child > span {
+    display: block;
+    color: #A17A16;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.participant-profile h3 {
+    color: #243653;
+    font-size: 14px;
+    font-weight: 750;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.participant-profile-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFF1BF, #F6D979);
+    color: #243653;
+    font-size: 22px;
+    box-shadow: 0 5px 14px rgba(229,184,46,.17);
+}
+
+/* OVERVIEW HEADING */
+
+.pd-section-heading {
+    margin-bottom: 17px;
+}
+
+.pd-section-heading h2 {
+    color: #243653;
+    font-size: 20px;
+    font-weight: 850;
+    margin: 0 0 6px;
+}
+
+.pd-section-heading p {
+    color: #8993A2;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* STATISTICS */
+
+.participant-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 19px;
+    margin-bottom: 35px;
+}
+
+.participant-stat-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    min-height: 135px;
+    padding: 24px;
+    border: 1px solid #E9E5D9;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #FFFFFF, #FFFDF6);
+    box-shadow: 0 8px 24px rgba(36,54,83,.055);
+    transition: transform .35s ease, box-shadow .35s ease,
+                border-color .35s ease;
+    animation: pdCardIn .7s ease both;
+}
+
+.participant-stat-card:nth-child(2) {
+    animation-delay: .14s;
+}
+
+@keyframes pdCardIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.participant-stat-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 150px;
+    height: 150px;
+    right: -65px;
+    top: -75px;
+    border-radius: 50%;
+    background: rgba(229,184,46,.10);
+    filter: blur(18px);
+    transition: transform .4s ease;
+}
+
+.participant-stat-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #D9A91D, #F6D979, transparent);
+    transform: scaleX(.3);
+    transform-origin: left;
+    transition: transform .4s ease;
+}
+
+.participant-stat-card:hover {
+    transform: translateY(-7px);
+    border-color: #E5B82E;
+    box-shadow: 0 15px 32px rgba(36,54,83,.10),
+                0 0 20px rgba(229,184,46,.13);
+}
+
+.participant-stat-card:hover::before {
+    transform: scale(1.4);
+}
+
+.participant-stat-card:hover::after {
+    transform: scaleX(1);
+}
+
+.participant-stat-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #E9EEF6, #D8E2F0);
+    color: #243653;
+    font-size: 25px;
+    box-shadow: 0 5px 15px rgba(36,54,83,.09);
+    transition: transform .35s ease;
+}
+
+.participant-stat-card:nth-child(2) .participant-stat-icon {
+    background: linear-gradient(145deg, #FFF1BF, #F6D979);
+}
+
+.participant-stat-card:hover .participant-stat-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.participant-stat-info {
+    position: relative;
+    z-index: 1;
+}
+
+.participant-stat-info span {
+    display: block;
+    color: #8993A2;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    margin-bottom: 7px;
+}
+
+.participant-stat-info h2 {
+    color: #243653;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin: 0 0 7px;
+}
+
+.participant-stat-info p {
+    color: #8993A2;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* REGISTRATION SECTION */
+
+.participant-registrations {
+    margin-top: 8px;
+}
+
+.participant-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.participant-section-heading > div > span {
+    display: inline-block;
+    color: #A17A16;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+    margin-bottom: 7px;
+}
+
+.participant-section-heading h2 {
+    color: #243653;
+    font-size: 23px;
+    font-weight: 850;
+    margin: 0 0 7px;
+}
+
+.participant-section-heading p {
+    color: #8993A2;
+    font-size: 12px;
+    margin: 0;
+}
+
+.participant-browse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 19px;
+    border: 1px solid #243653;
+    border-radius: 11px;
+    background: #243653;
+    color: #FFFFFF !important;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 5px 14px rgba(36,54,83,.14);
+    transition: .3s ease;
+}
+
+.participant-browse-btn:hover {
+    transform: translateY(-3px);
+    background: #344D73;
+    border-color: #E5B82E;
+    box-shadow: 0 9px 20px rgba(36,54,83,.18);
+}
+
+/* WORKSHOP CARD */
+
+.participant-event-card {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 23px;
+    padding: 27px;
+    border: 1px solid #E8E5D9;
+    border-radius: 22px;
+    background: #FFFFFF;
+    box-shadow: 0 9px 28px rgba(36,54,83,.055);
+    transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.participant-event-card:hover {
+    border-color: rgba(229,184,46,.65);
+    box-shadow: 0 15px 35px rgba(36,54,83,.09);
+}
+
+.participant-event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #EDF0F4;
+}
+
+.participant-event-label {
+    display: block;
+    color: #A17A16;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.participant-event-header h3 {
+    color: #243653;
+    font-size: 23px;
+    font-weight: 850;
+    margin: 0;
+    letter-spacing: -.4px;
+}
+
+.participant-event-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #CDE7D3;
+    border-radius: 25px;
+    background: #EDF8F0;
+    color: #35734A;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .6px;
+    white-space: nowrap;
+}
+
+.participant-event-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #46A66A;
+    box-shadow: 0 0 8px rgba(70,166,106,.4);
+}
+
+.participant-event-description {
+    color: #778398;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 18px 0 22px;
+}
+
+/* WORKSHOP DETAILS */
+
+.participant-event-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 13px;
+    margin-bottom: 23px;
+}
+
+.participant-event-details > div {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #EAEDF2;
+    border-radius: 13px;
+    background: #F8F9FB;
+    transition: .3s ease;
+}
+
+.participant-event-details > div:hover {
+    border-color: #E5B82E;
+    background: #FFFCF2;
+    transform: translateY(-3px);
+}
+
+.participant-event-details span {
+    display: block;
+    color: #929CAD;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.participant-event-details strong {
+    display: block;
+    color: #344D73;
+    font-size: 12px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* PARTICIPANT CODE AND QR */
+
+.participant-code-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 24px;
+    border: 1px solid rgba(246,217,121,.45);
+    border-radius: 17px;
+    background: linear-gradient(115deg, #1D2D47, #2D4569);
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(36,54,83,.13);
+}
+
+.participant-code-panel > div:first-child {
+    min-width: 0;
+}
+
+.participant-code-panel > div:first-child > span {
+    display: block;
+    color: #F6D979;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 11px;
+}
+
+.participant-code-panel h3 {
+    color: #FFFFFF;
+    font-family: Consolas, monospace;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+    overflow-wrap: anywhere;
+    margin: 0 0 10px;
+}
+
+.participant-code-panel small {
+    display: block;
+    color: #C7D1E0;
+    font-size: 10px;
+}
+
+.participant-qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 11px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 18px rgba(0,0,0,.14);
+}
+
+.participant-qr-image {
+    display: block;
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.participant-qr-download {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #F6D979;
+    color: #243653 !important;
+    font-size: 10px;
+    font-weight: 900;
+    text-decoration: none !important;
+    transition: .25s ease;
+}
+
+.participant-qr-download:hover {
+    background: #E5B82E;
+    transform: translateY(-2px);
+}
+
+/* ATTENDANCE TIMELINE */
+
+.participant-attendance {
+    margin-top: 25px;
+    padding: 22px 22px 8px;
+    border: 1px solid #E9EDF2;
+    border-radius: 16px;
+    background: #FAFBFD;
+}
+
+.participant-attendance h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #243653;
+    font-size: 15px;
+    font-weight: 850;
+    margin: 0 0 19px;
+}
+
+.participant-attendance h4::before {
+    content: "";
+    width: 4px;
+    height: 19px;
+    border-radius: 5px;
+    background: #E5B82E;
+}
+
+.participant-attendance-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-top: 1px solid #E9EDF2;
+}
+
+.participant-attendance-row > span:first-child {
+    color: #40516B;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.participant-attended {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid #CDE7D3;
+    border-radius: 20px;
+    background: #EDF8F0;
+    color: #35734A;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.participant-attendance-row small {
+    color: #8993A2;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.participant-no-attendance {
+    padding: 13px 0;
+    border-top: 1px solid #E9EDF2;
+    color: #8993A2;
+    font-size: 12px;
+}
+
+/* EMPTY STATE */
+
+.participant-empty-state {
+    padding: 65px 25px;
+    text-align: center;
+    border: 1px dashed #D8DDE7;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #FFFFFF, #FFFDF5);
+    box-shadow: 0 8px 22px rgba(36,54,83,.04);
+}
+
+.participant-empty-state > div {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border: 1px solid #F0D98D;
+    border-radius: 23px;
+    background: linear-gradient(145deg, #FFF1BF, #F6D979);
+    color: #243653;
+    font-size: 31px;
+    box-shadow: 0 7px 18px rgba(229,184,46,.15);
+}
+
+.participant-empty-state h3 {
+    color: #243653;
+    font-size: 20px;
+    font-weight: 850;
+    margin: 0 0 10px;
+}
+
+.participant-empty-state p {
+    max-width: 410px;
+    margin: 0 auto 21px;
+    color: #8993A2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .participant-event-details {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .participant-hero {
+        min-height: 175px;
+        padding: 26px 23px;
+    }
+
+    .participant-hero h1 {
+        font-size: 25px;
+    }
+
+    .participant-hero-icon {
+        width: 66px;
+        height: 66px;
+        margin-right: 0;
+        border-radius: 19px;
+        font-size: 29px;
+    }
+
+    .participant-profile {
+        padding: 16px;
+    }
+
+    .participant-stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .participant-stat-card {
+        min-height: 115px;
+    }
+
+    .participant-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .participant-event-card {
+        padding: 18px;
+    }
+
+    .participant-event-header h3 {
+        font-size: 19px;
+    }
+
+    .participant-event-details {
+        grid-template-columns: 1fr;
+    }
+
+    .participant-code-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .participant-qr-section {
+        align-self: flex-start;
+    }
+
+    .participant-attendance-row {
+        grid-template-columns: 1fr auto;
+        gap: 9px;
+    }
+
+    .participant-attendance-row small {
+        grid-column: 1 / -1;
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .participant-dashboard,
+    .participant-hero-icon,
+    .participant-eyebrow::before,
+    .participant-stat-card {
+        animation: none;
+    }
+
+    .participant-stat-card,
+    .participant-stat-icon,
+    .participant-event-card,
+    .participant-event-details > div {
+        transition: none;
+    }
+}
+</style>
+
+<div class="participant-dashboard">
+
+    <!-- Welcome Section -->
+    <section class="participant-hero">
+        <div class="participant-hero-content">
+            <span class="participant-eyebrow">PARTICIPANT WORKSPACE</span>
+            <h1>Welcome, {{ current_user.name }}!</h1>
+            <p>
+                Your learning journey starts here. Explore workshops,
+                keep track of your registrations and celebrate every
+                session you attend.
+            </p>
+        </div>
+
+        <div class="participant-hero-icon">✦</div>
+    </section>
+
+    <!-- Participant Information -->
+    <section class="participant-profile">
+        <div>
+            <span>YOUR REGISTERED EMAIL</span>
+            <h3>{{ current_user.email }}</h3>
+        </div>
+
+        <div class="participant-profile-icon">♙</div>
+    </section>
+
+    <!-- Statistics Heading -->
+    <div class="pd-section-heading">
+        <h2>Your Learning Overview</h2>
+        <p>A snapshot of your workshop participation.</p>
+    </div>
+
+    <!-- Statistics -->
+    <section class="participant-stats">
+
+        <div class="participant-stat-card">
+            <div class="participant-stat-icon">▤</div>
+
+            <div class="participant-stat-info">
+                <span>MY REGISTRATIONS</span>
+                <h2>{{ total_registrations }}</h2>
+                <p>Workshops registered</p>
+            </div>
+        </div>
+
+        <div class="participant-stat-card">
+            <div class="participant-stat-icon">✓</div>
+
+            <div class="participant-stat-info">
+                <span>SUCCESSFUL CHECK-INS</span>
+                <h2>{{ total_checkins }}</h2>
+                <p>Sessions attended</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Registrations -->
+    <section class="participant-registrations">
+
+        <div class="participant-section-heading">
+            <div>
+                <span>YOUR WORKSHOPS</span>
+                <h2>My Registrations</h2>
+                <p>Your workshop details, participant code and attendance.</p>
+            </div>
+
+            <a href="{{ url_for('events.index') }}" class="participant-browse-btn">
+                + Browse Events
+            </a>
+        </div>
+
+        {% if registrations %}
+
+            {% for registration in registrations %}
+
+                <article class="participant-event-card">
+
+                    <!-- Workshop Header -->
+                    <div class="participant-event-header">
+                        <div>
+                            <span class="participant-event-label">
+                                YOUR REGISTERED WORKSHOP
+                            </span>
+
+                            <h3>{{ registration.event.title }}</h3>
+                        </div>
+
+                        <span class="participant-event-status">
+                            REGISTERED
+                        </span>
+                    </div>
+
+                    <!-- Workshop Description -->
+                    <p class="participant-event-description">
+                        {{ registration.event.description or "No description available." }}
+                    </p>
+
+                    <!-- Workshop Details -->
+                    <div class="participant-event-details">
+
+                        <div>
+                            <span>LOCATION</span>
+                            <strong>
+                                {{ registration.event.location or "Not specified" }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>WORKSHOP DATE</span>
+                            <strong>
+                                {{ registration.event.start_date.strftime("%d %b %Y") }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>REGISTERED ON</span>
+                            <strong>
+                                {{ registration.registered_at.strftime("%d %b %Y") }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Registration Code and QR Code -->
+                    <div class="participant-code-panel">
+
+                        <div>
+                            <span>YOUR UNIQUE PARTICIPANT CODE</span>
+
+                            <h3>{{ registration.participant_code }}</h3>
+
+                            <small>
+                                Expires:
+                                {{ registration.code_expires_at.strftime("%d %b %Y, %I:%M %p") }}
+                            </small>
+                        </div>
+
+                        <!-- QR Code -->
+                        <div class="participant-qr-section">
+
+                            <img
+                                src="{{ url_for('participants.participant_qr', participant_id=registration.id) }}"
+                                alt="Participant QR Code"
+                                class="participant-qr-image"
+                            >
+
+                            <a
+                                href="{{ url_for('participants.participant_qr', participant_id=registration.id) }}"
+                                download
+                                class="participant-qr-download"
+                            >
+                                ↓ Download QR
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Attendance History -->
+                    <div class="participant-attendance">
+
+                        <h4>Session Attendance</h4>
+
+                        {% if registration.checkins %}
+
+                            {% for record in registration.checkins %}
+
+                                <div class="participant-attendance-row">
+
+                                    <span>{{ record.session.title }}</span>
+
+                                    <span class="participant-attended">
+                                        ✓ Attended
+                                    </span>
+
+                                    <small>
+                                        {{ record.checked_in_at.strftime("%d %b %Y, %I:%M %p") }}
+                                    </small>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p class="participant-no-attendance">
+                                No session check-ins recorded yet.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <!-- Empty State -->
+            <div class="participant-empty-state">
+
+                <div>▣</div>
+
+                <h3>No Workshop Registrations Yet</h3>
+
+                <p>
+                    You haven't registered for any workshops.
+                    Explore available events and begin your learning journey.
+                </p>
+
+                <a href="{{ url_for('events.index') }}" class="participant-browse-btn">
+                    Explore Workshops
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

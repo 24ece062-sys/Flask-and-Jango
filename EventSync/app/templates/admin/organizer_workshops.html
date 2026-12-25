@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Organizer Workshops | EventSync{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Organizer Workshops</h1>
+        <p>Workshops created by {{ organizer.name }}.</p>
+    </div>
+
+    <a href="{{ url_for('admin.manage_organizers') }}" class="btn btn-secondary">
+        ← Back to Organizers
+    </a>
+</div>
+
+<div class="content-card">
+
+    <h3>{{ organizer.name }} — Workshop List</h3>
+
+    {% if workshops %}
+
+    <div class="table-responsive">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Workshop Name</th>
+                    <th>Location</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for workshop in workshops %}
+                <tr>
+                    <td>{{ workshop.id }}</td>
+                    <td>{{ workshop.title }}</td>
+                    <td>{{ workshop.location or 'Not specified' }}</td>
+                    <td>{{ workshop.start_date.strftime('%d %b %Y') }}</td>
+                    <td>{{ workshop.end_date.strftime('%d %b %Y') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <p>No workshops have been created by this organizer yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

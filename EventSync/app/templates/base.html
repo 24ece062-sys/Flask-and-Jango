@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EventSync{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+{% if current_user.is_authenticated %}
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">E</div>
+            <div>
+                <h2>EventSync</h2>
+                <span>WORKSHOP MANAGEMENT</span>
+            </div>
+        </div>
+
+        <!-- SIDEBAR SECTION TITLE -->
+        <div class="sidebar-section-title">
+            {% if current_user.role == "participant" %}
+                PARTICIPANT WORKSPACE
+            {% elif current_user.role == "volunteer_checker" %}
+                CHECKER WORKSPACE
+            {% elif current_user.role == "organizer" %}
+                ORGANIZER WORKSPACE
+            {% endif %}
+        </div>
+
+        <!-- SIDEBAR NAVIGATION -->
+        <nav class="sidebar-nav">
+
+            {% if current_user.role == "participant" %}
+
+                <a href="{{ url_for('participants.dashboard') }}"
+                   class="sidebar-link {% if request.endpoint == 'participants.dashboard' %}active{% endif %}">
+                    <span class="nav-icon">▦</span>
+                    My Dashboard
+                </a>
+
+                <a href="{{ url_for('events.index') }}"
+                   class="sidebar-link {% if request.endpoint == 'events.index' %}active{% endif %}">
+                    <span class="nav-icon">▤</span>
+                    Explore Events
+                </a>
+
+            {% elif current_user.role == "organizer" %}
+
+                <a href="{{ url_for('dashboard.index') }}"
+                   class="sidebar-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('events.index') }}"
+                   class="sidebar-link {% if request.endpoint == 'events.index' %}active{% endif %}">
+                    <span class="nav-icon">▤</span>
+                    Events
+                </a>
+
+                <a href="{{ url_for('sessions.all_sessions') }}"
+                   class="sidebar-link {% if request.endpoint and request.endpoint.startswith('sessions.') %}active{% endif %}">
+                    <span class="nav-icon">◷</span>
+                    Sessions
+                </a>
+
+                <a href="{{ url_for('checkin.index') }}"
+                   class="sidebar-link {% if request.endpoint and request.endpoint.startswith('checkin.') %}active{% endif %}">
+                    <span class="nav-icon">✓</span>
+                    Check-In
+                </a>
+
+                <a href="{{ url_for('checkers.index') }}"
+                   class="sidebar-link {% if request.endpoint and request.endpoint.startswith('checkers.') %}active{% endif %}">
+                    <span class="nav-icon">♙</span>
+                    Manage Checkers
+                </a>
+
+            {% elif current_user.role == "admin" %}
+
+    <a href="{{ url_for('admin.dashboard') }}"
+       class="sidebar-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+        <span class="nav-icon">▦</span>
+        Admin Dashboard
+    </a>
+
+    <a href="{{ url_for('admin.manage_organizers') }}"
+       class="sidebar-link {% if request.endpoint and request.endpoint.startswith('admin.') %}active{% endif %}">
+        <span class="nav-icon">♙</span>
+        Manage Organizers
+    </a>
+
+    <a href="{{ url_for('admin.all_workshops') }}"
+        class="sidebar-link {% if request.endpoint == 'admin.all_workshops' %}active{% endif %}">
+         <span class="nav-icon">▤</span>
+         All Workshops
+    </a>
+
+    <a href="{{ url_for('admin.manage_participants') }}"
+        class="sidebar-link {% if request.endpoint == 'admin.manage_participants' %}active{% endif %}">
+         <span class="nav-icon">♙</span>
+         Manage Participants
+    </a>
+
+{% elif current_user.role == "volunteer_checker" %}
+
+    <a href="{{ url_for('checkin.index') }}"
+       class="sidebar-link {% if request.endpoint and request.endpoint.startswith('checkin.') %}active{% endif %}">
+        <span class="nav-icon">✓</span>
+        Check-In
+    </a>
+
+            {% endif %}
+
+        </nav>
+
+        <!-- SIDEBAR HELP -->
+        <div class="sidebar-help">
+
+            <div class="help-icon">✦</div>
+
+            <h4>
+                {% if current_user.role == "participant" %}
+                    Enjoy your learning!
+                {% elif current_user.role == "volunteer_checker" %}
+                    Need assistance?
+                {% else %}
+                    Need assistance?
+                {% endif %}
+            </h4>
+
+            <p>
+                {% if current_user.role == "organizer" %}
+                    Create workshops, manage sessions and monitor attendance.
+                {% elif current_user.role == "volunteer_checker" %}
+                    Verify participant registrations and manage workshop entry.
+                {% elif current_user.role == "participant" %}
+                    Explore workshops and track your registrations.
+                {% endif %}
+            </p>
+
+        </div>
+
+        <!-- SIDEBAR LOGOUT -->
+        <div class="sidebar-logout">
+            <a href="{{ url_for('auth.logout') }}">
+                <span>↪</span> Sign Out
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOP NAVIGATION -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+    EventSync
+    <span class="breadcrumb-separator">
+        {% if current_user.role == "admin" %}
+            Admin Workspace
+        {% elif current_user.role == "organizer" %}
+            Organizer Workspace
+        {% elif current_user.role == "participant" %}
+            Participant Workspace
+        {% elif current_user.role == "volunteer_checker" %}
+            Checker Workspace
+        {% endif %}
+    </span>
+</div>
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    {{ current_user.name[0]|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ current_user.name }}</strong>
+                    <small>{{ current_user.role|title }}</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ROLE-BASED WELCOME BANNER -->
+        {% if current_user.role == "organizer" or current_user.role == "volunteer_checker" %}
+
+        <section class="organizer-welcome">
+
+            <div class="organizer-welcome-content">
+
+                <div class="organizer-welcome-label">
+                    <span class="welcome-status-dot"></span>
+                    YOUR EVENTSYNC WORKSPACE
+                </div>
+
+                <h1>
+                    Welcome back,
+                    <span>{{ current_user.name }}!</span>
+                </h1>
+
+                <p>
+                    {% if current_user.role == "organizer" %}
+                        Your events, sessions and participants —
+                        everything you need to manage your workshops.
+                    {% elif current_user.role == "volunteer_checker" %}
+                        Your assigned workshops and participant entries —
+                        everything you need to verify workshop attendance.
+                    {% endif %}
+                </p>
+
+                <div class="organizer-welcome-bottom">
+                    <span class="welcome-gold-line"></span>
+
+                    <span>
+                        {% if current_user.role == "organizer" %}
+                            PLAN · ORGANIZE · CONNECT
+                        {% else %}
+                            VERIFY · CHECK · CONNECT
+                        {% endif %}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="organizer-welcome-art">
+
+                <div class="welcome-orbit orbit-one"></div>
+                <div class="welcome-orbit orbit-two"></div>
+
+                <div class="welcome-art-card">
+                    <div class="welcome-art-icon">E</div>
+                    <div class="welcome-art-title">EventSync</div>
+
+                    <div class="welcome-art-subtitle">
+                        WORKSHOP MANAGEMENT
+                    </div>
+
+                    <div class="welcome-art-decoration">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="welcome-floating-star">✦</div>
+                <div class="welcome-floating-dot"></div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+{% else %}
+
+    <!-- PUBLIC NAVBAR -->
+    <header class="public-navbar">
+
+        <a href="{{ url_for('home') }}" class="public-brand">
+            EventSync
+        </a>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('events.index') }}">Events</a>
+            <a href="{{ url_for('auth.login') }}">Login</a>
+        </nav>
+
+    </header>
+
+{% endif %}
+
+
+<!-- PAGE CONTENT -->
+<main class="{% if current_user.is_authenticated %}dashboard-content{% else %}container{% endif %}">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+
+<!-- FOOTER -->
+{% if current_user.is_authenticated %}
+
+    <footer class="dashboard-footer">
+        EventSync <span>·</span> Learn. Connect. Participate.
+    </footer>
+
+    </div>
+</div>
+
+{% else %}
+
+    <footer class="public-footer">
+        <p>EventSync · Learn. Connect. Participate.</p>
+    </footer>
+
+{% endif %}
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

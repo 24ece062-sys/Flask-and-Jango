@@ -1,0 +1,766 @@
+
+{% extends "base.html" %}
+
+{% block title %}Volunteer Checkers | EventSync{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   EVENTSYNC — ULTRA CHECKER WORKSPACE
+========================================= */
+
+.checker-page {
+    padding: 12px 0 40px;
+    color: #243653;
+}
+
+/* HERO */
+
+.checker-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 38px 40px;
+    margin-bottom: 28px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #1D2D47, #243653 60%, #405C83);
+    box-shadow: 0 15px 35px rgba(36,54,83,.16);
+    animation: checkerAppear .7s ease both;
+}
+
+.checker-hero::before {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    right: 55px;
+    top: -175px;
+    border: 1px solid rgba(246,217,121,.23);
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px rgba(246,217,121,.035),
+                0 0 0 50px rgba(246,217,121,.025);
+    pointer-events: none;
+}
+
+.checker-hero::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    right: 245px;
+    bottom: -105px;
+    border: 1px solid rgba(246,217,121,.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.checker-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.checker-eyebrow {
+    display: inline-block;
+    color: #F6D979;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.checker-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 850;
+    margin: 0 0 10px;
+}
+
+.checker-hero p {
+    color: #D5DFEC;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 570px;
+}
+
+.checker-hero-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 86px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #F6D979, #DCAA20);
+    color: #243653;
+    font-size: 39px;
+    box-shadow: 0 10px 30px rgba(229,184,46,.25);
+    animation: checkerFloat 4s ease-in-out infinite;
+}
+
+@keyframes checkerFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-9px) rotate(4deg); }
+}
+
+@keyframes checkerAppear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* STATISTICS */
+
+.checker-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 30px;
+}
+
+.checker-stat {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    min-height: 125px;
+    background: linear-gradient(145deg, #FFFFFF, #FFFCF3);
+    border: 1px solid #EAE5D8;
+    border-radius: 19px;
+    box-shadow: 0 7px 22px rgba(36,54,83,.05);
+    transition: all .35s ease;
+    animation: checkerAppear .7s ease both;
+}
+
+.checker-stat:nth-child(2) { animation-delay: .12s; }
+.checker-stat:nth-child(3) { animation-delay: .24s; }
+
+.checker-stat:hover {
+    transform: translateY(-7px);
+    border-color: #E5B82E;
+    box-shadow: 0 15px 30px rgba(36,54,83,.10),
+                0 0 15px rgba(229,184,46,.13);
+}
+
+.checker-stat-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 51px;
+    height: 51px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FFF1BD, #F6D979);
+    color: #243653;
+    font-size: 24px;
+    font-weight: 800;
+    transition: transform .35s ease;
+}
+
+.checker-stat:hover .checker-stat-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.checker-stat span {
+    display: block;
+    color: #8993A3;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.1px;
+}
+
+.checker-stat h2 {
+    color: #243653;
+    font-size: 30px;
+    font-weight: 850;
+    margin: 6px 0 2px;
+}
+
+.checker-stat p {
+    color: #8993A3;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* MAIN GRID */
+
+.checker-content-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, .85fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 23px;
+}
+
+/* PANELS */
+
+.checker-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E8EAF0;
+    border-radius: 21px;
+    box-shadow: 0 9px 28px rgba(36,54,83,.055);
+    animation: checkerAppear .8s ease both;
+}
+
+.checker-panel-header {
+    padding: 23px 25px;
+    border-bottom: 1px solid #EDF0F4;
+    background: linear-gradient(110deg, #FAFBFD, #FFFCF2);
+}
+
+.checker-panel-header span {
+    display: block;
+    color: #A17A16;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+    margin-bottom: 8px;
+}
+
+.checker-panel-header h2 {
+    color: #243653;
+    font-size: 19px;
+    font-weight: 850;
+    margin: 0 0 6px;
+}
+
+.checker-panel-header p {
+    color: #8993A3;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* FORM */
+
+.checker-form-body {
+    padding: 25px;
+}
+
+.checker-form-group {
+    margin-bottom: 19px;
+}
+
+.checker-form-group label {
+    display: block;
+    color: #34445D;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.checker-input-wrap {
+    position: relative;
+}
+
+.checker-input-wrap input,
+.checker-input-wrap select,
+.checker-form-group select {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid #E1E6EE;
+    border-radius: 11px;
+    outline: none;
+    background: #F8F9FB;
+    color: #344D73;
+    font-family: inherit;
+    font-size: 12px;
+    transition: all .25s ease;
+    box-sizing: border-box;
+}
+
+.checker-input-wrap input:focus,
+.checker-form-group select:focus {
+    background: #FFFFFF;
+    border-color: #D7AF36;
+    box-shadow: 0 0 0 4px rgba(229,184,46,.12);
+}
+
+.checker-input-wrap input::placeholder {
+    color: #A3ACB9;
+}
+
+.checker-field-hint {
+    display: block;
+    color: #9AA3B0;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.checker-submit-btn {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 7px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #243653, #344D73);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: .3px;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(36,54,83,.17);
+    transition: all .3s ease;
+}
+
+.checker-submit-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(110deg, #344D73, #243653);
+    box-shadow: 0 11px 22px rgba(36,54,83,.23);
+}
+
+.checker-submit-btn span {
+    color: #F6D979;
+    font-size: 17px;
+}
+
+/* DIRECTORY */
+
+.checker-directory-body {
+    padding: 22px;
+}
+
+.checker-directory-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.checker-directory-top h3 {
+    color: #243653;
+    font-size: 14px;
+    font-weight: 850;
+    margin: 0;
+}
+
+.checker-directory-count {
+    padding: 7px 11px;
+    background: #FFF5D8;
+    border: 1px solid #F0E1B2;
+    border-radius: 30px;
+    color: #947018;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.checker-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #E9EDF3;
+    border-radius: 13px;
+}
+
+.checker-table {
+    width: 100%;
+    min-width: 570px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.checker-table thead {
+    background: #F5F7FA;
+}
+
+.checker-table th {
+    padding: 15px 14px;
+    color: #778497;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    text-align: left;
+    border-bottom: 1px solid #E8ECF2;
+}
+
+.checker-table td {
+    padding: 16px 14px;
+    color: #58677D;
+    font-size: 11px;
+    border-bottom: 1px solid #F0F2F5;
+    transition: background .25s ease;
+}
+
+.checker-table tbody tr {
+    transition: background .25s ease;
+}
+
+.checker-table tbody tr:hover {
+    background: #FFFCF1;
+    box-shadow: inset 3px 0 0 #E5B82E;
+}
+
+.checker-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.checker-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 145px;
+}
+
+.checker-avatar {
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #243653, #49658D);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 850;
+    box-shadow: 0 4px 10px rgba(36,54,83,.14);
+}
+
+.checker-person-name {
+    color: #243653;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.checker-email {
+    color: #68768B;
+    overflow-wrap: anywhere;
+}
+
+.checker-workshop-badge {
+    display: inline-block;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #EDF2F9;
+    color: #344D73;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.checker-date {
+    display: inline-block;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #FFF5D8;
+    color: #947018;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* EMPTY STATE */
+
+.checker-empty {
+    text-align: center;
+    padding: 45px 20px;
+    background: #FAFBFD;
+    border: 1px dashed #D9DFE9;
+    border-radius: 14px;
+}
+
+.checker-empty-icon {
+    width: 57px;
+    height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    border-radius: 18px;
+    background: #FFF1C7;
+    color: #947018;
+    font-size: 25px;
+}
+
+.checker-empty h3 {
+    color: #243653;
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.checker-empty p {
+    color: #8993A3;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .checker-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    .checker-hero {
+        padding: 29px 24px;
+    }
+
+    .checker-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .checker-hero {
+        align-items: flex-start;
+    }
+
+    .checker-hero-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 25px;
+        border-radius: 17px;
+    }
+
+    .checker-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .checker-form-body,
+    .checker-directory-body {
+        padding: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checker-page *,
+    .checker-page *::before,
+    .checker-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+<div class="checker-page">
+
+    <!-- PREMIUM HERO -->
+    <section class="checker-hero">
+        <div class="checker-hero-content">
+            <span class="checker-eyebrow">WORKSHOP MANAGEMENT · TEAM OPERATIONS</span>
+            <h1>Volunteer Checkers</h1>
+            <p>Create checker accounts, assign workshop responsibilities and manage your attendance support team from one workspace.</p>
+        </div>
+
+        <div class="checker-hero-icon">♙</div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="checker-stats">
+
+        <div class="checker-stat">
+            <div class="checker-stat-icon">♙</div>
+            <div>
+                <span>TOTAL CHECKERS</span>
+                <h2>{{ assignments|length }}</h2>
+                <p>Workshop assignments</p>
+            </div>
+        </div>
+
+        <div class="checker-stat">
+            <div class="checker-stat-icon">▣</div>
+            <div>
+                <span>WORKSHOPS</span>
+                <h2>{{ events|length }}</h2>
+                <p>Available workshops</p>
+            </div>
+        </div>
+
+        <div class="checker-stat">
+            <div class="checker-stat-icon">✓</div>
+            <div>
+                <span>ASSIGNMENT STATUS</span>
+                <h2>{{ assignments|length }}</h2>
+                <p>Recorded assignments</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="checker-content-grid">
+
+        <!-- CREATE CHECKER -->
+        <section class="checker-panel">
+
+            <div class="checker-panel-header">
+                <span>ACCOUNT MANAGEMENT</span>
+                <h2>Create Checker Account</h2>
+                <p>Add a volunteer checker and assign a workshop.</p>
+            </div>
+
+            <div class="checker-form-body">
+
+                <form method="POST" action="{{ url_for('checkers.index') }}">
+
+                    <div class="checker-form-group">
+                        <label for="name">FULL NAME</label>
+                        <div class="checker-input-wrap">
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter checker name"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="checker-form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <div class="checker-input-wrap">
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter checker email"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="checker-form-group">
+                        <label for="password">PASSWORD</label>
+                        <div class="checker-input-wrap">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Minimum 8 characters"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+                        <span class="checker-field-hint">Use at least 8 characters for the account password.</span>
+                    </div>
+
+                    <div class="checker-form-group">
+                        <label for="event_id">ASSIGN WORKSHOP</label>
+
+                        <select id="event_id" name="event_id" required>
+                            <option value="">Select a workshop</option>
+
+                            {% for event in events %}
+                            <option value="{{ event.id }}">
+                                {{ event.title }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <button type="submit" class="checker-submit-btn">
+                        <span>+</span> Create Checker Account
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- CHECKER DIRECTORY -->
+        <section class="checker-panel">
+
+            <div class="checker-panel-header">
+                <span>WORKSPACE DIRECTORY</span>
+                <h2>Assigned Volunteer Checkers</h2>
+                <p>Review checker accounts and their assigned workshops.</p>
+            </div>
+
+            <div class="checker-directory-body">
+
+                <div class="checker-directory-top">
+                    <h3>Checker Directory</h3>
+                    <span class="checker-directory-count">
+                        {{ assignments|length }} Assignments
+                    </span>
+                </div>
+
+                {% if assignments %}
+
+                <div class="checker-table-wrap">
+                    <table class="checker-table">
+
+                        <thead>
+                            <tr>
+                                <th>CHECKER</th>
+                                <th>EMAIL ADDRESS</th>
+                                <th>WORKSHOP</th>
+                                <th>ASSIGNED DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for assignment in assignments %}
+                            <tr>
+
+                                <td>
+                                    <div class="checker-person">
+                                        <div class="checker-avatar">
+                                            {{ assignment.checker.name[:1]|upper }}
+                                        </div>
+                                        <span class="checker-person-name">
+                                            {{ assignment.checker.name }}
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="checker-email">
+                                        {{ assignment.checker.email }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="checker-workshop-badge">
+                                        {{ assignment.event.title }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="checker-date">
+                                        {{ assignment.assigned_at.strftime('%d %b %Y') }}
+                                    </span>
+                                </td>
+
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="checker-empty">
+                    <div class="checker-empty-icon">♙</div>
+                    <h3>No Checkers Assigned Yet</h3>
+                    <p>Create your first checker account using the form.</p>
+                </div>
+
+                {% endif %}
+
+            </div>
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

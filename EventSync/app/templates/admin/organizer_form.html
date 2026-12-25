@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Organizer | EventSync{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Create Organizer</h1>
+        <p>Add a new organizer account to EventSync.</p>
+    </div>
+</div>
+
+<div class="content-card">
+
+    <h3>Organizer Information</h3>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label for="name">Organizer Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter organizer name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter email address"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Temporary Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                placeholder="Minimum 8 characters"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                minlength="8"
+                placeholder="Re-enter password"
+                required
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                Create Organizer
+            </button>
+
+            <a href="{{ url_for('admin.manage_organizers') }}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

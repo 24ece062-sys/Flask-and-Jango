@@ -1,0 +1,808 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | EventSync{% endblock %}
+
+{% block content %}
+
+<style>
+/* EventSync Premium Login */
+
+.login-page {
+    min-height: calc(100vh - 40px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    background: #F4F6FA;
+}
+
+.login-shell {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #FFFFFF;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(36, 54, 83, 0.13);
+}
+
+/* Branding panel */
+
+.login-brand-panel {
+    background: linear-gradient(145deg, #243653, #1B2A43);
+    color: #FFFFFF;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-brand-panel::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(246,217,121,0.15);
+    border-radius: 50%;
+    right: -120px;
+    bottom: -90px;
+}
+
+.login-brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(246,217,121,0.12);
+    border-radius: 50%;
+    right: -70px;
+    bottom: -40px;
+}
+
+.login-brand-name {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.login-brand-name span {
+    color: #F6D979;
+}
+
+.login-brand-content {
+    position: relative;
+    z-index: 1;
+}
+
+.login-brand-content h1 {
+    font-size: 36px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    color: #FFFFFF;
+}
+
+.login-brand-content p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #D8E0EC;
+    max-width: 340px;
+}
+
+.login-brand-footer {
+    color: #F6D979;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+
+/* PREMIUM LEFT PANEL DESIGN */
+
+.login-brand-panel {
+    background:
+        radial-gradient(circle at 80% 25%, rgba(229,184,46,0.13), transparent 28%),
+        radial-gradient(circle at 15% 85%, rgba(100,150,220,0.16), transparent 35%),
+        linear-gradient(145deg, #243653, #17263E);
+    position: relative;
+    isolation: isolate;
+}
+
+.login-brand-panel::before {
+    width: 380px;
+    height: 380px;
+    right: -170px;
+    bottom: -160px;
+    border: 1px solid rgba(246,217,121,0.25);
+    box-shadow: 0 0 45px rgba(229,184,46,0.08);
+}
+
+.login-brand-panel::after {
+    width: 260px;
+    height: 260px;
+    right: -110px;
+    bottom: -100px;
+    border: 1px solid rgba(246,217,121,0.2);
+}
+
+.login-brand-content {
+    margin-top: 55px;
+}
+
+.login-brand-content h1 {
+    text-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.login-visual {
+    position: relative;
+    height: 205px;
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-visual-orbit {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(246,217,121,0.25);
+    border-radius: 50%;
+    animation: loginOrbit 18s linear infinite;
+}
+
+.login-visual-orbit::before {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #F6D979;
+    border-radius: 50%;
+    top: 20px;
+    left: 25px;
+    box-shadow: 0 0 15px #F6D979;
+}
+
+.login-visual-orbit.two {
+    width: 240px;
+    height: 150px;
+    transform: rotate(-30deg);
+    border-color: rgba(255,255,255,0.12);
+}
+
+.login-visual-card {
+    position: relative;
+    z-index: 2;
+    width: 225px;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 17px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+    animation: loginFloat 4s ease-in-out infinite;
+}
+
+.login-visual-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.login-visual-card-top strong {
+    color: #FFFFFF;
+    font-size: 12px;
+}
+
+.login-visual-status {
+    color: #F6D979;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.login-visual-event {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.login-visual-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgba(246,217,121,0.17);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F6D979;
+    font-size: 20px;
+}
+
+.login-visual-event strong {
+    display: block;
+    color: #FFFFFF;
+    font-size: 11px;
+}
+
+.login-visual-event small {
+    color: #C7D2E1;
+    font-size: 9px;
+}
+
+.login-visual-progress {
+    height: 5px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.login-visual-progress span {
+    display: block;
+    width: 78%;
+    height: 100%;
+    background: linear-gradient(90deg, #E5B82E, #F6D979);
+    border-radius: 10px;
+}
+
+.login-visual-label {
+    display: flex;
+    justify-content: space-between;
+    color: #D8E0EC;
+    font-size: 9px;
+    margin-top: 8px;
+}
+
+.login-floating-tag {
+    position: absolute;
+    z-index: 3;
+    padding: 11px 14px;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 650;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.login-floating-tag.qr {
+    top: 12px;
+    right: 5px;
+    animation: loginFloat 4.5s ease-in-out infinite;
+}
+
+.login-floating-tag.attendance {
+    bottom: 12px;
+    left: 0;
+    animation: loginFloat 5s ease-in-out infinite reverse;
+}
+
+.login-floating-tag span {
+    color: #F6D979;
+    margin-right: 5px;
+}
+
+.login-brand-footer {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes loginFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes loginOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+    .login-visual {
+        height: 175px;
+        margin-top: 20px;
+    }
+
+    .login-visual-card {
+        width: 195px;
+    }
+
+    .login-floating-tag.qr {
+        right: 0;
+    }
+}
+
+/* Login form panel */
+
+.login-form-panel {
+    padding: 55px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFDF5;
+}
+
+.login-heading {
+    margin-bottom: 32px;
+}
+
+.login-heading h2 {
+    color: #243653;
+    font-size: 28px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.login-heading p {
+    color: #7D8795;
+    font-size: 13px;
+}
+
+.login-portal-option {
+    background: #FFFFFF;
+    border: 1px solid #E8E5D9;
+    border-radius: 15px;
+    padding: 24px;
+    transition: 0.25s ease;
+}
+
+.login-portal-option:hover {
+    border-color: #C99B17;
+    box-shadow: 0 8px 25px rgba(36,54,83,0.07);
+}
+
+.login-portal-option h3 {
+    color: #243653;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.login-portal-option p {
+    color: #7D8795;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.login-form-group {
+    margin-bottom: 17px;
+}
+
+.login-form-group label {
+    display: block;
+    color: #34445C;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+
+.login-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #E1E5EB;
+    border-radius: 9px;
+    background: #FFFDF5;
+    color: #263449;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.login-form-group input:focus {
+    border-color: #344D73;
+    box-shadow: 0 0 0 3px rgba(52,77,115,0.10);
+}
+
+.login-submit-btn,
+.login-google-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #243653;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.login-submit-btn:hover,
+.login-google-btn:hover {
+    background: #344D73;
+    transform: translateY(-2px);
+    color: #FFFFFF;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 24px 0;
+    color: #929BA8;
+    font-size: 11px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #E8E5D9;
+}
+
+.login-google-btn {
+    background: #FFFFFF;
+    border: 1px solid #DCE1E8;
+    color: #34445C;
+}
+
+.login-google-btn:hover {
+    background: #F4F6FA;
+    color: #243653;
+}
+
+.login-bottom-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #929BA8;
+    font-size: 11px;
+}
+
+/* Responsive design */
+
+@media (max-width: 760px) {
+    .login-page {
+        padding: 15px;
+    }
+
+    .login-shell {
+        grid-template-columns: 1fr;
+        max-width: 470px;
+    }
+
+    .login-brand-panel {
+        min-height: 230px;
+        padding: 30px;
+    }
+
+    .login-brand-content h1 {
+        font-size: 27px;
+    }
+
+    .login-brand-footer {
+        margin-top: 25px;
+    }
+
+    .login-form-panel {
+        padding: 30px 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-brand-panel,
+    .login-form-panel {
+        padding: 25px 18px;
+    }
+}
+
+
+/* Login Page - Navy Navbar and Footer */
+
+.public-navbar {
+    background: #243653 !important;
+    color: #FFFFFF !important;
+    border-bottom: 2px solid #E5B82E;
+}
+
+.public-navbar .public-brand,
+.public-navbar nav a {
+    color: #FFFFFF !important;
+}
+
+.public-navbar nav a:hover {
+    color: #F6D979 !important;
+}
+
+.public-footer {
+    background: #243653 !important;
+    color: #FFFDF5 !important;
+    border-top: 2px solid #E5B82E;
+}
+
+.public-footer p {
+    color: #FFFDF5 !important;
+}
+
+/* Reduce empty space in the EventSync branding panel */
+
+.login-brand-panel {
+    justify-content: flex-start;
+}
+
+.login-brand-content {
+    margin-top: 75px;
+}
+
+.login-brand-footer {
+    margin-top: auto;
+    padding-top: 45px;
+}
+
+
+/* COMPACT LOGIN PAGE - REMOVE UNWANTED SPACE */
+
+.login-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 12px;
+}
+
+.login-shell {
+    max-width: 1200px;
+    min-height: 0;
+}
+
+.login-brand-panel {
+    padding: 38px 42px;
+}
+
+.login-brand-content {
+    margin-top: 35px;
+}
+
+.login-visual {
+    height: 175px;
+    margin-top: 20px;
+}
+
+.login-brand-footer {
+    padding-top: 20px;
+}
+
+.login-form-panel {
+    padding: 25px 42px;
+}
+
+.login-heading {
+    margin-bottom: 20px;
+}
+
+.login-heading h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.login-portal-option {
+    padding: 18px;
+}
+
+.login-portal-option p {
+    margin-bottom: 13px;
+}
+
+.login-form-group {
+    margin-bottom: 12px;
+}
+
+.login-form-group input {
+    padding: 11px 13px;
+}
+
+.login-submit-btn,
+.login-google-btn {
+    padding: 12px;
+}
+
+.login-divider {
+    margin: 15px 0;
+}
+
+.login-bottom-text {
+    margin-top: 15px;
+}
+
+@media (max-width: 760px) {
+    .login-page {
+        padding: 12px;
+    }
+
+    .login-form-panel {
+        padding: 25px 22px;
+    }
+
+    .login-brand-content {
+        margin-top: 20px;
+    }
+}
+
+
+</style>
+
+<section class="login-page">
+
+    <div class="login-shell">
+
+        <!-- Branding Panel -->
+
+        <div class="login-brand-panel">
+
+            <div class="login-brand-name">
+                Event<span>Sync</span>.
+            </div>
+
+            <div class="login-brand-content">
+
+                <h1>Connect.<br>Organize.<br>Experience.</h1>
+
+                <p>
+                    Your complete platform for seamless
+                    workshops, sessions and event management.
+                    Bring every event experience together
+                    in one place.
+                </p>
+
+<div class="login-visual">
+
+    <div class="login-visual-orbit"></div>
+    <div class="login-visual-orbit two"></div>
+
+    <div class="login-visual-card">
+
+        <div class="login-visual-card-top">
+            <strong>Event Overview</strong>
+            <span class="login-visual-status">● ACTIVE</span>
+        </div>
+
+        <div class="login-visual-event">
+            <div class="login-visual-icon">✦</div>
+
+            <div>
+                <strong>AI & IoT Workshop</strong>
+                <small>Workshop Management</small>
+            </div>
+        </div>
+
+        <div class="login-visual-progress">
+            <span></span>
+        </div>
+
+        <div class="login-visual-label">
+            <span>Event Progress</span>
+            <span>78%</span>
+        </div>
+
+    </div>
+
+    <div class="login-floating-tag qr">
+        <span>▦</span> QR Attendance
+    </div>
+
+    <div class="login-floating-tag attendance">
+        <span>✓</span> Smart Check-In
+    </div>
+
+</div>
+
+
+            </div>
+
+            <div class="login-brand-footer">
+                EVENT MANAGEMENT MADE SIMPLE
+            </div>
+
+        </div>
+
+
+        <!-- Login Panel -->
+
+        <div class="login-form-panel">
+
+            <div class="login-heading">
+                <h2>Welcome back!</h2>
+                <p>Sign in to continue to your EventSync account.</p>
+            </div>
+
+
+            <!-- Organizer Portal -->
+
+            <div class="login-portal-option">
+
+                <h3>Organizer Portal</h3>
+
+                <p>
+                    Manage workshops, sessions and
+                    participant attendance.
+                </p>
+
+                <form method="POST">
+
+                    <div class="login-form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="login-form-group">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="login-submit-btn">
+                        Organizer Login
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="login-divider">
+                OR
+            </div>
+
+
+            <!-- Participant Portal -->
+
+            <div class="login-portal-option">
+
+                <h3>Participant Portal</h3>
+
+                <p>
+                    Access your workshop registrations
+                    and attendance.
+                </p>
+
+                <a
+                    href="{{ url_for('auth.google_login') }}"
+                    class="login-google-btn"
+                >
+                    Continue with Google
+                </a>
+
+            </div>
+
+
+            <div class="login-bottom-text">
+                © 2026 EventSync. All rights reserved.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

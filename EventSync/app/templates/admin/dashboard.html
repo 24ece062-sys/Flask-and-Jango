@@ -1,0 +1,1070 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | EventSync{% endblock %}
+
+{% block content %}
+
+{% set inactive_organizers = total_organizers - active_organizers %}
+{% set active_percent = ((active_organizers / total_organizers) * 100)|round(0)|int if total_organizers else 0 %}
+{% set inactive_percent = 100 - active_percent %}
+
+<style>
+/* ==========================================
+   EVENTSYNC — ELITE ADMIN COMMAND CENTER
+========================================== */
+
+.es-dashboard {
+    --es-navy: #243653;
+    --es-blue: #344D73;
+    --es-gold: #E5B82E;
+    --es-soft-gold: #F6D979;
+    --es-ivory: #FFFDF5;
+    --es-muted: #8791A1;
+    --es-border: #EAE8DF;
+
+    padding: 4px 0 35px;
+    animation: esPageEnter .7s ease both;
+}
+
+@keyframes esPageEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.es-dashboard * {
+    box-sizing: border-box;
+}
+
+/* HERO */
+
+.es-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 255px;
+    padding: 38px 42px;
+    margin-bottom: 30px;
+    border-radius: 23px;
+    background:
+        radial-gradient(circle at 83% 25%, rgba(229,184,46,.17), transparent 24%),
+        linear-gradient(120deg, #1D2D47 0%, #243653 55%, #405B82 100%);
+    box-shadow: 0 18px 42px rgba(36,54,83,.20);
+    color: white;
+}
+
+.es-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 330px;
+    height: 330px;
+    right: 65px;
+    top: -185px;
+    border: 1px solid rgba(246,217,121,.27);
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px rgba(246,217,121,.025),
+                0 0 0 55px rgba(246,217,121,.025);
+    animation: esOrbit 18s linear infinite;
+}
+
+.es-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
+    right: 130px;
+    bottom: -160px;
+    border: 1px solid rgba(246,217,121,.25);
+    border-radius: 50%;
+}
+
+@keyframes esOrbit {
+    to { transform: rotate(360deg); }
+}
+
+.es-hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.es-hero-copy {
+    max-width: 650px;
+}
+
+.es-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+    color: var(--es-soft-gold);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.5px;
+}
+
+.es-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F6D979;
+    box-shadow: 0 0 0 5px rgba(246,217,121,.13),
+                0 0 15px #F6D979;
+    animation: esPulse 2s infinite;
+}
+
+@keyframes esPulse {
+    50% { box-shadow: 0 0 0 9px rgba(246,217,121,.04), 0 0 20px #F6D979; }
+}
+
+.es-hero h1 {
+    margin: 0 0 12px;
+    color: #FFFFFF;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+}
+
+.es-hero h1 span {
+    color: var(--es-soft-gold);
+}
+
+.es-hero-copy p {
+    max-width: 510px;
+    margin: 0;
+    color: #D5DEEB;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.es-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.es-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border-radius: 10px;
+    text-decoration: none !important;
+    font-size: 11px;
+    font-weight: 750;
+    transition: .3s ease;
+}
+
+.es-hero-btn-primary {
+    color: #243653 !important;
+    background: linear-gradient(135deg, #F6D979, #E5B82E);
+    box-shadow: 0 5px 18px rgba(229,184,46,.2);
+}
+
+.es-hero-btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 24px rgba(229,184,46,.38);
+}
+
+.es-hero-btn-secondary {
+    color: white !important;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(8px);
+}
+
+.es-hero-btn-secondary:hover {
+    color: var(--es-soft-gold) !important;
+    border-color: var(--es-soft-gold);
+    background: rgba(255,255,255,.13);
+    transform: translateY(-4px);
+}
+
+/* HERO DECORATION */
+
+.es-hero-visual {
+    position: relative;
+    width: 175px;
+    height: 175px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 30px;
+}
+
+.es-visual-ring {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(246,217,121,.35);
+    border-radius: 50%;
+    animation: esRing 5s ease-in-out infinite;
+}
+
+.es-visual-ring.second {
+    width: 115px;
+    height: 115px;
+    border-style: dashed;
+    animation-direction: reverse;
+    animation-duration: 12s;
+}
+
+@keyframes esRing {
+    50% { transform: rotate(180deg) scale(1.08); }
+}
+
+.es-visual-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(246,217,121,.55);
+    border-radius: 25px;
+    color: var(--es-soft-gold);
+    background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.035));
+    box-shadow: 0 0 35px rgba(229,184,46,.19),
+                inset 0 0 20px rgba(255,255,255,.05);
+    font-size: 39px;
+    animation: esFloat 4s ease-in-out infinite;
+}
+
+@keyframes esFloat {
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.es-orbit-dot {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    top: 17px;
+    right: 22px;
+    border-radius: 50%;
+    background: var(--es-soft-gold);
+    box-shadow: 0 0 15px var(--es-gold);
+}
+
+/* SECTION HEADINGS */
+
+.es-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin: 31px 2px 17px;
+}
+
+.es-heading-title {
+    margin: 0 0 5px;
+    color: var(--es-navy);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+.es-heading-subtitle {
+    margin: 0;
+    color: var(--es-muted);
+    font-size: 12px;
+}
+
+.es-section-chip {
+    padding: 7px 12px;
+    border: 1px solid #F0E5BD;
+    border-radius: 20px;
+    color: #9A7B23;
+    background: #FFF9E7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+/* STATISTICS */
+
+.es-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.es-stat-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 180px;
+    padding: 21px;
+    border: 1px solid var(--es-border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #FFFFFF, #FFFDF7);
+    box-shadow: 0 5px 19px rgba(36,54,83,.055);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    animation: esCardEnter .7s ease both;
+}
+
+.es-stat-card:nth-child(2) { animation-delay: .10s; }
+.es-stat-card:nth-child(3) { animation-delay: .20s; }
+.es-stat-card:nth-child(4) { animation-delay: .30s; }
+
+@keyframes esCardEnter {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.es-stat-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 130px;
+    height: 130px;
+    right: -70px;
+    bottom: -75px;
+    border: 1px solid rgba(229,184,46,.35);
+    border-radius: 50%;
+    box-shadow: 0 0 0 15px rgba(229,184,46,.035),
+                0 0 0 32px rgba(229,184,46,.025);
+    transition: .5s ease;
+}
+
+.es-stat-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(229,184,46,.75);
+    box-shadow: 0 15px 32px rgba(36,54,83,.09),
+                0 0 22px rgba(229,184,46,.13);
+}
+
+.es-stat-card:hover::before {
+    transform: scale(1.35);
+}
+
+.es-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.es-stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: var(--es-navy);
+    background: #EDF1F7;
+    font-size: 21px;
+    transition: .35s ease;
+}
+
+.es-stat-card:hover .es-stat-icon {
+    color: var(--es-navy);
+    background: var(--es-soft-gold);
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 0 20px rgba(229,184,46,.25);
+}
+
+.es-stat-label {
+    color: #9A8449;
+    background: #FBF5E2;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .8px;
+}
+
+.es-stat-card h3 {
+    margin: 0 0 6px;
+    color: #788394;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.es-stat-value {
+    margin: 0;
+    color: var(--es-navy);
+    font-size: 35px;
+    font-weight: 850;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.es-stat-note {
+    display: block;
+    margin-top: 7px;
+    color: #A0A8B3;
+    font-size: 10px;
+}
+
+/* LOWER DASHBOARD GRID */
+
+.es-lower-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 19px;
+    margin-top: 24px;
+}
+
+.es-panel {
+    padding: 23px;
+    border: 1px solid var(--es-border);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(36,54,83,.045);
+    animation: esCardEnter .8s ease both;
+}
+
+.es-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.es-panel-heading h3 {
+    margin: 0;
+    color: var(--es-navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.es-panel-heading span {
+    color: #A18A43;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+/* ORGANIZER BREAKDOWN */
+
+.es-breakdown {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.es-donut {
+    position: relative;
+    width: 135px;
+    height: 135px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        #E5B82E 0deg 180deg,
+        #DCE3ED 180deg 360deg
+    );
+    box-shadow: 0 5px 20px rgba(36,54,83,.08);
+    transition: transform .4s ease;
+}
+
+.es-donut:hover {
+    transform: rotate(12deg) scale(1.04);
+}
+
+.es-donut::before {
+    content: "";
+    position: absolute;
+    width: 99px;
+    height: 99px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.es-donut-center {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.es-donut-center strong {
+    display: block;
+    color: var(--es-navy);
+    font-size: 27px;
+    font-weight: 850;
+}
+
+.es-donut-center span {
+    color: #929BA8;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.es-breakdown-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.es-legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 13px;
+    color: #667286;
+    font-size: 11px;
+}
+
+.es-legend-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.es-legend-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    background: #E5B82E;
+}
+
+.es-legend-dot.inactive {
+    background: #DCE3ED;
+}
+
+.es-legend-row strong {
+    color: var(--es-navy);
+    font-size: 12px;
+}
+
+.es-progress-track {
+    overflow: hidden;
+    height: 7px;
+    margin-top: 16px;
+    border-radius: 20px;
+    background: #EDF0F5;
+}
+
+.es-progress-fill {
+    height: 100%;
+    width: 50%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #D6A51B, #F6D979);
+    box-shadow: 0 0 12px rgba(229,184,46,0.35);
+}
+
+
+.es-progress-caption {
+    margin-top: 9px;
+    color: #98A1AE;
+    font-size: 10px;
+}
+
+/* QUICK ACTIONS */
+
+.es-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.es-action-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 67px;
+    padding: 12px;
+    border: 1px solid #E9EAF0;
+    border-radius: 12px;
+    background: #FFFDF8;
+    text-decoration: none !important;
+    transition: .3s ease;
+}
+
+.es-action-link:hover {
+    transform: translateY(-4px);
+    border-color: #E5B82E;
+    background: #FFFAE9;
+    box-shadow: 0 8px 20px rgba(36,54,83,.07);
+}
+
+.es-action-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--es-navy);
+    background: #EAF0F8;
+    font-size: 17px;
+    transition: .3s ease;
+}
+
+.es-action-link:hover .es-action-icon {
+    background: #F6D979;
+    transform: scale(1.08);
+}
+
+.es-action-text strong {
+    display: block;
+    color: var(--es-navy);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.es-action-text small {
+    display: block;
+    margin-top: 4px;
+    color: #929BA8;
+    font-size: 9px;
+}
+
+.es-action-arrow {
+    margin-left: auto;
+    color: #B1A16F;
+    font-size: 15px;
+    transition: .3s ease;
+}
+
+.es-action-link:hover .es-action-arrow {
+    transform: translateX(4px);
+    color: #B18A1B;
+}
+
+/* FOOTER STRIP */
+
+.es-bottom-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 15px 19px;
+    border: 1px solid #EEE8D5;
+    border-radius: 13px;
+    background: linear-gradient(100deg, #FFFDF5, #FFFFFF);
+}
+
+.es-bottom-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--es-navy);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.es-bottom-star {
+    color: #C69C24;
+    font-size: 17px;
+}
+
+.es-bottom-strip p {
+    margin: 0;
+    color: #929BA8;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .es-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .es-hero-visual {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .es-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .es-hero {
+        padding: 30px 25px;
+    }
+
+    .es-hero-visual {
+        width: 120px;
+        height: 120px;
+    }
+
+    .es-visual-ring {
+        width: 110px;
+        height: 110px;
+    }
+
+    .es-visual-ring.second {
+        width: 85px;
+        height: 85px;
+    }
+
+    .es-visual-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 520px) {
+    .es-hero-inner {
+        align-items: flex-start;
+    }
+
+    .es-hero-visual {
+        display: none;
+    }
+
+    .es-hero {
+        min-height: auto;
+        padding: 28px 21px;
+    }
+
+    .es-hero h1 {
+        font-size: 26px;
+    }
+
+    .es-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .es-stat-card {
+        min-height: 150px;
+    }
+
+    .es-breakdown {
+        gap: 17px;
+    }
+
+    .es-donut {
+        width: 112px;
+        height: 112px;
+    }
+
+    .es-donut::before {
+        width: 82px;
+        height: 82px;
+    }
+
+    .es-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .es-bottom-strip {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .es-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-dashboard *,
+    .es-dashboard *::before,
+    .es-dashboard *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+
+<div class="es-dashboard">
+
+    <!-- PREMIUM WELCOME HERO -->
+
+    <section class="es-hero">
+
+        <div class="es-hero-inner">
+
+            <div class="es-hero-copy">
+
+                <div class="es-eyebrow">
+                    <span class="es-live-dot"></span>
+                    EVENTSYNC · ADMIN COMMAND CENTER
+                </div>
+
+                <h1>
+                    Welcome back,<br>
+                    <span>{{ current_user.name }}!</span>
+                </h1>
+
+                <p>
+                    Your platform, your control center.
+                    Manage organizers, monitor workshops and
+                    oversee your EventSync activities from one place.
+                </p>
+
+                <div class="es-hero-actions">
+
+                    <a href="{{ url_for('admin.create_organizer') }}"
+                       class="es-hero-btn es-hero-btn-primary">
+                        ＋ Create Organizer
+                    </a>
+
+                    <a href="{{ url_for('admin.all_workshops') }}"
+                       class="es-hero-btn es-hero-btn-secondary">
+                        View Workshops →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="es-hero-visual">
+                <div class="es-visual-ring"></div>
+                <div class="es-visual-ring second"></div>
+                <div class="es-visual-icon">✦</div>
+                <div class="es-orbit-dot"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PLATFORM STATISTICS -->
+
+    <div class="es-section-heading">
+
+        <div>
+            <h2 class="es-heading-title">Platform Overview</h2>
+            <p class="es-heading-subtitle">
+                Your EventSync platform at a glance.
+            </p>
+        </div>
+
+        <span class="es-section-chip">LIVE PLATFORM SUMMARY</span>
+
+    </div>
+
+
+    <div class="es-stats-grid">
+
+        <!-- TOTAL ORGANIZERS -->
+
+        <div class="es-stat-card">
+
+            <div class="es-stat-top">
+                <div class="es-stat-icon">♙</div>
+                <span class="es-stat-label">ORGANIZERS</span>
+            </div>
+
+            <h3>Total Organizers</h3>
+            <p class="es-stat-value">{{ total_organizers }}</p>
+            <span class="es-stat-note">Registered organizer accounts</span>
+
+        </div>
+
+
+        <!-- ACTIVE ORGANIZERS -->
+
+        <div class="es-stat-card">
+
+            <div class="es-stat-top">
+                <div class="es-stat-icon">✓</div>
+                <span class="es-stat-label">ACTIVE</span>
+            </div>
+
+            <h3>Active Organizers</h3>
+            <p class="es-stat-value">{{ active_organizers }}</p>
+            <span class="es-stat-note">Accounts currently enabled</span>
+
+        </div>
+
+
+        <!-- INACTIVE ORGANIZERS -->
+
+        <div class="es-stat-card">
+
+            <div class="es-stat-top">
+                <div class="es-stat-icon">◷</div>
+                <span class="es-stat-label">INACTIVE</span>
+            </div>
+
+            <h3>Inactive Organizers</h3>
+            <p class="es-stat-value">{{ inactive_organizers }}</p>
+            <span class="es-stat-note">Accounts currently disabled</span>
+
+        </div>
+
+
+        <!-- TOTAL WORKSHOPS -->
+
+        <div class="es-stat-card">
+
+            <div class="es-stat-top">
+                <div class="es-stat-icon">▤</div>
+                <span class="es-stat-label">WORKSHOPS</span>
+            </div>
+
+            <h3>Total Workshops</h3>
+            <p class="es-stat-value">{{ total_workshops }}</p>
+            <span class="es-stat-note">Workshops on the platform</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- PLATFORM INSIGHTS + QUICK ACTIONS -->
+
+    <div class="es-lower-grid">
+
+        <!-- ORGANIZER INSIGHTS -->
+
+        <section class="es-panel">
+
+            <div class="es-panel-heading">
+                <h3>Organizer Account Insights</h3>
+                <span>ACCOUNT STATUS</span>
+            </div>
+
+            <div class="es-breakdown">
+
+                <div class="es-donut">
+
+                    <div class="es-donut-center">
+                        <strong>{{ active_percent }}%</strong>
+                        <span>ACTIVE</span>
+                    </div>
+
+                </div>
+
+                <div class="es-breakdown-details">
+
+                    <div class="es-legend-row">
+                        <span class="es-legend-label">
+                            <span class="es-legend-dot"></span>
+                            Active accounts
+                        </span>
+                        <strong>{{ active_organizers }}</strong>
+                    </div>
+
+                    <div class="es-legend-row">
+                        <span class="es-legend-label">
+                            <span class="es-legend-dot inactive"></span>
+                            Inactive accounts
+                        </span>
+                        <strong>{{ inactive_organizers }}</strong>
+                    </div>
+
+                    <div class="es-progress-track">
+                        <div class="es-progress-fill"></div>
+                    </div>
+
+                    <div class="es-progress-caption">
+                        {{ active_percent }}% of organizer accounts are active.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="es-panel">
+
+            <div class="es-panel-heading">
+                <h3>Quick Actions</h3>
+                <span>SHORTCUTS</span>
+            </div>
+
+            <div class="es-actions-grid">
+
+                <a href="{{ url_for('admin.create_organizer') }}"
+                   class="es-action-link">
+
+                    <span class="es-action-icon">＋</span>
+
+                    <span class="es-action-text">
+                        <strong>Create Organizer</strong>
+                        <small>Add a new account</small>
+                    </span>
+
+                    <span class="es-action-arrow">›</span>
+
+                </a>
+
+
+                <a href="{{ url_for('admin.manage_organizers') }}"
+                   class="es-action-link">
+
+                    <span class="es-action-icon">♙</span>
+
+                    <span class="es-action-text">
+                        <strong>Manage Organizers</strong>
+                        <small>View and manage accounts</small>
+                    </span>
+
+                    <span class="es-action-arrow">›</span>
+
+                </a>
+
+
+                <a href="{{ url_for('admin.all_workshops') }}"
+                   class="es-action-link">
+
+                    <span class="es-action-icon">▤</span>
+
+                    <span class="es-action-text">
+                        <strong>All Workshops</strong>
+                        <small>Explore platform workshops</small>
+                    </span>
+
+                    <span class="es-action-arrow">›</span>
+
+                </a>
+
+
+                <a href="{{ url_for('admin.manage_participants') }}"
+                   class="es-action-link">
+
+                    <span class="es-action-icon">♧</span>
+
+                    <span class="es-action-text">
+                        <strong>Participants</strong>
+                        <small>View registrations</small>
+                    </span>
+
+                    <span class="es-action-arrow">›</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- BOTTOM BRAND STRIP -->
+
+    <div class="es-bottom-strip">
+
+        <div class="es-bottom-brand">
+            <span class="es-bottom-star">✦</span>
+            EventSync Administration
+        </div>
+
+        <p>Learn. Connect. Participate.</p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Workshop Registration | EventSync{% endblock %}
+
+{% block content %}
+
+<div class="registration-page">
+
+    <section class="registration-hero">
+        <div class="registration-hero-content">
+            <span class="registration-eyebrow">EVENTSYNC · PARTICIPANT REGISTRATION</span>
+            <h1>Your next learning experience starts here.</h1>
+            <p>Complete your details to reserve your place at this workshop.</p>
+        </div>
+
+        <div class="registration-hero-symbol">✦</div>
+    </section>
+
+    <div class="registration-layout">
+
+        <section class="registration-form-card">
+
+            <div class="registration-heading">
+                <span class="registration-step">STEP 01 · YOUR DETAILS</span>
+                <h2>Participant Information</h2>
+                <p>Please enter your details accurately to complete registration.</p>
+            </div>
+
+            <form method="POST">
+
+                <div class="registration-field">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="registration-field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+                    <small>Use the same email address you use for Google sign-in.</small>
+                </div>
+
+                <div class="registration-actions">
+                    <button type="submit" class="registration-submit">
+                        Complete Registration <span>→</span>
+                    </button>
+
+                    <a href="{{ url_for('events.index') }}"
+                       class="registration-cancel">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+        <aside class="registration-event-card">
+
+            <span class="registration-event-label">YOUR SELECTED WORKSHOP</span>
+
+            <div class="registration-event-icon">✧</div>
+
+            <h3>{{ event.title }}</h3>
+
+            <p>
+                {{ event.description or "Join us for an engaging learning experience." }}
+            </p>
+
+            <div class="registration-event-info">
+                <div>
+                    <span>LOCATION</span>
+                    <strong>{{ event.location or "To be announced" }}</strong>
+                </div>
+
+                <div>
+                    <span>DATE</span>
+                    <strong>{{ event.start_date.strftime("%d %B %Y") }}</strong>
+                </div>
+            </div>
+
+            <div class="registration-note">
+                <span>✓</span>
+                <p>Your unique participant code will be generated after successful registration.</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <p class="registration-footer">
+        EVENTSYNC · Learn. Connect. Participate.
+    </p>
+
+</div>
+
+{% endblock %}
