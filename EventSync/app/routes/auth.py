@@ -85,11 +85,7 @@ def login():
             login_user(user)
             flash("Login successful!", "success")
 
-            next_page = request.args.get("next")
-
-            if next_page and is_safe_url(next_page):
-                return redirect(next_page)
-
+         
             return redirect(destination)
 
         flash("Invalid email or password.", "danger")
