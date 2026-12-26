@@ -11,3 +11,4 @@ Authlib
 requests
 gunicorn
 qrcode[pil]
+psycopg2-binary
