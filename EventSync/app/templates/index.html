@@ -1,51 +1,214 @@
 
 {% extends "base.html" %}
 
-{% block title %}EventSync - Live Workshop Check-In{% endblock %}
+{% block title %}EventSync | Discover. Connect. Experience.{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <h1>Welcome to EventSync</h1>
 
-    <p>
-        Manage workshops, register participants and track attendance
-        with a simple live check-in system.
-    </p>
+<div class="landing-page">
 
-    <div class="hero-actions">
-        <a href="{{ url_for('events.index') }}" class="btn">
-            Explore Events
-        </a>
+    <!-- HERO SECTION -->
+    <section class="landing-hero">
 
-        <a href="{{ url_for('auth.login') }}" class="btn btn-outline">
-            Organizer Login
-        </a>
-    </div>
-</section>
+        <div class="landing-hero-content">
 
-<section class="features">
-    <h2>Everything in One Place</h2>
+            <span class="landing-eyebrow">
+                ✦ YOUR NEXT EXPERIENCE STARTS HERE
+            </span>
 
-    <div class="feature-grid">
-        <div class="feature-card">
+            <h1>
+                Discover Events.<br>
+                <span>Connect With People.</span><br>
+                Create Memories.
+            </h1>
+
+            <p>
+                Explore exciting workshops, register effortlessly
+                and experience smarter event participation with EventSync.
+            </p>
+
+            <div class="landing-actions">
+                <a href="{{ url_for('events.index') }}" class="landing-btn-primary">
+                    Explore Workshops <span>→</span>
+                </a>
+
+                <a href="{{ url_for('auth.login') }}" class="landing-btn-secondary">
+                    Get Started
+                </a>
+            </div>
+
+            <div class="landing-trust">
+                <span>✦</span> Smart Registration
+                <span>✦</span> QR Check-In
+                <span>✦</span> Live Attendance
+            </div>
+
+        </div>
+
+        <!-- DECORATIVE EVENT VISUAL -->
+        <div class="landing-visual">
+
+            <div class="landing-orbit orbit-large"></div>
+            <div class="landing-orbit orbit-small"></div>
+
+            <div class="landing-glow"></div>
+
+            <div class="landing-event-card">
+
+                <div class="landing-card-top">
+                    <span class="landing-card-tag">EVENTSYNC EXPERIENCE</span>
+                    <span class="landing-card-star">✦</span>
+                </div>
+
+                <div class="landing-main-icon">E</div>
+
+                <h3>Make Every Event Count.</h3>
+
+                <p>
+                    Learn something new. Meet inspiring people.
+                    Be part of something amazing.
+                </p>
+
+                <div class="landing-card-bottom">
+                    <span>DISCOVER</span>
+                    <span>CONNECT</span>
+                    <span>GROW</span>
+                </div>
+
+            </div>
+
+            <div class="floating-label floating-one">
+                <span>✓</span> Easy Registration
+            </div>
+
+            <div class="floating-label floating-two">
+                <span>▦</span> Smart QR Check-In
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="landing-intro">
+
+        <span class="landing-section-tag">WHY EVENTSYNC?</span>
+
+        <h2>
+            Everything You Need.<br>
+            <span>One Connected Platform.</span>
+        </h2>
+
+        <p>
+            From discovering workshops to completing event check-in,
+            enjoy a seamless experience with EventSync.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURE CARDS -->
+    <section class="landing-features">
+
+        <div class="landing-feature-card">
+            <div class="landing-feature-icon">✦</div>
+            <span class="landing-feature-number">01</span>
             <h3>Event Management</h3>
-            <p>Create and manage workshops and sessions.</p>
+            <p>
+                Organize workshops, create sessions and
+                manage events in one place.
+            </p>
         </div>
 
-        <div class="feature-card">
-            <h3>Participant Registration</h3>
-            <p>Register participants and generate unique codes.</p>
+        <div class="landing-feature-card">
+            <div class="landing-feature-icon">♙</div>
+            <span class="landing-feature-number">02</span>
+            <h3>Easy Registration</h3>
+            <p>
+                Register for workshops and receive your
+                unique participant QR code.
+            </p>
         </div>
 
-        <div class="feature-card">
-            <h3>Live Check-In</h3>
-            <p>Validate participant codes and track attendance.</p>
+        <div class="landing-feature-card">
+            <div class="landing-feature-icon">▦</div>
+            <span class="landing-feature-number">03</span>
+            <h3>Smart QR Check-In</h3>
+            <p>
+                Experience convenient participant verification
+                with QR-based attendance.
+            </p>
         </div>
 
-        <div class="feature-card">
-            <h3>Attendance Dashboard</h3>
-            <p>Monitor event participation and check-in records.</p>
+        <div class="landing-feature-card">
+            <div class="landing-feature-icon">◷</div>
+            <span class="landing-feature-number">04</span>
+            <h3>Live Attendance</h3>
+            <p>
+                Monitor participation and check-in records
+                through attendance dashboards.
+            </p>
         </div>
-    </div>
-</section>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="landing-process">
+
+        <div class="landing-process-heading">
+            <span class="landing-section-tag">SIMPLE. SMART. SEAMLESS.</span>
+            <h2>Your Event Journey in <span>3 Steps</span></h2>
+        </div>
+
+        <div class="landing-steps">
+
+            <div class="landing-step">
+                <div class="landing-step-number">01</div>
+                <h3>Explore</h3>
+                <p>Discover workshops and choose the event you love.</p>
+            </div>
+
+            <div class="landing-step-line"></div>
+
+            <div class="landing-step">
+                <div class="landing-step-number">02</div>
+                <h3>Register</h3>
+                <p>Complete registration and receive your QR code.</p>
+            </div>
+
+            <div class="landing-step-line"></div>
+
+            <div class="landing-step">
+                <div class="landing-step-number">03</div>
+                <h3>Participate</h3>
+                <p>Attend your workshop and enjoy a smooth check-in.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="landing-cta">
+
+        <span>YOUR NEXT OPPORTUNITY IS WAITING</span>
+
+        <h2>Ready to Experience EventSync?</h2>
+
+        <p>
+            Discover workshops, connect with opportunities
+            and make every learning experience count.
+        </p>
+
+        <a href="{{ url_for('events.index') }}" class="landing-btn-primary">
+            Explore Events <span>→</span>
+        </a>
+
+    </section>
+
+</div>
+
 {% endblock %}

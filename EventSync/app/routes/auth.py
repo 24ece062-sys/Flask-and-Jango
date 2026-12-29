@@ -180,12 +180,12 @@ def google_callback():
 
                 # Create a new participant account only
                 user = User(
-                    name=name,
-                    email=email,
-                    google_id=google_id,
-                    role="participant"
-                )
-
+    name=name,
+    email=email,
+    google_id=google_id,
+    role="participant",
+    is_active=True
+)
                 db.session.add(user)
 
         # Check account status
